@@ -8,10 +8,12 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     :root {
       --cream-bg: #fbf8f1;
-      --cream-card: rgba(255, 253, 247, 0.86);
+      --cream-card: rgba(255, 253, 247, 0.88);
       --emerald-deep: #064e3b;
       --emerald-main: #047857;
       --emerald-bright: #10b981;
@@ -34,7 +36,6 @@
       padding-bottom: 2.5rem;
     }
 
-    /* Non-sticky Header */
     .luxury-header {
       background: linear-gradient(125deg, #064e3b 0%, #047857 55%, #065f46 100%);
       border: 1.5px solid var(--gold-mid);
@@ -69,7 +70,6 @@
       border: 1.5px solid rgba(212, 175, 55, 0.55);
       border-radius: 1.25rem;
       box-shadow: 0 8px 24px rgba(180, 134, 40, 0.08), 0 2px 8px rgba(6, 78, 59, 0.05);
-      position: relative;
     }
 
     .section-title-badge {
@@ -87,7 +87,7 @@
     }
 
     .form-control, .form-select {
-      background-color: rgba(255, 255, 255, 0.92);
+      background-color: rgba(255, 255, 255, 0.94);
       border: 1px solid rgba(212, 175, 55, 0.55);
       border-radius: 0.75rem;
       font-size: 0.9rem;
@@ -105,7 +105,6 @@
       color: #064e3b;
     }
 
-    /* Pill Toggles */
     .pill-input { display: none; }
     .pill-btn {
       display: inline-flex;
@@ -143,12 +142,11 @@
       color: #ffffff;
     }
 
-    /* Assessment Y/N Rows */
     .yn-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
       border: 1px solid rgba(212, 175, 55, 0.35);
       border-radius: 0.7rem;
       padding: 0.42rem 0.7rem;
@@ -178,7 +176,6 @@
       color: #fff;
     }
 
-    /* Action Buttons */
     .btn-gold-emerald {
       background: linear-gradient(135deg, #d4af37, #b48628);
       color: #fff;
@@ -203,7 +200,18 @@
       color: #fff;
     }
 
-    /* Vital Signs Table */
+    .btn-line-share {
+      background: #06c755;
+      color: #fff;
+      border: 1px solid #a7f3d0;
+      font-weight: 600;
+      border-radius: 0.8rem;
+    }
+    .btn-line-share:hover {
+      background: #05b34c;
+      color: #fff;
+    }
+
     .vs-table th {
       background: linear-gradient(135deg, #064e3b, #047857);
       color: #fffdf7;
@@ -239,7 +247,6 @@
       padding: 0.28rem 0.15rem;
     }
 
-    /* IDH Surveillance Alert Banner under VS Title */
     .idh-surveillance-banner {
       border-radius: 0.85rem;
       padding: 0.65rem 1rem;
@@ -251,7 +258,6 @@
     .idh-mod { background: #fffbeb; border-left: 5px solid #d97706; color: #78350f; }
     .idh-high { background: #fef2f2; border-left: 5px solid #dc2626; color: #7f1d1d; }
 
-    /* Signature Pads */
     .sig-box {
       background: #ffffff;
       border: 1.5px dashed var(--gold-mid);
@@ -267,7 +273,6 @@
       cursor: crosshair;
     }
 
-    /* IDH UFR Metric Cards inside Modal */
     .ufr-metric-card {
       background: #f8fafc;
       border: 1.5px solid #cbd5e1;
@@ -278,8 +283,115 @@
     .ufr-metric-card.warn { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
     .ufr-metric-card.high { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
 
-    /* ================= A4 TH SARABUN 12-13PT PRINT STYLES ================= */
-    #printA4Sheet { display: none; }
+    .history-item-card {
+      background: #ffffff;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 0.95rem;
+      padding: 0.85rem;
+      margin-bottom: 0.75rem;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .epo-right-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 0.95rem;
+      padding: 0.65rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .epo-right-card.active {
+      border-color: #059669;
+      background: #ecfdf5;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    }
+
+    .abx-card-btn {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 0.9rem;
+      padding: 0.8rem;
+      text-align: left;
+      width: 100%;
+      height: 100%;
+      transition: all 0.18s;
+    }
+    .abx-card-btn:hover {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+    .abx-preset-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 0.75rem;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+    .abx-preset-btn.active {
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 600;
+    }
+    .abx-mix-box {
+      border-radius: 0.85rem;
+      padding: 0.65rem 0.4rem;
+      text-align: center;
+      border: 1.5px solid transparent;
+    }
+    .abx-mix-box.nss { background: #e0f2fe; border-color: #38bdf8; color: #0369a1; }
+    .abx-mix-box.drug { background: #fef3c7; border-color: #fbbf24; color: #92400e; }
+    .abx-mix-box.hep { background: #fce7f3; border-color: #f472b6; color: #9d174d; }
+
+    /* ================= A4 TH SARABUN PRINT & SNAPSHOT SHEET ================= */
+    #printA4Sheet {
+      display: none;
+      background: #ffffff;
+      color: #000000;
+      font-family: 'TH Sarabun New', 'TH SarabunPSK', 'Sarabun', sans-serif;
+      font-size: 12pt;
+      line-height: 1.15;
+    }
+
+    #printA4Sheet.snapshot-mode {
+      display: block !important;
+      position: fixed;
+      left: -9999px;
+      top: 0;
+      width: 794px;
+      padding: 18px 22px;
+      background: #ffffff;
+      z-index: -1;
+    }
+
+    .p-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 11.5pt;
+      line-height: 1.12;
+    }
+    .p-table th, .p-table td {
+      border: 0.8pt solid #000000;
+      padding: 1.8pt 3.5pt;
+      vertical-align: top;
+      word-wrap: break-word;
+    }
+    .p-head-bg {
+      background-color: #f1f5f9 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      font-weight: 700;
+      text-align: center;
+    }
+    .p-sig-img {
+      max-height: 26pt;
+      max-width: 110pt;
+      display: inline-block;
+      vertical-align: middle;
+    }
 
     @media print {
       @page {
@@ -295,43 +407,42 @@
         line-height: 1.15 !important;
         color: #000000 !important;
       }
-      #webContainer, .modal, .modal-backdrop, .swal2-container {
+      #webContainer, .modal, .modal-backdrop, .offcanvas, .offcanvas-backdrop, .swal2-container {
         display: none !important;
       }
       #printA4Sheet {
         display: block !important;
-        width: 100%;
-      }
-      .p-table {
-        width: 100%;
-        border-collapse: collapse;
-        table-layout: fixed;
-        font-size: 11.5pt;
-        line-height: 1.12;
-      }
-      .p-table th, .p-table td {
-        border: 0.8pt solid #000000;
-        padding: 1.8pt 3.5pt;
-        vertical-align: top;
-        word-wrap: break-word;
-      }
-      .p-head-bg {
-        background-color: #f1f5f9 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        font-weight: 700;
-        text-align: center;
-      }
-      .p-sig-img {
-        max-height: 26pt;
-        max-width: 110pt;
-        display: inline-block;
-        vertical-align: middle;
+        position: static !important;
+        left: auto !important;
+        width: 100% !important;
+        padding: 0 !important;
       }
     }
   </style>
 </head>
 <body>
+
+  <!-- ================= SIDEBAR: ประวัติ HD SHEET เก่า (ยืนยันรหัสก่อนเข้า) ================= -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="historySidebar" style="background: #fdfbf7; border-right: 2px solid var(--gold-mid); width: 390px;">
+    <div class="offcanvas-header text-white" style="background: linear-gradient(135deg, #064e3b, #047857);">
+      <h5 class="offcanvas-title fw-bold"><i class="bi bi-clock-history me-2"></i>ประวัติ HD Sheet เก่า</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <label class="form-label small fw-bold text-success">ค้นหาด้วย HN เต็ม หรือ ชื่อผู้ป่วย</label>
+      <div class="input-group mb-2">
+        <input type="text" id="historySearchInput" class="form-control" placeholder="พิมพ์ HN เต็ม หรือ ชื่อ..." onkeydown="if(event.key==='Enter') searchHdHistory(false)">
+        <button type="button" class="btn btn-emerald" onclick="searchHdHistory(false)"><i class="bi bi-search"></i> ค้นหา</button>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span id="historyStatusText" class="small text-muted">พร้อมดึงข้อมูลล่าสุด</span>
+        <button type="button" class="btn btn-sm btn-outline-success rounded-pill" onclick="searchHdHistory(true)">
+          <i class="bi bi-arrow-clockwise"></i> โหลดล่าสุด
+        </button>
+      </div>
+      <div id="historyListContainer"></div>
+    </div>
+  </div>
 
   <!-- ================= WEB APPLICATION UI ================= -->
   <div id="webContainer" class="container py-3" style="max-width: 1120px;">
@@ -340,16 +451,16 @@
     <div class="luxury-header p-3 p-md-4 mb-3 text-white">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div class="d-flex align-items-center gap-3">
-          <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background: rgba(255,253,247,0.16); border: 1.5px solid #f3e5ab;">
-            <i class="bi bi-droplet-half fs-4 text-warning"></i>
-          </div>
+          <button type="button" onclick="requestHistoryAccess()" class="btn btn-outline-warning btn-sm rounded-3 px-3 py-2 fw-semibold" title="เปิดแถบเมนูประวัติเก่า">
+            <i class="bi bi-layout-sidebar-inset me-1"></i> ประวัติเก่า
+          </button>
           <div>
             <h4 class="mb-0 fw-bold" style="letter-spacing: 0.3px;">HEMODIALYSIS WORK SHEET</h4>
             <div class="small opacity-90">ระบบบันทึกการพยาบาลผู้ป่วยฟอกเลือดด้วยเครื่องไตเทียม</div>
           </div>
         </div>
 
-        <!-- Streamlined Action Buttons: V/S, CPR, Save Drive/Sheet, PDF, Reset -->
+        <!-- Action Buttons: V/S, CPR, Save Drive/Sheet, Share LINE Flex, PDF, Reset -->
         <div class="d-flex flex-wrap align-items-center gap-2">
           <button type="button" onclick="jumpToVS()" class="btn btn-light btn-sm fw-semibold rounded-3 px-3">
             <i class="bi bi-heart-pulse-fill text-danger me-1"></i> V/S
@@ -359,6 +470,9 @@
           </a>
           <button type="button" onclick="saveToGoogleWorkspace()" class="btn btn-gold-emerald btn-sm px-3">
             <i class="bi bi-cloud-arrow-up-fill me-1"></i> บันทึก Drive/Sheet
+          </button>
+          <button type="button" onclick="openShareLineFlexModal()" class="btn btn-line-share btn-sm px-3 shadow-sm">
+            <i class="bi bi-line me-1"></i> Share LINE
           </button>
           <button type="button" onclick="printA4PDF()" class="btn btn-emerald btn-sm px-3">
             <i class="bi bi-file-earmark-pdf-fill me-1"></i> PDF
@@ -384,18 +498,32 @@
         </div>
       </div>
 
+      <!-- PDPA Display Toggle Bar -->
+      <div class="p-2 px-3 rounded-3 mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: rgba(6, 78, 59, 0.06); border: 1px dashed var(--gold-mid);">
+        <div class="small fw-semibold text-success">
+          <i class="bi bi-shield-lock-fill me-1"></i> ตั้งค่าการแสดงผล HN / ชื่อ-สกุล ในใบ HD Sheet, PDF & LINE Flex (PDPA):
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <input type="radio" class="pill-input" name="pdpaMode" id="pdpa_full" value="full" checked onchange="updatePdpaPreview()">
+          <label class="pill-btn py-1 px-2" for="pdpa_full">แสดงเต็ม</label>
+          <input type="radio" class="pill-input" name="pdpaMode" id="pdpa_mask" value="mask" onchange="updatePdpaPreview()">
+          <label class="pill-btn py-1 px-2" for="pdpa_mask">ปิดบังบางส่วน (123XX / สมชXX ทองXX)</label>
+          <span id="pdpaPreviewText" class="badge bg-white text-dark border px-2 py-1">ตัวอย่าง: แสดงข้อมูลเต็ม</span>
+        </div>
+      </div>
+
       <div class="row g-2 mb-3">
         <div class="col-6 col-md-2">
           <label class="form-label small fw-semibold mb-1">วันที่ฟอกเลือด</label>
           <input type="date" id="hdDate" class="form-control">
         </div>
         <div class="col-6 col-md-2">
-          <label class="form-label small fw-semibold mb-1">HN</label>
-          <input type="text" id="hn" class="form-control" placeholder="ระบุ HN">
+          <label class="form-label small fw-semibold mb-1">HN (ลงเต็มเพื่อค้นหาได้)</label>
+          <input type="text" id="hn" class="form-control" placeholder="ระบุ HN เต็ม" oninput="updatePdpaPreview()">
         </div>
         <div class="col-12 col-md-4">
-          <label class="form-label small fw-semibold mb-1">ชื่อ - สกุล</label>
-          <input type="text" id="patientName" class="form-control" placeholder="ชื่อ-นามสกุลผู้ป่วย">
+          <label class="form-label small fw-semibold mb-1">ชื่อ - สกุล (ลงเต็ม)</label>
+          <input type="text" id="patientName" class="form-control" placeholder="เช่น สมชาย ทองดี" oninput="updatePdpaPreview()">
         </div>
         <div class="col-4 col-md-1">
           <label class="form-label small fw-semibold mb-1">อายุ (ปี)</label>
@@ -407,14 +535,14 @@
         </div>
         <div class="col-4 col-md-2">
           <label class="form-label small fw-semibold mb-1">เตียง / หอผู้ป่วย</label>
-          <input type="text" id="bedWard" class="form-control" placeholder="เช่น เตียง 1">
+          <input type="text" id="bedWard" class="form-control" placeholder="เช่น ตึก 7/6">
         </div>
       </div>
 
       <div class="row g-2 mb-3">
         <div class="col-12 col-md-6">
           <label class="form-label small fw-semibold mb-1">การวินิจฉัยโรค (Dx.)</label>
-          <input type="text" id="dx" class="form-control" placeholder="เช่น ESRD, AKI">
+          <input type="text" id="dx" class="form-control" placeholder="เช่น ESRD, AKI on top CKD">
         </div>
         <div class="col-12 col-md-6">
           <label class="form-label small fw-semibold mb-1">แผนก</label>
@@ -453,12 +581,10 @@
       </div>
 
       <div class="row g-3">
-        <!-- Symptoms Checklist -->
         <div class="col-12 col-lg-5">
           <div class="d-flex flex-column gap-1" id="symptomsContainer"></div>
         </div>
 
-        <!-- Weights, Neuro, Respiratory, Lab & Vascular Access -->
         <div class="col-12 col-lg-7">
           <div class="row g-2 mb-3">
             <div class="col-4 col-sm-3">
@@ -499,7 +625,6 @@
             </div>
           </div>
 
-          <!-- GCS, Fall Score (Hendrich II), Pain, Resp, Inotrope, Labs -->
           <div class="row g-2 mb-3">
             <div class="col-4 col-sm-2">
               <label class="form-label small fw-semibold mb-1">GCS: E</label>
@@ -551,7 +676,7 @@
             </div>
           </div>
 
-          <div class="row g-2 mb-3">
+          <div class="row g-2 mb-2">
             <div class="col-6 col-sm-3">
               <label class="form-label small fw-semibold mb-1">Albumin (g/dL)</label>
               <input type="number" step="0.1" id="preAlb" class="form-control text-center" oninput="syncIdhFromMainForm()">
@@ -570,8 +695,53 @@
             </div>
           </div>
 
-          <!-- Vascular Access (No Sign field; Conditional AVF/AVG vs DLC/Perm Cath) -->
-          <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.75); border: 1px solid rgba(212,175,55,0.45);">
+          <!-- ผล Lab เดิมพร้อมวันที่ -->
+          <div class="p-2 p-md-3 rounded-3 mb-3" style="background: rgba(255,255,255,0.84); border: 1px solid rgba(212,175,55,0.5);">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+              <span class="fw-bold small text-success"><i class="bi bi-droplet-fill me-1"></i> ผล Lab เดิม (เมื่อลงข้อมูลจะแสดงในช่อง Note ของ PDF)</span>
+              <div class="input-group input-group-sm" style="width: 215px;">
+                <span class="input-group-text bg-white">วันที่ผล Lab</span>
+                <input type="date" id="labDate" class="form-control">
+              </div>
+            </div>
+            <div class="row g-1">
+              <div class="col-3 col-sm-3">
+                <label class="small text-muted d-block text-center">BUN</label>
+                <input type="text" id="labBun" class="form-control form-control-sm text-center" placeholder="BUN">
+              </div>
+              <div class="col-3 col-sm-3">
+                <label class="small text-muted d-block text-center">Cr</label>
+                <input type="text" id="labCr" class="form-control form-control-sm text-center" placeholder="Cr">
+              </div>
+              <div class="col-3 col-sm-3">
+                <label class="small text-muted d-block text-center">Na</label>
+                <input type="text" id="labNa" class="form-control form-control-sm text-center" placeholder="Na">
+              </div>
+              <div class="col-3 col-sm-3">
+                <label class="small text-muted d-block text-center">K</label>
+                <input type="text" id="labK" class="form-control form-control-sm text-center" placeholder="K">
+              </div>
+              <div class="col-3 col-sm-3">
+                <label class="small text-muted d-block text-center">Cl</label>
+                <input type="text" id="labCl" class="form-control form-control-sm text-center" placeholder="Cl">
+              </div>
+              <div class="col-3 col-sm-3">
+                <label class="small text-muted d-block text-center">HCO₃</label>
+                <input type="text" id="labHco3" class="form-control form-control-sm text-center" placeholder="HCO3">
+              </div>
+              <div class="col-3 col-sm-3">
+                <label class="small text-muted d-block text-center">Ca</label>
+                <input type="text" id="labCa" class="form-control form-control-sm text-center" placeholder="Ca">
+              </div>
+              <div class="col-3 col-sm-3">
+                <label class="small text-muted d-block text-center">P</label>
+                <input type="text" id="labP" class="form-control form-control-sm text-center" placeholder="P">
+              </div>
+            </div>
+          </div>
+
+          <!-- Vascular Access -->
+          <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.78); border: 1px solid rgba(212,175,55,0.45);">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
               <span class="fw-bold small text-success"><i class="bi bi-diagram-3-fill me-1"></i> Vascular Access</span>
               <div class="d-flex gap-2">
@@ -593,7 +763,6 @@
               <label class="pill-btn py-1 px-3" for="va_perm">Perm Cath</label>
             </div>
 
-            <!-- Conditional AVF / AVG: Thrill & Bruit -->
             <div id="avfAvgBox" class="row g-2 mt-1" style="display: none;">
               <div class="col-6">
                 <div class="yn-row">
@@ -615,15 +784,14 @@
               </div>
             </div>
 
-            <!-- Conditional DLC / Perm Cath: A, V, ต่อตรง/ต่อสลับ, Priming -->
             <div id="dlcPermBox" class="row g-2 mt-1" style="display: none;">
               <div class="col-3 col-sm-2">
                 <label class="form-label small fw-semibold mb-1">A (ml)</label>
-                <input type="text" id="cathA" class="form-control text-center" placeholder="A">
+                <input type="text" id="cathA" class="form-control text-center" placeholder="A" oninput="syncAbxPriming()">
               </div>
               <div class="col-3 col-sm-2">
                 <label class="form-label small fw-semibold mb-1">V (ml)</label>
-                <input type="text" id="cathV" class="form-control text-center" placeholder="V">
+                <input type="text" id="cathV" class="form-control text-center" placeholder="V" oninput="syncAbxPriming()">
               </div>
               <div class="col-6 col-sm-4">
                 <label class="form-label small fw-semibold mb-1">การต่อสาย</label>
@@ -640,13 +808,17 @@
               </div>
             </div>
 
-            <!-- Inflammation Y/N -->
             <div class="mt-2">
-              <div class="yn-row">
-                <span class="fw-semibold">Inflammation (บวม แดง ร้อน หนองบริเวณ Access)</span>
-                <div class="yn-group">
-                  <input type="radio" name="vaInflam" id="inf_y" value="Y"><label for="inf_y">Y</label>
-                  <input type="radio" name="vaInflam" id="inf_n" value="N" checked><label for="inf_n">N</label>
+              <div class="yn-row flex-wrap gap-2">
+                <span class="fw-semibold">Inflammation / Infection (บวม แดง ร้อน หนองบริเวณ Access)</span>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="yn-group">
+                    <input type="radio" name="vaInflam" id="inf_y" value="Y" onchange="toggleVascularFields()"><label for="inf_y">Y</label>
+                    <input type="radio" name="vaInflam" id="inf_n" value="N" checked onchange="toggleVascularFields()"><label for="inf_n">N</label>
+                  </div>
+                  <button type="button" id="abxLockTriggerBtn" class="btn btn-danger btn-sm fw-semibold rounded-pill px-3" style="display: none;" onclick="openAbxModal()">
+                    <i class="bi bi-capsule-pill me-1"></i> คำนวณ Antibiotic Lock
+                  </button>
                 </div>
               </div>
             </div>
@@ -778,7 +950,6 @@
           <input type="time" id="hdEndTime" class="form-control text-center">
         </div>
 
-        <!-- Anticoagulant + Auto Total -->
         <div class="col-12 col-md-6">
           <div class="p-2 rounded-3" style="background: rgba(255,255,255,0.78); border: 1px solid rgba(212,175,55,0.45);">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
@@ -816,7 +987,6 @@
         </div>
       </div>
 
-      <!-- Medications -->
       <div class="p-2 p-md-3 rounded-3" style="background: rgba(255,255,255,0.75); border: 1px solid rgba(212,175,55,0.4);">
         <div class="small fw-bold text-success mb-2"><i class="bi bi-capsule me-1"></i> Medications ขณะฟอกเลือด</div>
         <div class="row g-2 align-items-center">
@@ -846,7 +1016,7 @@
       </div>
     </div>
 
-    <!-- 4. ประเมินความเสี่ยงภาวะ IDH (วางใต้ Prescription & Medications และดึงข้อมูลที่กรอกแล้วมาใส่ให้อัตโนมัติ) -->
+    <!-- 4. การประเมินความเสี่ยงภาวะ IDH -->
     <div class="glass-section p-3 p-md-4 mb-3">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div>
@@ -921,23 +1091,26 @@
       </div>
     </div>
 
-    <!-- 6. ตารางบันทึกสัญญาณชีพขณะฟอกเลือด -->
+    <!-- 6. ตารางบันทึกสัญญาณชีพขณะฟอกเลือด + ปุ่มคำนวณ EPO ข้างช่อง Hct -->
     <div id="vsSectionCard" class="glass-section p-3 p-md-4 mb-3">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <span class="section-title-badge"><i class="bi bi-heart-pulse"></i> 6. ตารางบันทึกสัญญาณชีพขณะฟอกเลือด</span>
-        <div class="d-flex align-items-center gap-2">
-          <div class="input-group input-group-sm" style="width: 150px;">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <div class="input-group input-group-sm" style="width: 145px;">
             <span class="input-group-text bg-white">Pre HD BT</span>
             <input type="number" step="0.1" id="preHdBt" class="form-control text-center" placeholder="°C">
           </div>
-          <div class="input-group input-group-sm" style="width: 150px;">
+          <div class="input-group input-group-sm" style="width: 245px;">
             <span class="input-group-text bg-white">Hct (%)</span>
             <input type="number" step="0.1" id="preHdHct" class="form-control text-center" placeholder="%">
+            <button type="button" class="btn btn-gold-emerald fw-semibold" onclick="openEpoModal()" title="กดดูคำนวณยา EPO หน้างาน (ไม่แสดงในฟอร์ม/PDF)">
+              <i class="bi bi-eyedropper"></i> คำนวณ EPO 💉
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- IDH Surveillance Banner (Shows ONLY when user completes IDH Assessment) -->
+      <!-- IDH Surveillance Banner -->
       <div id="idhSurveillanceBanner" class="idh-surveillance-banner">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
           <div>
@@ -976,7 +1149,6 @@
         <span class="section-title-badge"><i class="bi bi-pen"></i> 7. สรุปสารน้ำ ภาวะแทรกซ้อน การให้ความรู้ และลายเซ็น</span>
       </div>
 
-      <!-- Fluid Balance -->
       <div class="row g-2 mb-3">
         <div class="col-6 col-md-2">
           <label class="form-label small fw-semibold mb-1">NSS (ml)</label>
@@ -1004,7 +1176,6 @@
         </div>
       </div>
 
-      <!-- Complications, Nursing Management, Health Education -->
       <div class="row g-3 mb-3">
         <div class="col-12 col-md-4">
           <div class="p-3 rounded-3 h-100" style="background: rgba(255,255,255,0.8); border: 1px solid rgba(212,175,55,0.4);">
@@ -1029,7 +1200,6 @@
         </div>
       </div>
 
-      <!-- Digital Signature Pads for All 3 Roles -->
       <div class="row g-3">
         <div class="col-12 col-md-4">
           <div class="sig-box p-2">
@@ -1056,6 +1226,56 @@
               <button type="button" onclick="clearCanvas('sigNurse')" class="btn btn-sm btn-link text-danger p-0 text-decoration-none">ล้าง</button>
             </div>
             <canvas id="sigNurse" class="sig-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: SHARE LINE FLEX PICKER ================= -->
+  <div class="modal fade" id="shareLineModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 shadow-lg" style="background: #fdfbf7;">
+        <div class="modal-header text-white rounded-top-4" style="background: linear-gradient(135deg, #06c755, #047857);">
+          <div>
+            <h5 class="modal-title fw-bold mb-0"><i class="bi bi-line me-2"></i>ส่งรายงานเคส & รูปใบ HD Sheet เข้ากลุ่ม LINE</h5>
+            <small class="opacity-90">แปลงใบ HD Sheet เป็นรูปดิจิทัลคมชัด + ข้อความรายงานแพทย์ พร้อมส่งเข้ากลุ่มผ่าน LINE Share Picker</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-3 p-md-4">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label small fw-bold text-success mb-1">
+                <i class="bi bi-chat-left-text-fill me-1"></i> ข้อความรายงานเคส (แก้ไขเพิ่มเติมก่อนส่งได้)
+              </label>
+              <textarea id="lineReportText" class="form-control" rows="10" style="font-size: 0.88rem; line-height: 1.5;"></textarea>
+              <div class="small text-muted mt-1">
+                <i class="bi bi-shield-check text-success"></i> ระบบดึงข้อมูลตามการตั้งค่า PDPA ที่เลือกไว้
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label small fw-bold text-success mb-1">
+                <i class="bi bi-file-earmark-image-fill me-1"></i> ตัวอย่างรูปใบ HD Sheet (สร้างจากฟอร์มอัตโนมัติ)
+              </label>
+              <div class="border rounded-3 bg-white p-2 text-center" style="min-height: 240px; max-height: 310px; overflow: auto;">
+                <div id="hdSheetPreviewLoading" class="py-5 text-muted small">
+                  <div class="spinner-border spinner-border-sm text-success me-2"></div>กำลังสร้างรูปใบ HD Sheet...
+                </div>
+                <img id="hdSheetPreviewImg" src="" alt="HD Sheet Preview" class="img-fluid rounded border shadow-sm" style="display: none;">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 d-flex flex-wrap justify-content-between gap-2">
+          <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">ปิด</button>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" onclick="downloadHdSheetPng()" class="btn btn-outline-success rounded-3 fw-semibold">
+              <i class="bi bi-download me-1"></i> บันทึกรูปลงเครื่อง
+            </button>
+            <button type="button" onclick="executeLineFlexShare()" class="btn btn-line-share px-4 shadow-sm">
+              <i class="bi bi-send-fill me-1"></i> เลือกกลุ่ม LINE & ส่ง Flex
+            </button>
           </div>
         </div>
       </div>
@@ -1209,7 +1429,262 @@
     </div>
   </div>
 
-  <!-- ================= 1-PAGE A4 TH SARABUN PRINT TEMPLATE ================= -->
+  <!-- ================= MODAL 3: EPO CALCULATOR ================= -->
+  <div class="modal fade" id="epoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 shadow-lg" style="background: #f0fdf4;">
+        <div class="modal-header text-white rounded-top-4" style="background: linear-gradient(135deg, #047857, #10b981);">
+          <div>
+            <h5 class="modal-title fw-bold mb-0">✨ ระบบคำนวณยา EPO อัจฉริยะ 💉</h5>
+            <small class="opacity-90">สำหรับตรวจสอบหน้างานเท่านั้น (ไม่บันทึกลงใบ HD Sheet และไม่แสดงใน PDF)</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-3 p-md-4">
+          <div class="mb-3">
+            <label class="form-label fw-bold text-success mb-2">💳 1. สิทธิการรักษา (ดึงจากฟอร์มหลักให้อัตโนมัติ)</label>
+            <div class="row g-2">
+              <div class="col-4">
+                <div class="epo-right-card" id="epo-card-sso" onclick="selectEpoRight('sso')">
+                  <div class="fs-4">🏢</div>
+                  <div class="fw-bold small text-primary">ประกันสังคม</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="epo-right-card active" id="epo-card-nhso" onclick="selectEpoRight('nhso')">
+                  <div class="fs-4">💛</div>
+                  <div class="fw-bold small text-warning">บัตรทอง (สปสช.)</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="epo-right-card" id="epo-card-cgd" onclick="selectEpoRight('cgd')">
+                  <div class="fs-4">🏛️</div>
+                  <div class="fw-bold small" style="color:#6d28d9;">เบิกจ่ายตรง</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-3 rounded-4 border mb-3">
+            <div id="epo-nhso-extra" class="mb-2 form-check">
+              <input type="checkbox" class="form-check-input" id="epoIsFirstTime" onchange="autoSuggestEpoQty(); calculateEpoUI();">
+              <label class="form-check-label fw-semibold text-danger" for="epoIsFirstTime">🚨 เป็นการเริ่มฉีดยาครั้งแรก (First time)</label>
+            </div>
+            <div id="epo-cgd-extra" class="mb-2" style="display:none;">
+              <label class="small fw-bold mb-1 d-block">🏥 ประเภทสถานพยาบาล</label>
+              <div class="d-flex gap-3">
+                <label class="form-check-label"><input type="radio" name="epoHospType" value="state" checked onchange="calculateEpoUI()"> หน่วยไต รพ.รัฐ</label>
+                <label class="form-check-label"><input type="radio" name="epoHospType" value="private" onchange="calculateEpoUI()"> หน่วยไต รพ.เอกชน</label>
+              </div>
+            </div>
+
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label small fw-bold text-primary mb-1">📊 ค่า Hct (%)</label>
+                <input type="number" step="0.1" id="epoHctVal" class="form-control form-control-lg text-center fw-bold text-primary" placeholder="ระบุ Hct" oninput="autoSuggestEpoQty(); calculateEpoUI();">
+              </div>
+              <div class="col-6" id="epo-hb-box">
+                <label class="form-label small fw-bold text-danger mb-1">🩸 ค่า Hb (เจาะทุก 3 เดือน)</label>
+                <input type="number" step="0.1" id="epoHbVal" class="form-control form-control-lg text-center fw-bold text-danger" placeholder="ระบุ Hb" oninput="autoSuggestEpoQty(); calculateEpoUI();">
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-3 rounded-4 border mb-3">
+            <div class="row g-2">
+              <div class="col-8">
+                <label class="form-label small fw-bold mb-1">📦 ชนิดของยา EPO</label>
+                <select id="epoDrugSelect" class="form-select" onchange="autoSuggestEpoQty(); calculateEpoUI();"></select>
+              </div>
+              <div class="col-4">
+                <label class="form-label small fw-bold mb-1">🔢 จำนวน (Vial)</label>
+                <input type="number" id="epoVialQty" value="1" min="0" class="form-control text-center fw-bold text-success" oninput="calculateEpoUI()">
+              </div>
+            </div>
+          </div>
+
+          <div id="epoAlertArea" class="mb-3"></div>
+
+          <div class="p-3 rounded-4 text-white mb-3" style="background: linear-gradient(135deg, #059669, #047857);">
+            <div class="row g-2 text-center">
+              <div class="col-4">
+                <div class="small opacity-90">เพดานเบิกได้</div>
+                <div class="fs-4 fw-bold"><span id="epoResBudget">0</span> ฿</div>
+              </div>
+              <div class="col-4">
+                <div class="small opacity-90">ราคายารวม</div>
+                <div class="fs-4 fw-bold"><span id="epoResCost">0</span> ฿</div>
+              </div>
+              <div class="col-4 bg-white text-dark rounded-3 py-1">
+                <div class="small fw-bold">ส่วนต่างชำระ</div>
+                <div class="fs-4 fw-bold"><span id="epoResDiff" class="text-danger">0</span> ฿</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-3 small" style="background: #fefce8; border-left: 4px solid #eab308; color: #713f12;">
+            <strong>💡 เงื่อนไขประจำสิทธิ:</strong>
+            <div id="epoConditionsText" class="mt-1"></div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-secondary rounded-3 px-4" data-bs-dismiss="modal">ปิดหน้าต่าง</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 4: SMART ANTIBIOTIC LOCK CALCULATOR ================= -->
+  <div class="modal fade" id="abxLockModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 shadow-lg" style="background: #f8fafc;">
+        <div class="modal-header text-white rounded-top-4" style="background: linear-gradient(135deg, #0b192c, #0f766e);">
+          <div>
+            <h5 class="modal-title fw-bold mb-0"><i class="bi bi-capsule-pill text-info me-2"></i>Smart Antibiotic Lock Calculator & SOP Guide</h5>
+            <small class="opacity-90">คำนวณการผสมยา Antibiotic Lock หน้างาน (ไม่ดึงผลการคำนวณลงในใบ HD Sheet หรือ PDF)</small>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" onclick="stopAbxAudio()"></button>
+        </div>
+        <div class="modal-body p-3 p-md-4">
+          <div class="alert alert-warning py-2 px-3 small fw-semibold mb-3" style="border-left: 4px solid #d97706;">
+            <i class="bi bi-exclamation-triangle-fill text-warning me-1"></i>
+            กฎเหล็กป้องกันยาตกตะกอน: ดูด <strong>1. 0.9% NSS</strong> &rarr; <strong>2. ยาปฏิชีวนะ</strong> &rarr; <strong>3. Heparin</strong> ตามลำดับเสมอ และกลิ้งเบาๆ ห้ามเขย่าแรง!
+          </div>
+
+          <div id="abxMasterView">
+            <div class="fw-bold text-dark mb-2"><i class="bi bi-hand-index-thumb text-success me-1"></i> เลือกยาปฏิชีวนะสำหรับทำ Catheter Lock:</div>
+            <div class="row g-2" id="abxDrugGrid"></div>
+          </div>
+
+          <div id="abxDetailView" style="display: none;">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <button type="button" class="btn btn-sm btn-outline-dark rounded-pill px-3 fw-semibold" onclick="backToAbxMaster()">
+                <i class="bi bi-arrow-left me-1"></i> เลือกยาตัวอื่น
+              </button>
+              <div class="fw-bold text-success fs-5" id="abxDetailTitle"></div>
+              <span class="badge bg-info text-dark" id="abxStockBadge"></span>
+            </div>
+
+            <div class="mb-2">
+              <div class="small fw-semibold text-secondary mb-1">เลือกสูตรตาม Order แพทย์:</div>
+              <div class="row g-2" id="abxPresetsWrap"></div>
+            </div>
+
+            <div class="row g-2 bg-white p-2 p-md-3 rounded-3 border mb-3">
+              <div class="col-4">
+                <label class="small fw-semibold mb-1">ความเข้มข้น (mg/mL)</label>
+                <input type="number" step="0.1" id="abxTargetConc" class="form-control text-center fw-bold text-primary" oninput="recalcAbx()">
+              </div>
+              <div class="col-4">
+                <label class="small fw-semibold mb-1">ปริมาตรรวม (mL)</label>
+                <input type="number" step="0.5" id="abxTotalVol" class="form-control text-center fw-bold" oninput="recalcAbx()">
+              </div>
+              <div class="col-4">
+                <label class="small fw-semibold mb-1">Heparin 5,000u (mL)</label>
+                <input type="number" step="0.5" id="abxHepVol" class="form-control text-center fw-bold text-danger" oninput="recalcAbx()">
+              </div>
+            </div>
+
+            <div id="abxAlertBox" class="alert alert-danger d-none small fw-semibold py-2 mb-3"></div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-4">
+                <div class="abx-mix-box nss">
+                  <div class="small fw-bold">1. 0.9% NSS</div>
+                  <div class="fs-4 fw-bold" id="abxResNss">3.50</div>
+                  <div class="small">mL (ดูดก่อน)</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="abx-mix-box drug">
+                  <div class="small fw-bold">2. ยาปฏิชีวนะ</div>
+                  <div class="fs-4 fw-bold" id="abxResDrug">0.50</div>
+                  <div class="small" id="abxResDrugMg">mL (25 mg)</div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="abx-mix-box hep">
+                  <div class="small fw-bold">3. Heparin</div>
+                  <div class="fs-4 fw-bold" id="abxResHep">1.00</div>
+                  <div class="small" id="abxResHepConc">mL (1,000 u/mL)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white border rounded-3 p-2 mb-3 text-center">
+              <svg viewBox="0 0 760 195" class="w-100" style="max-height: 165px;">
+                <defs>
+                  <linearGradient id="abxGradNss" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#7dd3fc" /><stop offset="50%" stop-color="#0ea5e9" /><stop offset="100%" stop-color="#0369a1" />
+                  </linearGradient>
+                  <linearGradient id="abxGradDrug" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fde047" /><stop offset="50%" stop-color="#f59e0b" /><stop offset="100%" stop-color="#b45309" />
+                  </linearGradient>
+                  <linearGradient id="abxGradHep" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#f9a8d4" /><stop offset="50%" stop-color="#ec4899" /><stop offset="100%" stop-color="#9d174d" />
+                  </linearGradient>
+                </defs>
+                <rect x="25" y="86" width="42" height="18" rx="4" fill="#94a3b8" />
+                <rect x="67" y="78" width="26" height="34" rx="5" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+                <rect id="abxSvgNss" x="95" y="52" width="250" height="86" fill="url(#abxGradNss)" />
+                <rect id="abxSvgDrug" x="345" y="52" width="70" height="86" fill="url(#abxGradDrug)" />
+                <rect id="abxSvgHep" x="415" y="52" width="110" height="86" fill="url(#abxGradHep)" />
+                <rect x="525" y="51" width="22" height="88" rx="4" fill="#1e293b" />
+                <rect x="547" y="78" width="165" height="34" fill="#cbd5e1" stroke="#64748b" />
+                <rect x="712" y="46" width="18" height="98" rx="6" fill="#334155" />
+                <rect x="93" y="48" width="460" height="94" rx="8" fill="none" stroke="#475569" stroke-width="2.5" />
+                <g font-family="Prompt, sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+                  <text id="abxLabelNss" x="210" y="172" fill="#0369a1">1. NSS 3.50 mL</text>
+                  <text id="abxLabelDrug" x="380" y="190" fill="#b45309">2. ยา 0.50 mL</text>
+                  <text id="abxLabelHep" x="500" y="172" fill="#9d174d">3. Heparin 1.00 mL</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="bg-white border rounded-3 p-2 p-md-3 mb-3">
+              <div class="small fw-bold text-success mb-2"><i class="bi bi-bezier2 me-1"></i> ปริมาตรดูดแยก Lock ตามปีกสาย (Priming + Dead space 0.1 mL)</div>
+              <div class="row g-2 align-items-center">
+                <div class="col-6 col-md-3">
+                  <label class="small text-danger fw-bold">สายแดง Arterial (mL)</label>
+                  <input type="number" step="0.1" value="1.8" id="abxPrimeArt" class="form-control form-control-sm text-center" oninput="updateAbxPriming()">
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="small text-primary fw-bold">สายน้ำเงิน Venous (mL)</label>
+                  <input type="number" step="0.1" value="1.9" id="abxPrimeVen" class="form-control form-control-sm text-center" oninput="updateAbxPriming()">
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="p-2 rounded-2 bg-light border d-flex justify-content-around text-center small">
+                    <div>สายแดง: <strong class="text-danger" id="abxOutArt">1.9 mL</strong></div>
+                    <div>สายน้ำเงิน: <strong class="text-primary" id="abxOutVen">2.0 mL</strong></div>
+                    <div>รวม 2 ข้าง: <strong class="text-success" id="abxOutTot">3.9 mL</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="abxAudioBtn" class="btn btn-emerald w-100 py-2 mb-3 fw-bold" onclick="toggleAbxAudio()">
+              <i class="bi bi-volume-up-fill me-1"></i> <span id="abxAudioText">กดฟังเสียงอธิบายวิธีผสมและข้อควรระวัง</span>
+            </button>
+
+            <div class="p-2 px-3 rounded-3 mb-2 small" style="background:#f0fdf4; border-left:4px solid #10b981;">
+              <strong>วิธีละลาย Stock:</strong> <span id="abxStockText"></span>
+            </div>
+            <div class="p-2 px-3 rounded-3 mb-2 small" style="background:#eff6ff; border-left:4px solid #3b82f6;">
+              <strong>ทริกการผสมให้ใส:</strong> <span id="abxTrickText"></span>
+            </div>
+            <div class="p-2 px-3 rounded-3 small" style="background:#fef2f2; border-left:4px solid #ef4444;">
+              <strong>ข้อควรระวัง:</strong> <span id="abxWarnText"></span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-secondary rounded-3 px-4" data-bs-dismiss="modal" onclick="stopAbxAudio()">ปิดหน้าต่าง</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 1-PAGE A4 TH SARABUN PRINT & DIGITAL SHEET TEMPLATE ================= -->
   <div id="printA4Sheet">
     <div style="text-align: right; font-weight: bold; font-size: 11pt;">FM-HDU-01-000</div>
     <table class="p-table" style="margin-bottom: 3pt;">
@@ -1316,6 +1791,8 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxX9ZziUtNdjWozMhnU_jmYgMDmEIKiDuPT5OjVsprQFfzQ-9gsbPU5Cx8GzIkOEPLS/exec';
+    const LINE_LIFF_ID = '2007331187-ys8wJXRr';
+    const HISTORY_ACCESS_PIN = '3628';
 
     const symptomsList = [
       'Anxiety', 'Sleep disturbance', 'Dyspnea', 'Fever', 'Headache',
@@ -1345,11 +1822,26 @@
     let confirmedIdhResult = null;
     let hendrichModalInstance = null;
     let idhModalInstance = null;
+    let epoModalInstance = null;
+    let abxModalInstance = null;
+    let shareLineModalInstance = null;
+    let historyOffcanvasInstance = null;
+    let isHistoryUnlocked = false;
+    let fetchedRecordsCache = [];
+    let currentHdSheetPngDataUrl = '';
+    let liffReady = false;
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('hdDate').value = new Date().toISOString().split('T')[0];
 
-      // Render Symptoms
+      // Initialize LINE LIFF SDK
+      try {
+        await liff.init({ liffId: LINE_LIFF_ID });
+        liffReady = true;
+      } catch (err) {
+        console.warn('LIFF init warning:', err);
+      }
+
       const sympContainer = document.getElementById('symptomsContainer');
       symptomsList.forEach((sym, idx) => {
         sympContainer.innerHTML += `
@@ -1362,10 +1854,8 @@
           </div>`;
       });
 
-      // Render Dialyzers
       loadDialyzers();
 
-      // Render Hendrich Modal Items
       const hList = document.getElementById('hendrichItemsList');
       hendrichFactors.forEach(item => {
         hList.innerHTML += `
@@ -1375,22 +1865,899 @@
           </label>`;
       });
 
-      // Render Checklists (Complications, Tech, Mgmt, Edu)
       renderPillCheckboxes('compChecks', compOptions, 'comp_chk');
       renderPillCheckboxes('techCompChecks', techOptions, 'tech_chk');
       renderPillCheckboxes('mgmtChecks', mgmtOptions, 'mgmt_chk');
       renderPillCheckboxes('eduChecks', eduOptions, 'edu_chk');
 
-      // Render Initial 5 VS Rows
       for (let i = 0; i < 5; i++) appendVsRow();
-
-      // Initialize Signature Canvases
       ['sigPatient', 'sigDoctor', 'sigNurse'].forEach(initSignaturePad);
+
+      renderAbxMasterCards();
 
       hendrichModalInstance = new bootstrap.Modal(document.getElementById('hendrichModal'));
       idhModalInstance = new bootstrap.Modal(document.getElementById('idhModal'));
+      epoModalInstance = new bootstrap.Modal(document.getElementById('epoModal'));
+      abxModalInstance = new bootstrap.Modal(document.getElementById('abxLockModal'));
+      shareLineModalInstance = new bootstrap.Modal(document.getElementById('shareLineModal'));
+      historyOffcanvasInstance = new bootstrap.Offcanvas(document.getElementById('historySidebar'));
     });
 
+    /* ================= SHARE LINE FLEX & HD SHEET IMAGE GENERATOR ================= */
+    function buildDoctorReportMessage() {
+      const dispId = getDisplayIdentity();
+      const nameStr = dispId.name ? `คุณ ${dispId.name}` : 'ไม่ระบุชื่อ';
+      const hnStr = dispId.hn ? ` (HN: ${dispId.hn})` : '';
+      const ward = document.getElementById('bedWard').value.trim() || '-';
+      const dx = document.getElementById('dx').value.trim() || '-';
+      const e = document.getElementById('gcsE').value.trim() || '4';
+      const v = document.getElementById('gcsV').value.trim() || '5';
+      const m = document.getElementById('gcsM').value.trim() || '6';
+      const resp = document.querySelector('input[name="respSupport"]:checked')?.value || 'Room air';
+      const dyspnea = document.querySelector('input[name="sym_2"]:checked')?.value === 'Y' ? 'มีเหนื่อยหอบ' : 'ไม่มีเหนื่อยหอบ';
+      const hdTime = document.getElementById('hdTime').value.trim() || '4';
+      const ufGoalMl = document.getElementById('fbTotalUfMl').value.trim()
+        || (document.getElementById('totalUf').value ? Math.round(parseFloat(document.getElementById('totalUf').value) * 1000) : '-');
+      const netVal = document.getElementById('fbNetBalance').value.trim() || ufGoalMl;
+
+      const intraNotes = [];
+      document.querySelectorAll('#vsTableBody tr').forEach(tr => {
+        const n = tr.querySelector('.vs-note').value.trim();
+        if (n) intraNotes.push(n);
+      });
+      const techComps = Array.from(document.querySelectorAll('.tech_chk:checked'))
+        .map(c => c.value).filter(v => v !== 'No complication');
+      const clinComps = Array.from(document.querySelectorAll('.comp_chk:checked'))
+        .map(c => c.value).filter(v => v !== 'No complication');
+
+      const intraList = [...intraNotes, ...techComps];
+      const intraText = intraList.length > 0 ? intraList.join(', ') : 'no complication';
+
+      const postComps = [...clinComps];
+      if (document.getElementById('e_hascomp').checked && document.getElementById('e_comp_detail').value.trim()) {
+        postComps.push(document.getElementById('e_comp_detail').value.trim());
+      }
+      const postText = postComps.length > 0 ? postComps.join(', ') : 'no complication';
+
+      return [
+        `เรียนคุณหมอคะ`,
+        `รายงานเคส ${nameStr}${hnStr} ตึก ${ward} Dx. ${dx}`,
+        `E${e}V${v}M${m} หายใจ ${resp} ${dyspnea}`,
+        `Time : ${hdTime} hr.`,
+        `UF ${ufGoalMl} ml`,
+        `Net ${netVal} ml`,
+        `Intra HD : ${intraText}`,
+        `Post HD: ${postText}`
+      ].join('\n');
+    }
+
+    async function renderHdSheetSnapshot() {
+      populatePrintA4Template();
+      const sheetEl = document.getElementById('printA4Sheet');
+      sheetEl.classList.add('snapshot-mode');
+      await new Promise(r => setTimeout(r, 120));
+      const canvas = await html2canvas(sheetEl, {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        useCORS: true
+      });
+      sheetEl.classList.remove('snapshot-mode');
+      return canvas.toDataURL('image/png');
+    }
+
+    async function openShareLineFlexModal() {
+      document.getElementById('lineReportText').value = buildDoctorReportMessage();
+      document.getElementById('hdSheetPreviewLoading').style.display = 'block';
+      document.getElementById('hdSheetPreviewImg').style.display = 'none';
+      currentHdSheetPngDataUrl = '';
+
+      shareLineModalInstance.show();
+
+      try {
+        currentHdSheetPngDataUrl = await renderHdSheetSnapshot();
+        const imgEl = document.getElementById('hdSheetPreviewImg');
+        imgEl.src = currentHdSheetPngDataUrl;
+        imgEl.style.display = 'inline-block';
+      } catch (err) {
+        console.error(err);
+      } finally {
+        document.getElementById('hdSheetPreviewLoading').style.display = 'none';
+      }
+    }
+
+    function downloadHdSheetPng() {
+      if (!currentHdSheetPngDataUrl) return;
+      const link = document.createElement('a');
+      const hn = getDisplayIdentity().hn || 'patient';
+      link.download = `HDSheet_${hn}_${document.getElementById('hdDate').value || 'today'}.png`;
+      link.href = currentHdSheetPngDataUrl;
+      link.click();
+    }
+
+    async function executeLineFlexShare() {
+      const reportText = document.getElementById('lineReportText').value.trim();
+      const dispId = getDisplayIdentity();
+
+      Swal.fire({
+        title: 'กำลังเตรียมรูป HD Sheet & LINE Flex...',
+        text: 'กำลังสร้างลิงก์รูปภาพดิจิทัลคมชัดสำหรับส่งเข้ากลุ่ม LINE',
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+      });
+
+      try {
+        if (!currentHdSheetPngDataUrl) {
+          currentHdSheetPngDataUrl = await renderHdSheetSnapshot();
+        }
+
+        // อัปโหลดรูป HD Sheet ไปยัง Google Drive เพื่อรับ Direct Image URL สำหรับ Flex Message
+        let sheetImgUrl = '';
+        try {
+          const upResp = await fetch(GAS_WEBAPP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'uploadSheetSnapshot',
+              hn: dispId.hn || document.getElementById('hn').value.trim(),
+              hdDate: document.getElementById('hdDate').value,
+              hdSheetImg: currentHdSheetPngDataUrl
+            })
+          });
+          const upJson = await upResp.json();
+          if (upJson && upJson.sheetImgUrl) {
+            sheetImgUrl = upJson.sheetImgUrl;
+          }
+        } catch (uploadErr) {
+          console.warn('Snapshot upload fallback:', uploadErr);
+        }
+
+        Swal.close();
+
+        // สร้างข้อความ + Flex Message (รูป HD Sheet ดิจิทัลคมชัด) ตามตัวอย่าง
+        const messagesToShare = [
+          {
+            type: 'text',
+            text: reportText
+          }
+        ];
+
+        if (sheetImgUrl && sheetImgUrl.startsWith('https://')) {
+          messagesToShare.push({
+            type: 'flex',
+            altText: `ใบ HD Work Sheet - ${dispId.name || 'ผู้ป่วยฟอกเลือด'}`,
+            contents: {
+              type: 'bubble',
+              size: 'giga',
+              hero: {
+                type: 'image',
+                url: sheetImgUrl,
+                size: 'full',
+                aspectRatio: '210:297',
+                aspectMode: 'fit',
+                backgroundColor: '#FFFFFF',
+                action: {
+                  type: 'uri',
+                  uri: sheetImgUrl
+                }
+              },
+              body: {
+                type: 'box',
+                layout: 'vertical',
+                paddingAll: '12px',
+                backgroundColor: '#FBF8F1',
+                contents: [
+                  {
+                    type: 'text',
+                    text: 'HEMODIALYSIS WORK SHEET',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#064E3B'
+                  },
+                  {
+                    type: 'text',
+                    text: `${dispId.name ? 'คุณ ' + dispId.name : 'ผู้ป่วย'} ${dispId.hn ? '(HN: ' + dispId.hn + ')' : ''} | วันที่ ${document.getElementById('hdDate').value || '-'}`,
+                    size: 'xs',
+                    color: '#475569',
+                    wrap: true,
+                    margin: 'xs'
+                  }
+                ]
+              },
+              footer: {
+                type: 'box',
+                layout: 'vertical',
+                paddingAll: '10px',
+                contents: [
+                  {
+                    type: 'button',
+                    style: 'primary',
+                    color: '#047857',
+                    height: 'sm',
+                    action: {
+                      type: 'uri',
+                      label: 'เปิดดูใบ HD Sheet ขนาดเต็ม',
+                      uri: sheetImgUrl
+                    }
+                  }
+                ]
+              }
+            }
+          });
+        }
+
+        if (!liffReady) {
+          await liff.init({ liffId: LINE_LIFF_ID });
+          liffReady = true;
+        }
+
+        if (!liff.isLoggedIn()) {
+          liff.login({ redirectUri: window.location.href });
+          return;
+        }
+
+        if (liff.isApiAvailable('shareTargetPicker')) {
+          const result = await liff.shareTargetPicker(messagesToShare);
+          if (result) {
+            shareLineModalInstance.hide();
+            Swal.fire({
+              icon: 'success',
+              title: 'ส่งเข้ากลุ่ม LINE สำเร็จ!',
+              timer: 1800,
+              showConfirmButton: false
+            });
+          }
+        } else {
+          // Fallback กรณีเปิดนอก LINE App ที่ไม่รองรับ shareTargetPicker
+          const shareUrl = `https://line.me/R/share?text=${encodeURIComponent(reportText + (sheetImgUrl ? '\n\n📄 ดูใบ HD Sheet: ' + sheetImgUrl : ''))}`;
+          window.open(shareUrl, '_blank');
+        }
+
+      } catch (err) {
+        Swal.fire({
+          icon: 'error',
+          title: 'ไม่สามารถเปิด LINE Share Picker ได้',
+          text: err.message || 'กรุณาเปิดผ่านลิงก์ LIFF ในแอป LINE'
+        });
+      }
+    }
+
+    /* ================= PIN-PROTECTED HISTORY SIDEBAR ================= */
+    function requestHistoryAccess() {
+      if (isHistoryUnlocked) {
+        historyOffcanvasInstance.show();
+        searchHdHistory(true);
+        return;
+      }
+
+      Swal.fire({
+        title: 'ยืนยันสิทธิ์เข้าถึงประวัติผู้ป่วย',
+        input: 'password',
+        inputAttributes: {
+          maxlength: 10,
+          autocapitalize: 'off',
+          autocorrect: 'off',
+          autocomplete: 'off',
+          inputmode: 'numeric'
+        },
+        showCancelButton: true,
+        confirmButtonText: 'ยืนยัน',
+        cancelButtonText: 'ยกเลิก',
+        confirmButtonColor: '#047857',
+        preConfirm: (val) => {
+          if (val !== HISTORY_ACCESS_PIN) {
+            Swal.showValidationMessage('รหัสยืนยันไม่ถูกต้อง');
+            return false;
+          }
+          return true;
+        }
+      }).then(res => {
+        if (res.isConfirmed) {
+          isHistoryUnlocked = true;
+          historyOffcanvasInstance.show();
+          searchHdHistory(true);
+        }
+      });
+    }
+
+    async function searchHdHistory(loadRecent = false) {
+      const query = loadRecent ? '' : document.getElementById('historySearchInput').value.trim();
+      const statusEl = document.getElementById('historyStatusText');
+      const container = document.getElementById('historyListContainer');
+
+      statusEl.textContent = 'กำลังดึงข้อมูลจาก Google Sheets...';
+      container.innerHTML = '<div class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm text-success me-2"></div>กำลังค้นหา...</div>';
+
+      try {
+        const url = `${GAS_WEBAPP_URL}?action=history&hn=${encodeURIComponent(query)}`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+
+        if (data.status !== 'success') {
+          statusEl.textContent = 'ไม่สามารถดึงข้อมูลได้';
+          container.innerHTML = `<div class="alert alert-warning small">${data.message || 'กรุณาตรวจสอบการ Deploy Apps Script'}</div>`;
+          return;
+        }
+
+        fetchedRecordsCache = (data.records || []).sort((a, b) => {
+          const tA = new Date(a.timestamp || a.hdDate || 0).getTime();
+          const tB = new Date(b.timestamp || b.hdDate || 0).getTime();
+          return tB - tA;
+        });
+
+        statusEl.textContent = `พบ ${fetchedRecordsCache.length} รายการ (ล่าสุดอยู่บนสุด)`;
+
+        if (fetchedRecordsCache.length === 0) {
+          container.innerHTML = '<div class="text-center py-4 text-muted small">ไม่พบประวัติที่ตรงกับคำค้นหา</div>';
+          return;
+        }
+
+        container.innerHTML = fetchedRecordsCache.map((rec, idx) => `
+          <div class="history-item-card">
+            <div class="d-flex justify-content-between align-items-start mb-1">
+              <span class="badge bg-success">HN: ${rec.hn || '-'}</span>
+              <small class="text-muted">${rec.hdDate || rec.timestamp}</small>
+            </div>
+            <div class="fw-bold text-dark">${rec.patientName || 'ไม่ระบุชื่อ'} <small class="fw-normal text-muted">(${rec.age ? rec.age + ' ปี' : '-'})</small></div>
+            <div class="small text-muted mt-1">
+              <div><strong>สิทธิ์:</strong> ${rec.treatmentRight || '-'} | <strong>HD No:</strong> ${rec.hdNo || '-'}</div>
+              <div><strong>DW:</strong> ${rec.edw || '-'} kg | <strong>Access:</strong> ${rec.vascularSummary || '-'}</div>
+              <div class="text-truncate"><strong>Lab:</strong> ${rec.labSummary || '-'}</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-emerald w-100 mt-2" onclick="applyHistoryRecord(${idx})">
+              <i class="bi bi-box-arrow-in-down-right me-1"></i> ดึงข้อมูลนี้ลงฟอร์มปัจจุบัน
+            </button>
+          </div>
+        `).join('');
+      } catch (err) {
+        statusEl.textContent = 'เชื่อมต่อไม่สำเร็จ';
+        container.innerHTML = `<div class="alert alert-danger small">ไม่สามารถดึงข้อมูลเก่าได้ (${err.message})</div>`;
+      }
+    }
+
+    function applyHistoryRecord(idx) {
+      const rec = fetchedRecordsCache[idx];
+      if (!rec) return;
+
+      document.getElementById('hn').value = rec.hn || '';
+      document.getElementById('patientName').value = rec.patientName || '';
+      document.getElementById('patientAge').value = rec.age || '';
+      document.getElementById('bedWard').value = rec.bedCode || '';
+      document.getElementById('department').value = rec.department || '';
+      document.getElementById('dx').value = rec.dx || '';
+
+      const prevNo = parseInt(rec.hdNo);
+      document.getElementById('hdNo').value = !isNaN(prevNo) ? (prevNo + 1) : (rec.hdNo || '');
+
+      if (rec.treatmentRight) {
+        document.querySelectorAll('input[name="treatmentRight"]').forEach(r => { r.checked = (r.value === rec.treatmentRight); });
+      }
+      if (rec.caseType) {
+        document.querySelectorAll('input[name="caseType"]').forEach(r => { r.checked = (r.value === rec.caseType); });
+      }
+
+      if (rec.postBw) document.getElementById('lastBw').value = rec.postBw;
+      else if (rec.lastBw) document.getElementById('lastBw').value = rec.lastBw;
+      if (rec.edw) document.getElementById('edw').value = rec.edw;
+
+      const p = rec.payload;
+      if (p) {
+        if (p.vaSide) { const sEl = document.querySelector(`input[name="vaSide"][value="${p.vaSide}"]`); if (sEl) sEl.checked = true; }
+        if (p.vaType) { const tEl = document.querySelector(`input[name="vaType"][value="${p.vaType}"]`); if (tEl) { tEl.checked = true; toggleVascularFields(); } }
+        if (p.cathA) document.getElementById('cathA').value = p.cathA;
+        if (p.cathV) document.getElementById('cathV').value = p.cathV;
+        if (p.cathPriming) document.getElementById('cathPriming').value = p.cathPriming;
+        if (p.dialyzer) {
+          const sel = document.getElementById('dialyzerSelect');
+          if (!Array.from(sel.options).some(o => o.value === p.dialyzer)) sel.innerHTML += `<option value="${p.dialyzer}">${p.dialyzer}</option>`;
+          sel.value = p.dialyzer;
+        }
+        if (p.dialysateFlow) document.getElementById('dialysateFlow').value = p.dialysateFlow;
+        if (p.hepLoading) document.getElementById('hepLoading').value = p.hepLoading;
+        if (p.hepMn) document.getElementById('hepMn').value = p.hepMn;
+      }
+
+      calcWeights();
+      calcAnticoag();
+      updatePdpaPreview();
+      historyOffcanvasInstance.hide();
+
+      Swal.fire({
+        icon: 'success',
+        title: 'ดึงข้อมูลเรียบร้อย',
+        text: `โหลดข้อมูลพื้นฐานของ HN ${rec.hn} ลงฟอร์มแล้ว`,
+        timer: 1600,
+        showConfirmButton: false
+      });
+    }
+
+    /* ================= PDPA MASKING HELPERS ================= */
+    function maskHn(rawHn) {
+      const s = String(rawHn || '').trim();
+      if (!s) return '';
+      return s.length <= 2 ? s : s.slice(0, -2) + 'XX';
+    }
+
+    function maskThaiName(rawName) {
+      const s = String(rawName || '').trim();
+      if (!s) return '';
+      return s.split(/\s+/).map(part => {
+        const clean = part.replace(/^(นาย|นางสาว|นาง|ด\.ช\.|ด\.ญ\.|น\.ส\.)/, '');
+        const prefix = part.slice(0, part.length - clean.length);
+        if (clean.length <= 2) return prefix + clean;
+        return prefix + Array.from(clean).slice(0, 3).join('') + 'XX';
+      }).join(' ');
+    }
+
+    function getDisplayIdentity() {
+      const rawHn = document.getElementById('hn').value.trim();
+      const rawName = document.getElementById('patientName').value.trim();
+      const isMasked = document.querySelector('input[name="pdpaMode"]:checked')?.value === 'mask';
+      if (!isMasked) return { hn: rawHn, name: rawName };
+      return { hn: maskHn(rawHn), name: maskThaiName(rawName) };
+    }
+
+    function updatePdpaPreview() {
+      const isMasked = document.querySelector('input[name="pdpaMode"]:checked')?.value === 'mask';
+      const previewEl = document.getElementById('pdpaPreviewText');
+      if (!isMasked) {
+        previewEl.textContent = 'ตัวอย่าง: แสดงข้อมูลเต็มในใบ HD Sheet';
+        return;
+      }
+      const disp = getDisplayIdentity();
+      previewEl.textContent = `แสดงในใบงาน: HN ${disp.hn || '123XX'} | ${disp.name || 'สมชXX ทองXX'}`;
+    }
+
+    /* ================= LAB SUMMARY HELPER ================= */
+    function getFormattedLabSummary() {
+      const dateVal = document.getElementById('labDate').value;
+      const fields = [
+        ['BUN', document.getElementById('labBun').value.trim()],
+        ['Cr', document.getElementById('labCr').value.trim()],
+        ['Na', document.getElementById('labNa').value.trim()],
+        ['K', document.getElementById('labK').value.trim()],
+        ['Cl', document.getElementById('labCl').value.trim()],
+        ['HCO3', document.getElementById('labHco3').value.trim()],
+        ['Ca', document.getElementById('labCa').value.trim()],
+        ['P', document.getElementById('labP').value.trim()]
+      ].filter(pair => pair[1] !== '');
+
+      if (fields.length === 0) return '';
+      const dateTag = dateVal ? ` (${dateVal})` : '';
+      return `Lab${dateTag}: ` + fields.map(([k, v]) => `${k}=${v}`).join(', ');
+    }
+
+    /* ================= ANTIBIOTIC LOCK CALCULATOR ================= */
+    const ABX_DRUGS = [
+      {
+        id: 'vanco_1g', rank: 1, name: 'Vancomycin 1 g (1,000 mg)', shortName: 'Vancomycin 1 g',
+        badgeText: 'ใช้บ่อยอันดับ 1', vialText: 'ขวดผงยา 1,000 mg', stockConc: 50,
+        stockInstruction: 'ละลายผงยา Vancomycin 1 g ด้วย Sterile Water หรือ 0.9% NSS ปริมาตร 20 mL เขย่าจนใสจะได้ Stock 50 mg/mL',
+        defaultTargetConc: 5, defaultTotalVol: 5, defaultHepVol: 1, maxSafeConc: 5, maxSafeHepConc: 2500,
+        presets: [
+          { label: 'สูตร 5 mL: Vanco 5 mg/mL + Heparin 1 mL', conc: 5, total: 5, hep: 1 },
+          { label: 'สูตร 10 mL: Vanco 5 mg/mL + Heparin 2 mL', conc: 5, total: 10, hep: 2 },
+          { label: 'สูตรเจือจาง 5 mL: Vanco 2.5 mg/mL + Hep 0.5 mL', conc: 2.5, total: 5, hep: 0.5 }
+        ],
+        trick: 'ดูด 0.9% NSS รองพื้นเป็นตัวแรกเสมอ ตามด้วย Vancomycin กลิ้งเบาๆ ให้เจือจางก่อนจึงเติม Heparin ปิดท้าย',
+        warning: 'ห้ามใช้ Heparin 5,000 u/mL ผสมตรงกับ Vancomycin โดยไม่เจือจาง หากพบฝ้าขาวหรือตะกอนห้ามฉีดเด็ดขาด'
+      },
+      {
+        id: 'vanco_500', rank: 2, name: 'Vancomycin 500 mg', shortName: 'Vancomycin 500 mg',
+        badgeText: 'ใช้บ่อยอันดับ 2', vialText: 'ขวดผงยา 500 mg', stockConc: 50,
+        stockInstruction: 'ละลายผงยา Vancomycin 500 mg ด้วย Sterile Water หรือ 0.9% NSS ปริมาตร 10 mL จะได้ Stock 50 mg/mL',
+        defaultTargetConc: 5, defaultTotalVol: 5, defaultHepVol: 1, maxSafeConc: 5, maxSafeHepConc: 2500,
+        presets: [
+          { label: 'สูตร 5 mL: Vanco 5 mg/mL + Heparin 1 mL', conc: 5, total: 5, hep: 1 },
+          { label: 'สูตร 10 mL: Vanco 5 mg/mL + Heparin 2 mL', conc: 5, total: 10, hep: 2 }
+        ],
+        trick: 'เรียงลำดับ NSS -> Vancomycin -> Heparin เสมอ กลิ้งกระบอกยาช้าๆ ห้ามเขย่าแรง',
+        warning: 'รอบฟอกเลือดถัดไปต้องดูดยาทิ้ง 3-5 mL ห้าม Flush ยาเข้าตัวผู้ป่วยโดยตรง'
+      },
+      {
+        id: 'ceftazidime', rank: 3, name: 'Ceftazidime 1 g', shortName: 'Ceftazidime 1 g',
+        badgeText: 'เชื้อกรัมลบหลัก', vialText: 'ขวดผงยา 1,000 mg', stockConc: 100,
+        stockInstruction: 'ละลายผงยา Ceftazidime 1 g ด้วย Sterile Water หรือ 0.9% NSS ปริมาตร 10 mL จะได้ Stock 100 mg/mL',
+        defaultTargetConc: 5, defaultTotalVol: 5, defaultHepVol: 1, maxSafeConc: 10, maxSafeHepConc: 2500,
+        presets: [
+          { label: 'สูตรมาตรฐาน IDSA: 5 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 5, total: 5, hep: 1 },
+          { label: 'สูตรเข้มข้น 10 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 10, total: 5, hep: 1 }
+        ],
+        trick: 'ตั้งทิ้งไว้สักครู่หลังละลายผงยาเพื่อไล่ฟองก๊าซ CO2 ออกให้หมดก่อนดูดมาผสม',
+        warning: 'เข้ากันได้ดีกับ Heparin 1,000-2,500 u/mL ควรผสมใหม่ก่อนใช้งาน'
+      },
+      {
+        id: 'amikacin', rank: 4, name: 'Amikacin (500 mg / 2 mL)', shortName: 'Amikacin 500 mg',
+        badgeText: 'มี High Alert Order', vialText: 'ยาน้ำพร้อมใช้ 250 mg/mL', stockConc: 250,
+        stockInstruction: 'ยาน้ำพร้อมใช้ความเข้มข้นสูง 250 mg/mL ดูดจากขวดมาเจือจางกับ NSS ได้โดยตรง',
+        defaultTargetConc: 2, defaultTotalVol: 5, defaultHepVol: 1, maxSafeConc: 5, maxSafeHepConc: 5000,
+        presets: [
+          { label: 'สูตรมาตรฐาน IDSA: 2 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 2, total: 5, hep: 1 },
+          { label: 'สูตร 5 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 5, total: 5, hep: 1 },
+          { label: 'ออเดอร์พิเศษ: Amikacin 100 mg + Heparin 4 mL (รวม 4.4 mL)', conc: 22.73, total: 4.4, hep: 4 }
+        ],
+        trick: 'แนะนำใช้ Syringe 1 mL (Tuberculin) ดูดยาเพื่อให้ได้ปริมาตรที่แม่นยำ',
+        warning: 'ระวังพิษต่อหูชั้นใน (Ototoxicity) หากใช้ความเข้มข้นสูงเกิน 5 mg/mL และห้าม Overfill เด็ดขาด'
+      },
+      {
+        id: 'gentamicin', rank: 5, name: 'Gentamicin (80 mg / 2 mL)', shortName: 'Gentamicin 80 mg',
+        badgeText: 'Aminoglycoside', vialText: 'ยาน้ำพร้อมใช้ 40 mg/mL', stockConc: 40,
+        stockInstruction: 'ยาน้ำพร้อมใช้ความเข้มข้น 40 mg/mL (80 mg/2 mL) ดูดใช้งานได้ทันที',
+        defaultTargetConc: 2, defaultTotalVol: 5, defaultHepVol: 1, maxSafeConc: 5, maxSafeHepConc: 2500,
+        presets: [
+          { label: 'สูตรมาตรฐาน IDSA: 2 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 2, total: 5, hep: 1 },
+          { label: 'สูตรต่ำ 1 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 1, total: 5, hep: 1 }
+        ],
+        trick: 'ดูด 0.9% NSS 3.75 mL รองพื้นก่อน แล้วใช้ Syringe 1 mL ดูด Gentamicin 0.25 mL ตามด้วย Heparin 1 mL',
+        warning: 'ห้ามใช้ความเข้มข้นสูงเกิน 2-5 mg/mL เพราะเสี่ยงเกิดพิษต่อประสาทหูและการทรงตัว'
+      },
+      {
+        id: 'cefazolin', rank: 6, name: 'Cefazolin 1 g', shortName: 'Cefazolin 1 g',
+        badgeText: 'เชื้อกรัมบวก (MSSA)', vialText: 'ขวดผงยา 1,000 mg', stockConc: 100,
+        stockInstruction: 'ละลายผงยา Cefazolin 1 g ด้วย Sterile Water หรือ 0.9% NSS ปริมาตร 10 mL จะได้ Stock 100 mg/mL',
+        defaultTargetConc: 5, defaultTotalVol: 5, defaultHepVol: 1, maxSafeConc: 10, maxSafeHepConc: 2500,
+        presets: [
+          { label: 'สูตรมาตรฐาน IDSA: 5 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 5, total: 5, hep: 1 },
+          { label: 'สูตรเข้มข้น 10 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 10, total: 5, hep: 1 }
+        ],
+        trick: 'ละลายผงยาให้ใสสนิทก่อนดูดมาผสมกับ NSS และ Heparin',
+        warning: 'ตรวจสอบประวัติแพ้ยากลุ่ม Penicillin / Cephalosporin ก่อนเตรียมยาทุกครั้ง'
+      },
+      {
+        id: 'ciprofloxacin', rank: 7, name: 'Ciprofloxacin (200 mg / 100 mL)', shortName: 'Ciprofloxacin IV',
+        badgeText: 'ระวังตกตะกอนสูง', vialText: 'ขวดสารละลายพร้อมใช้ 2 mg/mL', stockConc: 2,
+        stockInstruction: 'ใช้สารละลายจากขวด IV Infusion พร้อมใช้ (2 mg/mL) โดยดูดผ่านเทคนิคปลอดเชื้อ',
+        defaultTargetConc: 0.2, defaultTotalVol: 5, defaultHepVol: 1, maxSafeConc: 0.2, maxSafeHepConc: 1000,
+        presets: [
+          { label: 'สูตรมาตรฐานปลอดภัย: 0.2 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 0.2, total: 5, hep: 1 }
+        ],
+        trick: 'ต้องเจือจางให้เหลือความเข้มข้นไม่เกิน 0.2 mg/mL และใส่ NSS รองพื้นก่อนเสมอ',
+        warning: 'ห้ามเพิ่มความเข้มข้นเกิน 0.2 mg/mL และห้ามแช่เย็นสารละลายที่ผสมแล้วเพราะจะตกผลึก'
+      },
+      {
+        id: 'ampicillin', rank: 8, name: 'Ampicillin 1 g', shortName: 'Ampicillin 1 g',
+        badgeText: 'ความคงตัวสั้น', vialText: 'ขวดผงยา 1,000 mg', stockConc: 100,
+        stockInstruction: 'ละลายผงยา Ampicillin 1 g ด้วย Sterile Water (SWFI) ปริมาตร 10 mL จะได้ Stock 100 mg/mL',
+        defaultTargetConc: 10, defaultTotalVol: 5, defaultHepVol: 1, maxSafeConc: 10, maxSafeHepConc: 2500,
+        presets: [
+          { label: 'สูตรมาตรฐาน IDSA: 10 mg/mL (รวม 5 mL + Hep 1 mL)', conc: 10, total: 5, hep: 1 }
+        ],
+        trick: 'ควรใช้ Sterile Water ละลายผงยาตั้งต้นและผสมทันทีก่อนปิดแผลสายฟอกเลือด',
+        warning: 'ความคงตัวสั้นมาก (8-24 ชม.) ห้ามเก็บ Stock ไว้ใช้ข้ามวัน ต้องผสมใหม่สดทุกครั้ง'
+      }
+    ];
+
+    let currentAbxDrug = null;
+    let isAbxSpeaking = false;
+
+    function renderAbxMasterCards() {
+      const grid = document.getElementById('abxDrugGrid');
+      grid.innerHTML = ABX_DRUGS.map(d => `
+        <div class="col-6 col-md-3">
+          <button type="button" class="abx-card-btn" onclick="selectAbxDrug('${d.id}')">
+            <span class="badge ${d.rank <= 3 ? 'bg-warning text-dark' : 'bg-light text-dark'} mb-1">#${d.rank} ${d.badgeText}</span>
+            <div class="fw-bold text-dark">${d.shortName}</div>
+            <div class="small text-muted">${d.vialText}</div>
+            <div class="small text-success fw-semibold mt-1">เป้าหมาย: ${d.defaultTargetConc} mg/mL &rarr;</div>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function syncAbxPriming() {
+      const a = parseFloat(document.getElementById('cathA').value);
+      const v = parseFloat(document.getElementById('cathV').value);
+      if (!isNaN(a)) document.getElementById('abxPrimeArt').value = a;
+      if (!isNaN(v)) document.getElementById('abxPrimeVen').value = v;
+      updateAbxPriming();
+    }
+
+    function openAbxModal() {
+      syncAbxPriming();
+      backToAbxMaster();
+      abxModalInstance.show();
+    }
+
+    function backToAbxMaster() {
+      stopAbxAudio();
+      document.getElementById('abxDetailView').style.display = 'none';
+      document.getElementById('abxMasterView').style.display = 'block';
+    }
+
+    function selectAbxDrug(id) {
+      stopAbxAudio();
+      currentAbxDrug = ABX_DRUGS.find(x => x.id === id);
+      if (!currentAbxDrug) return;
+
+      document.getElementById('abxMasterView').style.display = 'none';
+      document.getElementById('abxDetailView').style.display = 'block';
+      document.getElementById('abxDetailTitle').textContent = currentAbxDrug.name;
+      document.getElementById('abxStockBadge').textContent = `Stock: ${currentAbxDrug.stockConc} mg/mL`;
+      document.getElementById('abxStockText').textContent = currentAbxDrug.stockInstruction;
+      document.getElementById('abxTrickText').textContent = currentAbxDrug.trick;
+      document.getElementById('abxWarnText').textContent = currentAbxDrug.warning;
+
+      const wrap = document.getElementById('abxPresetsWrap');
+      wrap.innerHTML = currentAbxDrug.presets.map((p, idx) => `
+        <div class="col-12 col-md-6">
+          <button type="button" class="abx-preset-btn w-100 ${idx === 0 ? 'active' : ''}" onclick="applyAbxPreset(${idx}, this)">
+            <i class="bi bi-check-circle-fill text-success me-1"></i> ${p.label}
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('abxTargetConc').value = currentAbxDrug.defaultTargetConc;
+      document.getElementById('abxTotalVol').value = currentAbxDrug.defaultTotalVol;
+      document.getElementById('abxHepVol').value = currentAbxDrug.defaultHepVol;
+      recalcAbx();
+      updateAbxPriming();
+    }
+
+    function applyAbxPreset(idx, btn) {
+      if (!currentAbxDrug) return;
+      document.querySelectorAll('.abx-preset-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const p = currentAbxDrug.presets[idx];
+      document.getElementById('abxTargetConc').value = p.conc;
+      document.getElementById('abxTotalVol').value = p.total;
+      document.getElementById('abxHepVol').value = p.hep;
+      recalcAbx();
+    }
+
+    function recalcAbx() {
+      if (!currentAbxDrug) return;
+      const targetConc = parseFloat(document.getElementById('abxTargetConc').value) || 0;
+      const totalVol = parseFloat(document.getElementById('abxTotalVol').value) || 5;
+      const hepVol = parseFloat(document.getElementById('abxHepVol').value) || 0;
+
+      const totalMg = targetConc * totalVol;
+      const drugVol = totalMg / currentAbxDrug.stockConc;
+      const nssVol = totalVol - drugVol - hepVol;
+      const hepConc = totalVol > 0 ? (hepVol * 5000) / totalVol : 0;
+
+      document.getElementById('abxResNss').textContent = Math.max(0, nssVol).toFixed(2);
+      document.getElementById('abxResDrug').textContent = drugVol.toFixed(2);
+      document.getElementById('abxResDrugMg').textContent = `mL (${totalMg.toFixed(1)} mg)`;
+      document.getElementById('abxResHep').textContent = hepVol.toFixed(2);
+      document.getElementById('abxResHepConc').textContent = `mL (${Math.round(hepConc).toLocaleString()} u/mL)`;
+
+      const alertBox = document.getElementById('abxAlertBox');
+      const warns = [];
+      if (nssVol < 0) warns.push('ปริมาตรยาและ Heparin เกินปริมาตรรวมที่กำหนด');
+      if (targetConc > currentAbxDrug.maxSafeConc) warns.push(`HIGH ALERT: ความเข้มข้น ${targetConc} mg/mL สูงกว่าเกณฑ์มาตรฐาน (${currentAbxDrug.maxSafeConc} mg/mL)`);
+      if (hepConc > currentAbxDrug.maxSafeHepConc) warns.push(`ระวังตกตะกอน: Heparin สุดท้าย ${Math.round(hepConc).toLocaleString()} u/mL เกิน ${currentAbxDrug.maxSafeHepConc.toLocaleString()} u/mL`);
+
+      if (warns.length > 0) {
+        alertBox.innerHTML = warns.join('<br>');
+        alertBox.classList.remove('d-none');
+      } else {
+        alertBox.classList.add('d-none');
+      }
+
+      const safeNss = Math.max(0, nssVol);
+      const sum = Math.max(0.1, safeNss + drugVol + hepVol);
+      const wNss = (safeNss / sum) * 430;
+      const wDrug = (drugVol / sum) * 430;
+      const wHep = (hepVol / sum) * 430;
+
+      document.getElementById('abxSvgNss').setAttribute('x', 95);
+      document.getElementById('abxSvgNss').setAttribute('width', wNss);
+      document.getElementById('abxSvgDrug').setAttribute('x', 95 + wNss);
+      document.getElementById('abxSvgDrug').setAttribute('width', wDrug);
+      document.getElementById('abxSvgHep').setAttribute('x', 95 + wNss + wDrug);
+      document.getElementById('abxSvgHep').setAttribute('width', wHep);
+
+      document.getElementById('abxLabelNss').textContent = `1. NSS ${safeNss.toFixed(2)} mL`;
+      document.getElementById('abxLabelDrug').textContent = `2. ยา ${drugVol.toFixed(2)} mL`;
+      document.getElementById('abxLabelHep').textContent = `3. Heparin ${hepVol.toFixed(2)} mL`;
+    }
+
+    function updateAbxPriming() {
+      const a = parseFloat(document.getElementById('abxPrimeArt').value) || 0;
+      const v = parseFloat(document.getElementById('abxPrimeVen').value) || 0;
+      document.getElementById('abxOutArt').textContent = `${(a + 0.1).toFixed(1)} mL`;
+      document.getElementById('abxOutVen').textContent = `${(v + 0.1).toFixed(1)} mL`;
+      document.getElementById('abxOutTot').textContent = `${(a + v + 0.2).toFixed(1)} mL`;
+    }
+
+    function toggleAbxAudio() {
+      if (isAbxSpeaking) { stopAbxAudio(); return; }
+      if (!currentAbxDrug || !('speechSynthesis' in window)) return;
+
+      const targetConc = parseFloat(document.getElementById('abxTargetConc').value) || 0;
+      const totalVol = parseFloat(document.getElementById('abxTotalVol').value) || 5;
+      const hepVol = parseFloat(document.getElementById('abxHepVol').value) || 0;
+      const drugVol = (targetConc * totalVol) / currentAbxDrug.stockConc;
+      const nssVol = Math.max(0, totalVol - drugVol - hepVol);
+
+      const text = `วิธีเตรียมยา ${currentAbxDrug.shortName} ปริมาตรรวม ${totalVol} ซีซี ขั้นที่ 1 ${currentAbxDrug.stockInstruction} ขั้นที่ 2 ดูดนอร์มัลซาไลน์ ${nssVol.toFixed(2)} ซีซี รองพื้นก่อน ขั้นที่ 3 ดูดยา ${currentAbxDrug.shortName} ${drugVol.toFixed(2)} ซีซี กลิ้งเบาๆ ขั้นที่ 4 ดูดเฮพาริน ${hepVol.toFixed(2)} ซีซี ปิดท้าย ห้ามเขย่าแรง และส่องไฟตรวจความใสก่อนฉีด`;
+
+      isAbxSpeaking = true;
+      document.getElementById('abxAudioText').textContent = 'กำลังอธิบาย... (กดเพื่อหยุดเสียง)';
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = 'th-TH';
+      utt.onend = () => stopAbxAudio();
+      utt.onerror = () => stopAbxAudio();
+      window.speechSynthesis.speak(utt);
+    }
+
+    function stopAbxAudio() {
+      isAbxSpeaking = false;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const txt = document.getElementById('abxAudioText');
+      if (txt) txt.textContent = 'กดฟังเสียงอธิบายวิธีผสมและข้อควรระวัง';
+    }
+
+    /* ================= EPO CALCULATOR ================= */
+    const dbDrugsEpo = {
+      sso: [
+        { name: 'Hemaplus 4000U', price: 208 },
+        { name: 'Eprex 4000U', price: 1415 },
+        { name: 'Recommon 5000U', price: 1628 },
+        { name: 'Hemax 4000U', price: 560 },
+        { name: 'Epokine 4000U', price: 350 },
+        { name: 'Espogen 4000U', price: 350 },
+        { name: 'Eporon 4000U', price: 300 },
+        { name: 'Bioyetin 4000U', price: 300 },
+        { name: 'Epiao 4000U', price: 270 },
+        { name: 'Renogen 4000U', price: 270 },
+        { name: 'Binocrit 5000U', price: 1155 }
+      ],
+      nhso: [
+        { name: 'Hemaplus 4000U (✨ แนะนำ)', price: 208 },
+        { name: 'Epiao 4000U (✨ แนะนำ)', price: 192 },
+        { name: 'Renogen 4000U (✨ แนะนำ)', price: 196 },
+        { name: 'Epokine 4000U', price: 216 },
+        { name: 'Espogen 4000U', price: 216 },
+        { name: 'Eporon 4000U', price: 216 },
+        { name: 'Binocrit 5000U', price: 1155 },
+        { name: 'Eprex 4000U', price: 1415 }
+      ],
+      cgd: [
+        { name: 'Epiao 4000U', price: 192 },
+        { name: 'Renogen 4000U', price: 196 },
+        { name: 'Hemaplus 4000U', price: 208 },
+        { name: 'Epokine 4000U', price: 216 },
+        { name: 'Eporon 4000U', price: 216 },
+        { name: 'Espogen 4000U', price: 216 },
+        { name: 'Hema-plus 4000U', price: 352 },
+        { name: 'Hemax 4000U', price: 380 },
+        { name: 'Hypercrit 4000U', price: 380 },
+        { name: 'Eposis 4000U', price: 668 },
+        { name: 'Eprex 4000U', price: 1016 },
+        { name: 'Binocrit 4000U', price: 1016 },
+        { name: 'EPOTIV 4000U', price: 1016 },
+        { name: 'Binocrit 5000U', price: 1155 },
+        { name: 'Recomon 5000U', price: 1295 },
+        { name: 'NESP 30ug', price: 2390 },
+        { name: 'Mircera 75ug', price: 5035 }
+      ]
+    };
+
+    let currentEpoRight = 'nhso';
+
+    function openEpoModal() {
+      const mainHct = document.getElementById('preHdHct').value;
+      if (mainHct) document.getElementById('epoHctVal').value = mainHct;
+
+      const mainRight = document.querySelector('input[name="treatmentRight"]:checked')?.value || '';
+      if (mainRight === 'ประกันสังคม') selectEpoRight('sso');
+      else if (['จ่ายตรง', 'รัฐวิสาหกิจ', 'อปท', 'อบต'].includes(mainRight)) selectEpoRight('cgd');
+      else selectEpoRight('nhso');
+
+      epoModalInstance.show();
+    }
+
+    function selectEpoRight(right) {
+      currentEpoRight = right;
+      document.querySelectorAll('.epo-right-card').forEach(c => c.classList.remove('active'));
+      document.getElementById('epo-card-' + right).classList.add('active');
+
+      document.getElementById('epo-nhso-extra').style.display = (right === 'nhso') ? 'block' : 'none';
+      document.getElementById('epo-hb-box').style.display = (right === 'nhso') ? 'block' : 'none';
+      document.getElementById('epo-cgd-extra').style.display = (right === 'cgd') ? 'block' : 'none';
+
+      const sel = document.getElementById('epoDrugSelect');
+      sel.innerHTML = dbDrugsEpo[right].map((d, i) => `<option value="${i}">${d.name} (${d.price} ฿)</option>`).join('');
+
+      let cond = '';
+      if (right === 'sso') cond = '• ฟอกเลือด ≥ 2 ครั้ง/สัปดาห์ และ ≥ 4 ชม./ครั้ง<br>• ระบบบวกค่าฉีด 50 บาท/เข็ม อัตโนมัติ<br>• ยอมให้ส่วนต่างเกินวงเงินได้ไม่เกิน 100 บาท';
+      else if (right === 'nhso') cond = '• ค่า Hb เจาะทุก 3 เดือน (สปสช. อนุมัติ 180 บาท/เข็ม)<br>• Hb < 10 จ่าย 2 เข็ม / Hb 10-11.9 จ่าย 1 เข็ม';
+      else cond = '• รพ.รัฐ ไม่กำหนดค่า Hct และไม่จำกัดจำนวน<br>• รพ.เอกชน เบิกได้เมื่อ Hct ≤ 39%';
+      document.getElementById('epoConditionsText').innerHTML = cond;
+
+      autoSuggestEpoQty();
+      calculateEpoUI();
+    }
+
+    function autoSuggestEpoQty() {
+      const hct = parseFloat(document.getElementById('epoHctVal').value);
+      const hb = parseFloat(document.getElementById('epoHbVal').value);
+      const drugIdx = document.getElementById('epoDrugSelect').value || 0;
+      const qtyInput = document.getElementById('epoVialQty');
+
+      if (isNaN(hct) && isNaN(hb)) return;
+
+      if (currentEpoRight === 'sso' && !isNaN(hct)) {
+        let maxBudget = hct >= 39.1 ? 0 : (hct > 36.0 ? 750 : 1125);
+        if (maxBudget > 0) {
+          const costPerVial = dbDrugsEpo.sso[drugIdx].price + 50;
+          const sug = Math.floor((maxBudget + 100) / costPerVial);
+          qtyInput.value = sug > 0 ? sug : 1;
+        } else qtyInput.value = 0;
+      } else if (currentEpoRight === 'nhso') {
+        const isFirst = document.getElementById('epoIsFirstTime').checked;
+        let maxQty = 0;
+        if (isFirst && hct >= 30) maxQty = 0;
+        else if (!isNaN(hb)) maxQty = hb >= 12 ? 0 : (hb >= 10 ? 1 : 2);
+        else if (!isNaN(hct)) maxQty = hct >= 36 ? 0 : (hct >= 33 ? 1 : 2);
+        qtyInput.value = maxQty;
+      } else if (currentEpoRight === 'cgd') {
+        if (parseInt(qtyInput.value) === 0) qtyInput.value = 1;
+      }
+    }
+
+    function calculateEpoUI() {
+      const alertArea = document.getElementById('epoAlertArea');
+      alertArea.innerHTML = '';
+
+      const hct = parseFloat(document.getElementById('epoHctVal').value);
+      const hb = parseFloat(document.getElementById('epoHbVal').value);
+      let qty = parseInt(document.getElementById('epoVialQty').value) || 0;
+      const drugIdx = document.getElementById('epoDrugSelect').value || 0;
+      const hospType = document.querySelector('input[name="epoHospType"]:checked')?.value;
+
+      if (isNaN(hct) && isNaN(hb) && !(currentEpoRight === 'cgd' && hospType === 'state')) {
+        document.getElementById('epoResBudget').textContent = '0';
+        document.getElementById('epoResCost').textContent = '0';
+        document.getElementById('epoResDiff').textContent = '0';
+        return;
+      }
+
+      let maxBudget = 0, totalCost = 0, isBlocked = false;
+      const addAlert = (msg, cls) => { alertArea.innerHTML += `<div class="alert ${cls} py-2 px-3 mb-2 small fw-semibold">${msg}</div>`; };
+
+      if (currentEpoRight === 'sso') {
+        const price = dbDrugsEpo.sso[drugIdx].price;
+        totalCost = (price * qty) + (50 * qty);
+        if (hct >= 39.1) { addAlert('❌ Hct ≥ 39.1% ไม่อนุมัติให้เบิกจ่ายยา EPO', 'alert-danger'); isBlocked = true; }
+        else maxBudget = hct > 36.0 ? 750 : 1125;
+        if (!isBlocked && totalCost > maxBudget) {
+          const diff = totalCost - maxBudget;
+          if (diff <= 100) addAlert(`✅ อนุโลมจ่ายยาได้: เกินวงเงิน ${diff} บาท (ไม่เกิน 100 บาท)`, 'alert-info');
+          else addAlert(`⚠️ เกินวงเงินไป ${diff.toLocaleString()} บาท (เกินเพดาน 100 บาท) กรุณาเก็บส่วนต่าง`, 'alert-warning');
+        }
+      } else if (currentEpoRight === 'nhso') {
+        const isFirst = document.getElementById('epoIsFirstTime').checked;
+        const price = dbDrugsEpo.nhso[drugIdx].price;
+        totalCost = price * qty;
+        if (isFirst && hct >= 30) { addAlert('❌ First time Hct ต้อง < 30%', 'alert-danger'); isBlocked = true; }
+        if (!isBlocked) {
+          if (!isNaN(hb)) {
+            if (hb >= 12) { addAlert('❌ Hb ≥ 12 ไม่สามารถเบิกจ่ายได้', 'alert-danger'); isBlocked = true; }
+            else if (hb >= 10) { maxBudget = 180; if (qty > 1) addAlert('⚠️ เงื่อนไข Hb อนุมัติ 1 เข็ม', 'alert-warning'); }
+            else { maxBudget = 360; if (qty > 2) addAlert('⚠️ สปสช. จ่ายสูงสุด 2 เข็ม/สัปดาห์', 'alert-warning'); }
+          } else if (!isNaN(hct)) {
+            if (hct >= 36) { addAlert('❌ Hct ≥ 36% ไม่อนุมัติ', 'alert-danger'); isBlocked = true; }
+            else if (hct >= 33) { maxBudget = 180; if (qty > 1) addAlert('⚠️ เงื่อนไข Hct อนุมัติ 1 เข็ม', 'alert-warning'); }
+            else { maxBudget = 360; if (qty > 2) addAlert('⚠️ สปสช. จ่ายสูงสุด 2 เข็ม/สัปดาห์', 'alert-warning'); }
+          }
+        }
+        if (!isBlocked && totalCost > maxBudget) addAlert(`🔔 คนไข้ชำระส่วนต่าง ${(totalCost - maxBudget).toLocaleString()} บาท`, 'alert-warning');
+      } else if (currentEpoRight === 'cgd') {
+        const price = dbDrugsEpo.cgd[drugIdx].price;
+        totalCost = price * qty;
+        if (hospType === 'private' && hct >= 39.1) { addAlert('❌ รพ.เอกชน เบิกไม่ได้ (Hct ต้อง ≤ 39%)', 'alert-danger'); isBlocked = true; }
+        else maxBudget = totalCost;
+      }
+
+      if (isBlocked) { maxBudget = 0; totalCost = 0; document.getElementById('epoVialQty').value = 0; }
+      const diff = Math.max(0, totalCost - maxBudget);
+      document.getElementById('epoResBudget').textContent = maxBudget.toLocaleString();
+      document.getElementById('epoResCost').textContent = totalCost.toLocaleString();
+      document.getElementById('epoResDiff').textContent = diff.toLocaleString();
+    }
+
+    /* ================= STANDARD FORM LOGIC ================= */
     function renderPillCheckboxes(containerId, items, cls) {
       const el = document.getElementById(containerId);
       items.forEach((txt, idx) => {
@@ -1417,15 +2784,11 @@
       const postBw = parseFloat(document.getElementById('postBw').value);
 
       let gain = '';
-      if (!isNaN(preBw) && !isNaN(lastBw)) {
-        gain = (preBw - lastBw).toFixed(2);
-      }
+      if (!isNaN(preBw) && !isNaN(lastBw)) gain = (preBw - lastBw).toFixed(2);
       document.getElementById('wtGain').value = gain;
 
       let totalUf = '';
-      if (!isNaN(preBw) && !isNaN(edw)) {
-        totalUf = Math.max(0, (preBw - edw) + meal + fluid).toFixed(2);
-      }
+      if (!isNaN(preBw) && !isNaN(edw)) totalUf = Math.max(0, (preBw - edw) + meal + fluid).toFixed(2);
       document.getElementById('totalUf').value = totalUf;
 
       if (totalUf && !document.getElementById('fbTotalUfMl').dataset.manual) {
@@ -1433,19 +2796,20 @@
         calcFluidBalance();
       }
 
-      if (!isNaN(preBw) && !isNaN(postBw)) {
-        document.getElementById('wtLoss').value = (preBw - postBw).toFixed(2);
-      } else {
-        document.getElementById('wtLoss').value = '';
-      }
+      if (!isNaN(preBw) && !isNaN(postBw)) document.getElementById('wtLoss').value = (preBw - postBw).toFixed(2);
+      else document.getElementById('wtLoss').value = '';
 
       syncIdhFromMainForm();
     }
 
     function toggleVascularFields() {
       const selected = document.querySelector('input[name="vaType"]:checked')?.value || '';
+      const isInfected = document.querySelector('input[name="vaInflam"]:checked')?.value === 'Y';
+      const isCath = (selected === 'DLC' || selected === 'Perm Cath');
+
       document.getElementById('avfAvgBox').style.display = (selected === 'AVF' || selected === 'AVG') ? 'flex' : 'none';
-      document.getElementById('dlcPermBox').style.display = (selected === 'DLC' || selected === 'Perm Cath') ? 'flex' : 'none';
+      document.getElementById('dlcPermBox').style.display = isCath ? 'flex' : 'none';
+      document.getElementById('abxLockTriggerBtn').style.display = (isCath && isInfected) ? 'inline-block' : 'none';
     }
 
     function loadDialyzers() {
@@ -1496,7 +2860,6 @@
       }
     }
 
-    /* Hendrich II Fall Risk Model */
     function openHendrichModal() {
       calcHendrichModal();
       hendrichModalInstance.show();
@@ -1504,27 +2867,19 @@
 
     function calcHendrichModal() {
       let sum = 0;
-      document.querySelectorAll('.hendrich-chk:checked').forEach(chk => {
-        sum += parseInt(chk.value || 0);
-      });
+      document.querySelectorAll('.hendrich-chk:checked').forEach(chk => { sum += parseInt(chk.value || 0); });
       document.getElementById('hendrichTotalDisplay').textContent = sum;
       const box = document.getElementById('hendrichResultBox');
       const label = document.getElementById('hendrichRiskLabel');
       if (sum >= 5) {
-        box.style.background = '#fef2f2';
-        box.style.borderColor = '#dc2626';
-        label.textContent = 'ความเสี่ยงสูงต่อการพลัดตกหกล้ม (High Risk ≥ 5)';
-        label.className = 'fw-bold fs-5 text-danger';
+        box.style.background = '#fef2f2'; box.style.borderColor = '#dc2626';
+        label.textContent = 'ความเสี่ยงสูงต่อการพลัดตกหกล้ม (High Risk ≥ 5)'; label.className = 'fw-bold fs-5 text-danger';
       } else if (sum >= 1) {
-        box.style.background = '#fffbeb';
-        box.style.borderColor = '#d97706';
-        label.textContent = 'ความเสี่ยงปานกลาง (Moderate Risk 1-4)';
-        label.className = 'fw-bold fs-5 text-warning';
+        box.style.background = '#fffbeb'; box.style.borderColor = '#d97706';
+        label.textContent = 'ความเสี่ยงปานกลาง (Moderate Risk 1-4)'; label.className = 'fw-bold fs-5 text-warning';
       } else {
-        box.style.background = '#ecfdf5';
-        box.style.borderColor = '#10b981';
-        label.textContent = 'ความเสี่ยงต่ำ (Low Risk 0)';
-        label.className = 'fw-bold fs-5 text-success';
+        box.style.background = '#ecfdf5'; box.style.borderColor = '#10b981';
+        label.textContent = 'ความเสี่ยงต่ำ (Low Risk 0)'; label.className = 'fw-bold fs-5 text-success';
       }
       return sum;
     }
@@ -1535,24 +2890,16 @@
       hendrichModalInstance.hide();
     }
 
-    /* IDH Risk Assessment Model (Auto-pulls from main form) */
     function syncIdhFromMainForm() {
       const age = parseFloat(document.getElementById('patientAge').value);
-      if (!isNaN(age)) {
-        document.getElementById('idhAgeGroup').value = age >= 75 ? '2' : (age >= 65 ? '1' : '0');
-      }
+      if (!isNaN(age)) document.getElementById('idhAgeGroup').value = age >= 75 ? '2' : (age >= 65 ? '1' : '0');
       const alb = parseFloat(document.getElementById('preAlb').value);
-      if (!isNaN(alb)) {
-        document.getElementById('idhAlbGroup').value = alb < 3.0 ? '2' : (alb < 3.5 ? '1' : '0');
-      }
+      if (!isNaN(alb)) document.getElementById('idhAlbGroup').value = alb < 3.0 ? '2' : (alb < 3.5 ? '1' : '0');
       document.getElementById('idhCritInotrope').checked = document.getElementById('preHdInotrope').checked;
-
       const edw = parseFloat(document.getElementById('edw').value);
       if (!isNaN(edw)) document.getElementById('idhDw').value = edw;
-
       const totalUfKg = parseFloat(document.getElementById('totalUf').value);
       if (!isNaN(totalUfKg)) document.getElementById('idhUfGoal').value = Math.round(totalUfKg * 1000);
-
       const hdTime = parseFloat(document.getElementById('hdTime').value);
       if (!isNaN(hdTime)) document.getElementById('idhTime').value = hdTime;
     }
@@ -1564,17 +2911,11 @@
     }
 
     function calcIdhModal() {
-      let score = 0;
-      let isCritical = false;
-
+      let score = 0, isCritical = false;
       score += parseInt(document.getElementById('idhAgeGroup').value || 0);
       score += parseInt(document.getElementById('idhAlbGroup').value || 0);
       score += parseInt(document.getElementById('idhSbpGroup').value || 0);
-
-      document.querySelectorAll('.idh-cm:checked').forEach(c => {
-        score += parseInt(c.value || 0);
-      });
-
+      document.querySelectorAll('.idh-cm:checked').forEach(c => { score += parseInt(c.value || 0); });
       if (document.getElementById('idhCritInotrope').checked) { score += 5; isCritical = true; }
       if (document.getElementById('idhCritSepsis').checked) { score += 5; isCritical = true; }
       if (document.getElementById('idhCritAntihyp').checked) { score += 2; }
@@ -1586,7 +2927,6 @@
       const ufrBox = document.getElementById('idhUfrBox');
       const ufrKgBox = document.getElementById('idhUfrKgBox');
       const ufrBadge = document.getElementById('idhUfrBadge');
-
       ufrBox.className = 'ufr-metric-card';
       ufrKgBox.className = 'ufr-metric-card';
 
@@ -1596,58 +2936,35 @@
         document.getElementById('idhUfrNum').textContent = ufr;
         document.getElementById('idhUfrKgNum').textContent = ufrKg.toFixed(1);
         ufrBox.classList.add('safe');
-
-        if (ufrKg > 13) {
-          score += 2;
-          ufrKgBox.classList.add('high');
-          ufrBadge.className = 'badge bg-danger';
-          ufrBadge.textContent = '+2 เกินเกณฑ์';
-        } else if (ufrKg > 10) {
-          score += 1;
-          ufrKgBox.classList.add('warn');
-          ufrBadge.className = 'badge bg-warning text-dark';
-          ufrBadge.textContent = '+1 เฝ้าระวัง';
-        } else {
-          ufrKgBox.classList.add('safe');
-          ufrBadge.className = 'badge bg-success';
-          ufrBadge.textContent = 'ปกติ (0)';
-        }
+        if (ufrKg > 13) { score += 2; ufrKgBox.classList.add('high'); ufrBadge.className = 'badge bg-danger'; ufrBadge.textContent = '+2 เกินเกณฑ์'; }
+        else if (ufrKg > 10) { score += 1; ufrKgBox.classList.add('warn'); ufrBadge.className = 'badge bg-warning text-dark'; ufrBadge.textContent = '+1 เฝ้าระวัง'; }
+        else { ufrKgBox.classList.add('safe'); ufrBadge.className = 'badge bg-success'; ufrBadge.textContent = 'ปกติ (0)'; }
       } else {
         document.getElementById('idhUfrNum').textContent = '-';
         document.getElementById('idhUfrKgNum').textContent = '-';
-        ufrBadge.className = 'badge bg-secondary';
-        ufrBadge.textContent = 'รอข้อมูล';
+        ufrBadge.className = 'badge bg-secondary'; ufrBadge.textContent = 'รอข้อมูล';
       }
 
-      const prevVal = parseInt(document.querySelector('input[name="idhPrev"]:checked')?.value || 0);
-      score += prevVal;
-
+      score += parseInt(document.querySelector('input[name="idhPrev"]:checked')?.value || 0);
       document.getElementById('idhModalScore').textContent = score;
       const resBox = document.getElementById('idhModalResult');
       const resTitle = document.getElementById('idhModalTitle');
       const resAdv = document.getElementById('idhModalAdvice');
 
-      let level = 'low';
-      let titleText = '';
-      let adviceText = '';
-
+      let level = 'low', titleText = '', adviceText = '';
       if (isCritical || score >= 6) {
-        level = 'high';
-        resBox.className = 'p-3 rounded-3 idh-high';
+        level = 'high'; resBox.className = 'p-3 rounded-3 idh-high';
         titleText = isCritical ? 'ความเสี่ยงสูง / วิกฤต (Critical High Risk)' : 'ความเสี่ยงสูง (High Risk)';
         adviceText = 'เฝ้าระวัง V/S ทุก 5-15 นาที, ตั้ง Cool Dialysate (35.0-35.5°C), ปรับ BFR/UF แบบค่อยเป็นค่อยไป และเตรียม 0.9% NSS ข้างเตียง';
       } else if (score >= 3) {
-        level = 'mod';
-        resBox.className = 'p-3 rounded-3 idh-mod';
+        level = 'mod'; resBox.className = 'p-3 rounded-3 idh-mod';
         titleText = 'ความเสี่ยงปานกลาง (Moderate Risk)';
         adviceText = 'เฝ้าระวัง V/S ทุก 15-30 นาที, พิจารณา Cool Dialysate (35.5-36.0°C) และงดรับประทานอาหารมื้อใหญ่ขณะฟอกเลือด';
       } else {
-        level = 'low';
-        resBox.className = 'p-3 rounded-3 idh-low';
+        level = 'low'; resBox.className = 'p-3 rounded-3 idh-low';
         titleText = 'ความเสี่ยงต่ำ (Low Risk)';
         adviceText = 'วัดสัญญาณชีพ (BP, PR) ทุก 30-60 นาที และตั้งค่าอัตราการดึงน้ำตามมาตรฐาน';
       }
-
       resTitle.textContent = titleText;
       resAdv.textContent = adviceText;
       return { score, level, titleText, adviceText };
@@ -1656,7 +2973,6 @@
     function confirmIdhAssessment() {
       const res = calcIdhModal();
       confirmedIdhResult = res;
-
       const mini = document.getElementById('idhMiniBadge');
       mini.textContent = `${res.titleText} (${res.score} คะแนน)`;
       mini.className = `badge rounded-pill px-3 py-2 ${res.level === 'high' ? 'bg-danger' : (res.level === 'mod' ? 'bg-warning text-dark' : 'bg-success')}`;
@@ -1666,7 +2982,6 @@
       banner.style.display = 'block';
       document.getElementById('idhBannerTitle').textContent = `ผลการประเมินภาวะ IDH: ${res.titleText} (${res.score} คะแนน)`;
       document.getElementById('idhBannerAdvice').textContent = `แนวทางเฝ้าระวัง: ${res.adviceText}`;
-
       idhModalInstance.hide();
     }
 
@@ -1678,7 +2993,6 @@
       mini.className = 'badge bg-secondary rounded-pill px-3 py-2';
     }
 
-    /* Vital Signs Table: Auto Current Time, Split BP (/), Auto-Append Row */
     function getCurrentHHMM() {
       const now = new Date();
       return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
@@ -1729,10 +3043,7 @@
       card.scrollIntoView({ behavior: 'smooth', block: 'start' });
       const timeInputs = document.querySelectorAll('.vs-time');
       for (const inp of timeInputs) {
-        if (!inp.value.trim()) {
-          inp.focus();
-          break;
-        }
+        if (!inp.value.trim()) { inp.focus(); break; }
       }
     }
 
@@ -1744,14 +3055,10 @@
       document.getElementById('fbTotalReplace').value = totalRep > 0 ? totalRep : '';
 
       const ufMl = parseFloat(document.getElementById('fbTotalUfMl').value) || 0;
-      if (ufMl > 0 || totalRep > 0) {
-        document.getElementById('fbNetBalance').value = ufMl - totalRep;
-      } else {
-        document.getElementById('fbNetBalance').value = '';
-      }
+      if (ufMl > 0 || totalRep > 0) document.getElementById('fbNetBalance').value = ufMl - totalRep;
+      else document.getElementById('fbNetBalance').value = '';
     }
 
-    /* Digital Signature Pads */
     const sigState = {};
     function initSignaturePad(canvasId) {
       const canvas = document.getElementById(canvasId);
@@ -1780,20 +3087,8 @@
         return { x: clientX - rect.left, y: clientY - rect.top };
       }
 
-      const start = (e) => {
-        sigState[canvasId].drawing = true;
-        sigState[canvasId].hasInk = true;
-        const p = getPos(e);
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-      };
-      const move = (e) => {
-        if (!sigState[canvasId].drawing) return;
-        e.preventDefault();
-        const p = getPos(e);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-      };
+      const start = (e) => { sigState[canvasId].drawing = true; sigState[canvasId].hasInk = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      const move = (e) => { if (!sigState[canvasId].drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
       const end = () => { sigState[canvasId].drawing = false; };
 
       canvas.addEventListener('mousedown', start);
@@ -1816,7 +3111,6 @@
       return document.getElementById(canvasId).toDataURL('image/png');
     }
 
-    /* Collect Full Form Payload */
     function collectPayload() {
       const caseType = document.querySelector('input[name="caseType"]:checked')?.value || '';
       const treatmentRight = document.querySelector('input[name="treatmentRight"]:checked')?.value || '';
@@ -1836,10 +3130,7 @@
         vaDetail += ` (A:${a}, V:${v}, ${dir}, Priming:${prim})`;
       }
 
-      const rxModes = ['rx_ro', 'rx_portable', 'rx_hdf']
-        .filter(id => document.getElementById(id).checked)
-        .map(id => document.getElementById(id).value).join(', ');
-
+      const rxModes = ['rx_ro', 'rx_portable', 'rx_hdf'].filter(id => document.getElementById(id).checked).map(id => document.getElementById(id).value).join(', ');
       const isNoHep = document.getElementById('noHeparinCheck').checked;
       const anticoagSummary = isNoHep
         ? `No Heparin (NSS ${document.getElementById('nssFlushMl').value} ml q ${document.getElementById('nssFlushMin').value} min)`
@@ -1872,9 +3163,7 @@
         const ufr = tr.querySelector('.vs-ufr').value.trim();
         const tot = tr.querySelector('.vs-total').value.trim();
         const note = tr.querySelector('.vs-note').value.trim();
-        if (t || pr || bp || bfr || note) {
-          vsRows.push({ time: t, pr, rr, bp, bfr, vp, tmp, ufr, total: tot, note });
-        }
+        if (t || pr || bp || bfr || note) vsRows.push({ time: t, pr, rr, bp, bfr, vp, tmp, ufr, total: tot, note });
       });
 
       const comps = Array.from(document.querySelectorAll('.comp_chk:checked')).map(c => c.value);
@@ -1902,6 +3191,16 @@
         wtLoss: document.getElementById('wtLoss').value,
         fallScore: document.getElementById('fallScore').value,
         idhSummary: confirmedIdhResult ? `${confirmedIdhResult.titleText} (${confirmedIdhResult.score} คะแนน)` : '',
+        labSummary: getFormattedLabSummary(),
+        vaSide,
+        vaType,
+        cathA: document.getElementById('cathA').value,
+        cathV: document.getElementById('cathV').value,
+        cathPriming: document.getElementById('cathPriming').value,
+        dialyzer: document.getElementById('dialyzerSelect').value,
+        dialysateFlow: document.getElementById('dialysateFlow').value,
+        hepLoading: document.getElementById('hepLoading').value,
+        hepMn: document.getElementById('hepMn').value,
         vascularSummary: vaDetail,
         rxMachineSummary: `${rxModes} | Machine #${document.getElementById('machineNo').value} | Dialyzer: ${document.getElementById('dialyzerSelect').value} (Use ${document.getElementById('dialyzerUseNo').value}) | Flow: ${document.getElementById('dialysateFlow').value}`,
         rxTempTimeSummary: `Temp ${document.getElementById('dialysateTemp').value}°C | Conduct ${document.getElementById('dialysateConduct').value} | HD ${document.getElementById('hdTime').value} hr (${document.getElementById('hdStartTime').value}-${document.getElementById('hdEndTime').value})`,
@@ -1918,12 +3217,11 @@
       };
     }
 
-    /* Save to Google Drive & Google Sheets */
     async function saveToGoogleWorkspace() {
       const payload = collectPayload();
       Swal.fire({
         title: 'กำลังบันทึกข้อมูลและลายเซ็น...',
-        text: 'กำลังส่งข้อมูลเข้า Google Sheets และเก็บรูปลายเซ็นลง Google Drive',
+        text: 'กำลังส่งข้อมูลเข้า Google Sheets (เก็บ HN เต็มสำหรับค้นหา) และเก็บรูปลายเซ็นลง Google Drive',
         allowOutsideClick: false,
         didOpen: () => Swal.showLoading()
       });
@@ -1943,29 +3241,25 @@
           confirmButtonColor: '#047857'
         });
       } catch (err) {
-        Swal.fire({
-          icon: 'error',
-          title: 'เกิดข้อผิดพลาดในการเชื่อมต่อ',
-          text: err.message
-        });
+        Swal.fire({ icon: 'error', title: 'เกิดข้อผิดพลาดในการเชื่อมต่อ', text: err.message });
       }
     }
 
-    /* Populate 1-Page A4 TH Sarabun Print Layout */
-    function printA4PDF() {
+    function populatePrintA4Template() {
       const p = collectPayload();
+      const dispId = getDisplayIdentity();
+
       document.getElementById('pr_caseType').textContent = p.caseType;
       document.getElementById('pr_date').textContent = p.hdDate || '....../....../......';
       document.getElementById('pr_right').textContent = p.treatmentRight || '....................';
       document.getElementById('pr_dept').textContent = p.department || '....................';
-      document.getElementById('pr_name').textContent = p.patientName || '........................................';
+      document.getElementById('pr_name').textContent = dispId.name || '........................................';
       document.getElementById('pr_age').textContent = p.age || '.....';
-      document.getElementById('pr_hn').textContent = p.hn || '....................';
+      document.getElementById('pr_hn').textContent = dispId.hn || '....................';
       document.getElementById('pr_bed').textContent = p.bedCode || '....................';
       document.getElementById('pr_dx').textContent = p.dx || '........................................';
       document.getElementById('pr_hdno').textContent = p.hdNo || '........';
 
-      // Symptoms Column
       const symLines = symptomsList.map((s, i) => {
         const val = document.querySelector(`input[name="sym_${i}"]:checked`)?.value || '-';
         return `${s}: <strong>${val}</strong>`;
@@ -1976,7 +3270,6 @@
       symLines.push(`Alb: ${document.getElementById('preAlb').value || '-'} | Plt: ${document.getElementById('prePlt').value || '-'}`);
       document.getElementById('pr_sympCol').innerHTML = symLines.join('<br>');
 
-      // Weights & Vascular Column
       document.getElementById('pr_bwCol').innerHTML = [
         `Last BW: ${p.lastBw || '-'} kg | Pre BW: ${p.preBw || '-'} kg`,
         `E. DW: ${p.edw || '-'} kg | Wt. Gain: <strong>${p.wtGain || '-'}</strong> kg`,
@@ -1987,7 +3280,6 @@
         `<hr style="margin:2pt 0;"><strong>Vascular Access:</strong><br>${p.vascularSummary || '-'}`
       ].join('<br>');
 
-      // Prescription Columns
       const rxModes = ['rx_ro', 'rx_portable', 'rx_hdf'].filter(id => document.getElementById(id).checked).map(id => document.getElementById(id).value).join(', ');
       document.getElementById('pr_rxMode').textContent = rxModes || 'Standard HD';
 
@@ -2007,7 +3299,6 @@
         `<hr style="margin:2pt 0;"><strong>Medications:</strong><br>${p.medSummary || '-'}`
       ].join('<br>');
 
-      // F / I / E
       const fList = ['f_waste', 'f_vol', 'f_k'].filter(id => document.getElementById(id).checked).map(id => '• ' + document.getElementById(id).value);
       const iList = ['i_set', 'i_comp', 'i_vs'].filter(id => document.getElementById(id).checked).map(id => '• ' + document.getElementById(id).value);
       const eList = [];
@@ -2020,17 +3311,25 @@
       document.getElementById('pr_iCol').innerHTML = iList.join('<br>') || '-';
       document.getElementById('pr_eCol').innerHTML = eList.join('<br>') || '-';
 
-      // Pre HD BT & Hct (No Start HD after Hct) + Optional IDH Result
       document.getElementById('pr_bt').textContent = document.getElementById('preHdBt').value || '______';
       document.getElementById('pr_hct').textContent = document.getElementById('preHdHct').value || '______';
       document.getElementById('pr_idhLine').innerHTML = p.idhSummary ? `| <strong>IDH Risk:</strong> ${p.idhSummary}` : '';
 
-      // VS Table Rows (Minimum 5 rows)
+      const printRows = p.vsRows.map(r => Object.assign({}, r));
+      if (p.labSummary) {
+        const emptyNoteRow = printRows.find(r => !r.note);
+        if (emptyNoteRow) {
+          emptyNoteRow.note = p.labSummary;
+        } else {
+          printRows.push({ time: '', pr: '', rr: '', bp: '', bfr: '', vp: '', tmp: '', ufr: '', total: '', note: p.labSummary });
+        }
+      }
+
       const vsBody = document.getElementById('pr_vsBody');
       vsBody.innerHTML = '';
-      const totalPrintRows = Math.max(5, p.vsRows.length);
+      const totalPrintRows = Math.max(5, printRows.length);
       for (let i = 0; i < totalPrintRows; i++) {
-        const r = p.vsRows[i] || {};
+        const r = printRows[i] || {};
         vsBody.innerHTML += `
           <tr style="text-align:center; height: 15pt;">
             <td>${r.time || ''}</td>
@@ -2046,7 +3345,6 @@
           </tr>`;
       }
 
-      // Fluid Balance
       document.getElementById('pr_fbNss').textContent = document.getElementById('fbNss').value || '-';
       document.getElementById('pr_fbGlu').textContent = document.getElementById('fbGlucose').value || '-';
       document.getElementById('pr_fbExt').textContent = document.getElementById('fbExtra').value || '-';
@@ -2054,7 +3352,6 @@
       document.getElementById('pr_fbUf').textContent = document.getElementById('fbTotalUfMl').value || '-';
       document.getElementById('pr_fbNet').textContent = document.getElementById('fbNetBalance').value || '-';
 
-      // Complications, Mgmt, Health Ed
       const comps = Array.from(document.querySelectorAll('.comp_chk:checked')).map(c => c.value);
       const techs = Array.from(document.querySelectorAll('.tech_chk:checked')).map(c => c.value);
       const mgmts = Array.from(document.querySelectorAll('.mgmt_chk:checked')).map(c => c.value);
@@ -2063,11 +3360,13 @@
       document.getElementById('pr_compCol').innerHTML = `<strong>Clinical:</strong> ${comps.join(', ') || '-'}<br><strong>Technical:</strong> ${techs.join(', ') || '-'}`;
       document.getElementById('pr_mgmtEduCol').innerHTML = `<strong>Mgmt:</strong> ${mgmts.join(', ') || '-'}<br><strong>Health Ed:</strong> ${edus.join(', ') || '-'}<br><strong>Note:</strong> ${document.getElementById('postHdNote').value || '-'}`;
 
-      // Signatures
       document.getElementById('pr_sigPatientWrap').innerHTML = p.patientSignImg ? `<img src="${p.patientSignImg}" class="p-sig-img">` : '........................................';
       document.getElementById('pr_sigDoctorWrap').innerHTML = p.doctorSignImg ? `<img src="${p.doctorSignImg}" class="p-sig-img">` : '........................................';
       document.getElementById('pr_sigNurseWrap').innerHTML = p.nurseSignImg ? `<img src="${p.nurseSignImg}" class="p-sig-img">` : '........................................';
+    }
 
+    function printA4PDF() {
+      populatePrintA4Template();
       window.print();
     }
 
@@ -2082,10 +3381,11 @@
         confirmButtonColor: '#dc2626'
       }).then(res => {
         if (res.isConfirmed) {
-          document.querySelectorAll('input[type="text"], input[type="number"], input[type="time"]').forEach(i => i.value = '');
+          document.querySelectorAll('input[type="text"], input[type="number"], input[type="time"], input[type="date"]').forEach(i => i.value = '');
           document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(i => i.checked = false);
           document.getElementById('hdDate').value = new Date().toISOString().split('T')[0];
           document.getElementById('ct_c2000').checked = true;
+          document.getElementById('pdpa_full').checked = true;
           document.getElementById('resp_ra').checked = true;
           document.getElementById('inf_n').checked = true;
           document.getElementById('rx_ro').checked = true;
@@ -2096,6 +3396,7 @@
           document.getElementById('dialysateHco3').value = '32';
           document.getElementById('dialysateNa').value = '138';
           document.getElementById('hdTime').value = '4';
+          updatePdpaPreview();
           toggleVascularFields();
           handleNoHeparin();
           clearIdhAssessment();
