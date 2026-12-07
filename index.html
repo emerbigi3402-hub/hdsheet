@@ -212,6 +212,54 @@
       color: #fff;
     }
 
+    /* Sidebar Navigation Items */
+    .sidebar-nav-btn {
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 0.85rem;
+      padding: 0.7rem 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      transition: all 0.18s;
+    }
+    .sidebar-nav-btn:hover, .sidebar-nav-btn.active {
+      background: linear-gradient(135deg, #064e3b, #047857);
+      color: #ffffff;
+      border-color: var(--gold-mid);
+    }
+
+    .month-group-header {
+      background: linear-gradient(90deg, #ecfdf5, #fefce8);
+      border-left: 4px solid #047857;
+      border-radius: 0.55rem;
+      padding: 0.4rem 0.75rem;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: #064e3b;
+      margin-top: 0.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .compact-history-table th {
+      background: #064e3b;
+      color: #ffffff;
+      font-size: 0.75rem;
+      padding: 0.35rem 0.3rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .compact-history-table td {
+      font-size: 0.76rem;
+      padding: 0.35rem 0.3rem;
+      vertical-align: middle;
+      background: #ffffff;
+    }
+
     .vs-table th {
       background: linear-gradient(135deg, #064e3b, #047857);
       color: #fffdf7;
@@ -282,15 +330,6 @@
     .ufr-metric-card.safe { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
     .ufr-metric-card.warn { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
     .ufr-metric-card.high { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
-
-    .history-item-card {
-      background: #ffffff;
-      border: 1.5px solid rgba(212, 175, 55, 0.55);
-      border-radius: 0.95rem;
-      padding: 0.85rem;
-      margin-bottom: 0.75rem;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-    }
 
     .epo-right-card {
       background: #ffffff;
@@ -422,25 +461,71 @@
 </head>
 <body>
 
-  <!-- ================= SIDEBAR: ประวัติ HD SHEET เก่า (ยืนยันรหัสก่อนเข้า) ================= -->
-  <div class="offcanvas offcanvas-start" tabindex="-1" id="historySidebar" style="background: #fdfbf7; border-right: 2px solid var(--gold-mid); width: 390px;">
+  <!-- ================= SIDEBAR: บันทึก HD | ประวัติ HD | ตั้งค่า ================= -->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="appSidebar" style="background: #fdfbf7; border-right: 2px solid var(--gold-mid); width: 430px; max-width: 95vw;">
     <div class="offcanvas-header text-white" style="background: linear-gradient(135deg, #064e3b, #047857);">
-      <h5 class="offcanvas-title fw-bold"><i class="bi bi-clock-history me-2"></i>ประวัติ HD Sheet เก่า</h5>
+      <h5 class="offcanvas-title fw-bold"><i class="bi bi-menu-button-wide me-2"></i>เมนูระบบ HD</h5>
       <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
     </div>
     <div class="offcanvas-body">
-      <label class="form-label small fw-bold text-success">ค้นหาด้วย HN เต็ม หรือ ชื่อผู้ป่วย</label>
-      <div class="input-group mb-2">
-        <input type="text" id="historySearchInput" class="form-control" placeholder="พิมพ์ HN เต็ม หรือ ชื่อ..." onkeydown="if(event.key==='Enter') searchHdHistory(false)">
-        <button type="button" class="btn btn-emerald" onclick="searchHdHistory(false)"><i class="bi bi-search"></i> ค้นหา</button>
-      </div>
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <span id="historyStatusText" class="small text-muted">พร้อมดึงข้อมูลล่าสุด</span>
-        <button type="button" class="btn btn-sm btn-outline-success rounded-pill" onclick="searchHdHistory(true)">
-          <i class="bi bi-arrow-clockwise"></i> โหลดล่าสุด
+
+      <!-- 3 Main Sidebar Menu Buttons -->
+      <div class="d-flex flex-column gap-2 mb-3">
+        <button type="button" id="navTabRecord" class="sidebar-nav-btn active" onclick="switchSidebarTab('record')">
+          <i class="bi bi-pencil-square"></i> บันทึก HD
+        </button>
+        <button type="button" id="navTabHistory" class="sidebar-nav-btn" onclick="switchSidebarTab('history')">
+          <i class="bi bi-table"></i> ประวัติ HD
+        </button>
+        <button type="button" id="navTabSettings" class="sidebar-nav-btn" onclick="switchSidebarTab('settings')">
+          <i class="bi bi-gear-fill"></i> ตั้งค่า
         </button>
       </div>
-      <div id="historyListContainer"></div>
+
+      <!-- TAB 1: บันทึก HD -->
+      <div id="sidebarTabRecord">
+        <div class="p-3 rounded-3 bg-white border">
+          <div class="fw-bold text-success mb-2">บันทึก HD ปัจจุบัน</div>
+          <p class="small text-muted mb-3">กลับสู่หน้ากรอกฟอร์มใบ HD Work Sheet ปัจจุบัน หรือบันทึกข้อมูลและลายเซ็นลง Google Drive / Google Sheets</p>
+          <div class="d-grid gap-2">
+            <button type="button" class="btn btn-emerald" onclick="historyOffcanvasInstance.hide()">
+              <i class="bi bi-arrow-right-circle me-1"></i> ไปที่หน้าฟอร์มบันทึก HD
+            </button>
+            <button type="button" class="btn btn-gold-emerald" onclick="historyOffcanvasInstance.hide(); saveToGoogleWorkspace();">
+              <i class="bi bi-cloud-arrow-up-fill me-1"></i> บันทึก Drive/Sheet
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ประวัติ HD (ตารางรายวัน แยกตามเดือน แสดง HN / ชื่อ สมชXX / UF / complication + กดดูแบบโมเดลได้ทุกคอลัมน์) -->
+      <div id="sidebarTabHistory" style="display: none;">
+        <div class="input-group input-group-sm mb-2">
+          <input type="text" id="historySearchInput" class="form-control" placeholder="ค้นหา HN หรือ ชื่อ" onkeydown="if(event.key==='Enter') searchHdHistory(false)">
+          <button type="button" class="btn btn-emerald" onclick="searchHdHistory(false)"><i class="bi bi-search"></i></button>
+          <button type="button" class="btn btn-outline-success" onclick="searchHdHistory(true)" title="โหลดล่าสุด"><i class="bi bi-arrow-clockwise"></i></button>
+        </div>
+        <div id="historyStatusText" class="small text-muted mb-2"></div>
+        <div id="historyGroupedTables"></div>
+      </div>
+
+      <!-- TAB 3: ตั้งค่า (ย้ายการตั้งค่าแสดงผล HN / ชื่อ-สกุล PDPA มาไว้ที่นี่) -->
+      <div id="sidebarTabSettings" style="display: none;">
+        <div class="p-3 rounded-3 bg-white border">
+          <div class="fw-bold text-success mb-2">
+            <i class="bi bi-shield-lock-fill me-1"></i> ตั้งค่าการแสดงผล HN / ชื่อ-สกุล ในใบ HD Sheet, PDF & LINE Flex (PDPA)
+          </div>
+          <div class="d-flex flex-column gap-2 mb-2">
+            <input type="radio" class="pill-input" name="pdpaMode" id="pdpa_full" value="full" checked onchange="updatePdpaPreview()">
+            <label class="pill-btn justify-content-start" for="pdpa_full">แสดงเต็ม</label>
+
+            <input type="radio" class="pill-input" name="pdpaMode" id="pdpa_mask" value="mask" onchange="updatePdpaPreview()">
+            <label class="pill-btn justify-content-start" for="pdpa_mask">ปิดบังบางส่วน (123XX / สมชXX ทองXX)</label>
+          </div>
+          <div id="pdpaPreviewText" class="small text-muted bg-light p-2 rounded border"></div>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -451,8 +536,8 @@
     <div class="luxury-header p-3 p-md-4 mb-3 text-white">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <div class="d-flex align-items-center gap-3">
-          <button type="button" onclick="requestHistoryAccess()" class="btn btn-outline-warning btn-sm rounded-3 px-3 py-2 fw-semibold" title="เปิดแถบเมนูประวัติเก่า">
-            <i class="bi bi-layout-sidebar-inset me-1"></i> ประวัติเก่า
+          <button type="button" onclick="openSidebarMenu('record')" class="btn btn-outline-warning btn-sm rounded-3 px-3 py-2 fw-semibold">
+            <i class="bi bi-list me-1"></i> เมนู
           </button>
           <div>
             <h4 class="mb-0 fw-bold" style="letter-spacing: 0.3px;">HEMODIALYSIS WORK SHEET</h4>
@@ -460,7 +545,7 @@
           </div>
         </div>
 
-        <!-- Action Buttons: V/S, CPR, Save Drive/Sheet, Share LINE Flex, PDF, Reset -->
+        <!-- Action Buttons -->
         <div class="d-flex flex-wrap align-items-center gap-2">
           <button type="button" onclick="jumpToVS()" class="btn btn-light btn-sm fw-semibold rounded-3 px-3">
             <i class="bi bi-heart-pulse-fill text-danger me-1"></i> V/S
@@ -498,55 +583,41 @@
         </div>
       </div>
 
-      <!-- PDPA Display Toggle Bar -->
-      <div class="p-2 px-3 rounded-3 mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: rgba(6, 78, 59, 0.06); border: 1px dashed var(--gold-mid);">
-        <div class="small fw-semibold text-success">
-          <i class="bi bi-shield-lock-fill me-1"></i> ตั้งค่าการแสดงผล HN / ชื่อ-สกุล ในใบ HD Sheet, PDF & LINE Flex (PDPA):
-        </div>
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <input type="radio" class="pill-input" name="pdpaMode" id="pdpa_full" value="full" checked onchange="updatePdpaPreview()">
-          <label class="pill-btn py-1 px-2" for="pdpa_full">แสดงเต็ม</label>
-          <input type="radio" class="pill-input" name="pdpaMode" id="pdpa_mask" value="mask" onchange="updatePdpaPreview()">
-          <label class="pill-btn py-1 px-2" for="pdpa_mask">ปิดบังบางส่วน (123XX / สมชXX ทองXX)</label>
-          <span id="pdpaPreviewText" class="badge bg-white text-dark border px-2 py-1">ตัวอย่าง: แสดงข้อมูลเต็ม</span>
-        </div>
-      </div>
-
       <div class="row g-2 mb-3">
         <div class="col-6 col-md-2">
           <label class="form-label small fw-semibold mb-1">วันที่ฟอกเลือด</label>
           <input type="date" id="hdDate" class="form-control">
         </div>
         <div class="col-6 col-md-2">
-          <label class="form-label small fw-semibold mb-1">HN (ลงเต็มเพื่อค้นหาได้)</label>
-          <input type="text" id="hn" class="form-control" placeholder="ระบุ HN เต็ม" oninput="updatePdpaPreview()">
+          <label class="form-label small fw-semibold mb-1">HN</label>
+          <input type="text" id="hn" class="form-control" oninput="updatePdpaPreview()">
         </div>
         <div class="col-12 col-md-4">
-          <label class="form-label small fw-semibold mb-1">ชื่อ - สกุล (ลงเต็ม)</label>
-          <input type="text" id="patientName" class="form-control" placeholder="เช่น สมชาย ทองดี" oninput="updatePdpaPreview()">
+          <label class="form-label small fw-semibold mb-1">ชื่อ - สกุล</label>
+          <input type="text" id="patientName" class="form-control" oninput="updatePdpaPreview()">
         </div>
         <div class="col-4 col-md-1">
           <label class="form-label small fw-semibold mb-1">อายุ (ปี)</label>
-          <input type="number" id="patientAge" class="form-control text-center" placeholder="ปี">
+          <input type="number" id="patientAge" class="form-control text-center">
         </div>
         <div class="col-4 col-md-1">
           <label class="form-label small fw-semibold mb-1">HD No.</label>
-          <input type="text" id="hdNo" class="form-control text-center" placeholder="ครั้งที่">
+          <input type="text" id="hdNo" class="form-control text-center">
         </div>
         <div class="col-4 col-md-2">
           <label class="form-label small fw-semibold mb-1">เตียง / หอผู้ป่วย</label>
-          <input type="text" id="bedWard" class="form-control" placeholder="เช่น ตึก 7/6">
+          <input type="text" id="bedWard" class="form-control">
         </div>
       </div>
 
       <div class="row g-2 mb-3">
         <div class="col-12 col-md-6">
           <label class="form-label small fw-semibold mb-1">การวินิจฉัยโรค (Dx.)</label>
-          <input type="text" id="dx" class="form-control" placeholder="เช่น ESRD, AKI on top CKD">
+          <input type="text" id="dx" class="form-control">
         </div>
         <div class="col-12 col-md-6">
           <label class="form-label small fw-semibold mb-1">แผนก</label>
-          <input type="text" id="department" class="form-control" placeholder="ระบุแผนกที่ส่งฟอกเลือด">
+          <input type="text" id="department" class="form-control">
         </div>
       </div>
 
@@ -628,20 +699,20 @@
           <div class="row g-2 mb-3">
             <div class="col-4 col-sm-2">
               <label class="form-label small fw-semibold mb-1">GCS: E</label>
-              <input type="text" id="gcsE" class="form-control text-center" placeholder="4">
+              <input type="text" id="gcsE" class="form-control text-center">
             </div>
             <div class="col-4 col-sm-2">
               <label class="form-label small fw-semibold mb-1">V</label>
-              <input type="text" id="gcsV" class="form-control text-center" placeholder="5">
+              <input type="text" id="gcsV" class="form-control text-center">
             </div>
             <div class="col-4 col-sm-2">
               <label class="form-label small fw-semibold mb-1">M</label>
-              <input type="text" id="gcsM" class="form-control text-center" placeholder="6">
+              <input type="text" id="gcsM" class="form-control text-center">
             </div>
             <div class="col-8 col-sm-4">
               <label class="form-label small fw-semibold mb-1">Fall Score (Hendrich II)</label>
               <div class="input-group">
-                <input type="text" id="fallScore" class="form-control text-center fw-bold" placeholder="กดประเมิน" readonly onclick="openHendrichModal()" style="cursor:pointer;">
+                <input type="text" id="fallScore" class="form-control text-center fw-bold" readonly onclick="openHendrichModal()" style="cursor:pointer;">
                 <button type="button" class="btn btn-gold-emerald btn-sm" onclick="openHendrichModal()">
                   <i class="bi bi-calculator"></i> ประเมิน
                 </button>
@@ -649,7 +720,7 @@
             </div>
             <div class="col-4 col-sm-2">
               <label class="form-label small fw-semibold mb-1">Pain Score</label>
-              <input type="number" min="0" max="10" id="painScore" class="form-control text-center" placeholder="0-10">
+              <input type="number" min="0" max="10" id="painScore" class="form-control text-center">
             </div>
           </div>
 
@@ -698,7 +769,7 @@
           <!-- ผล Lab เดิมพร้อมวันที่ -->
           <div class="p-2 p-md-3 rounded-3 mb-3" style="background: rgba(255,255,255,0.84); border: 1px solid rgba(212,175,55,0.5);">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-              <span class="fw-bold small text-success"><i class="bi bi-droplet-fill me-1"></i> ผล Lab เดิม (เมื่อลงข้อมูลจะแสดงในช่อง Note ของ PDF)</span>
+              <span class="fw-bold small text-success"><i class="bi bi-droplet-fill me-1"></i> ผล Lab เดิม</span>
               <div class="input-group input-group-sm" style="width: 215px;">
                 <span class="input-group-text bg-white">วันที่ผล Lab</span>
                 <input type="date" id="labDate" class="form-control">
@@ -707,35 +778,35 @@
             <div class="row g-1">
               <div class="col-3 col-sm-3">
                 <label class="small text-muted d-block text-center">BUN</label>
-                <input type="text" id="labBun" class="form-control form-control-sm text-center" placeholder="BUN">
+                <input type="text" id="labBun" class="form-control form-control-sm text-center">
               </div>
               <div class="col-3 col-sm-3">
                 <label class="small text-muted d-block text-center">Cr</label>
-                <input type="text" id="labCr" class="form-control form-control-sm text-center" placeholder="Cr">
+                <input type="text" id="labCr" class="form-control form-control-sm text-center">
               </div>
               <div class="col-3 col-sm-3">
                 <label class="small text-muted d-block text-center">Na</label>
-                <input type="text" id="labNa" class="form-control form-control-sm text-center" placeholder="Na">
+                <input type="text" id="labNa" class="form-control form-control-sm text-center">
               </div>
               <div class="col-3 col-sm-3">
                 <label class="small text-muted d-block text-center">K</label>
-                <input type="text" id="labK" class="form-control form-control-sm text-center" placeholder="K">
+                <input type="text" id="labK" class="form-control form-control-sm text-center">
               </div>
               <div class="col-3 col-sm-3">
                 <label class="small text-muted d-block text-center">Cl</label>
-                <input type="text" id="labCl" class="form-control form-control-sm text-center" placeholder="Cl">
+                <input type="text" id="labCl" class="form-control form-control-sm text-center">
               </div>
               <div class="col-3 col-sm-3">
                 <label class="small text-muted d-block text-center">HCO₃</label>
-                <input type="text" id="labHco3" class="form-control form-control-sm text-center" placeholder="HCO3">
+                <input type="text" id="labHco3" class="form-control form-control-sm text-center">
               </div>
               <div class="col-3 col-sm-3">
                 <label class="small text-muted d-block text-center">Ca</label>
-                <input type="text" id="labCa" class="form-control form-control-sm text-center" placeholder="Ca">
+                <input type="text" id="labCa" class="form-control form-control-sm text-center">
               </div>
               <div class="col-3 col-sm-3">
                 <label class="small text-muted d-block text-center">P</label>
-                <input type="text" id="labP" class="form-control form-control-sm text-center" placeholder="P">
+                <input type="text" id="labP" class="form-control form-control-sm text-center">
               </div>
             </div>
           </div>
@@ -787,11 +858,11 @@
             <div id="dlcPermBox" class="row g-2 mt-1" style="display: none;">
               <div class="col-3 col-sm-2">
                 <label class="form-label small fw-semibold mb-1">A (ml)</label>
-                <input type="text" id="cathA" class="form-control text-center" placeholder="A" oninput="syncAbxPriming()">
+                <input type="text" id="cathA" class="form-control text-center" oninput="syncAbxPriming()">
               </div>
               <div class="col-3 col-sm-2">
                 <label class="form-label small fw-semibold mb-1">V (ml)</label>
-                <input type="text" id="cathV" class="form-control text-center" placeholder="V" oninput="syncAbxPriming()">
+                <input type="text" id="cathV" class="form-control text-center" oninput="syncAbxPriming()">
               </div>
               <div class="col-6 col-sm-4">
                 <label class="form-label small fw-semibold mb-1">การต่อสาย</label>
@@ -804,13 +875,13 @@
               </div>
               <div class="col-12 col-sm-4">
                 <label class="form-label small fw-semibold mb-1">Priming</label>
-                <input type="text" id="cathPriming" class="form-control" placeholder="ระบุสารน้ำ/ยา Priming">
+                <input type="text" id="cathPriming" class="form-control">
               </div>
             </div>
 
             <div class="mt-2">
               <div class="yn-row flex-wrap gap-2">
-                <span class="fw-semibold">Inflammation / Infection (บวม แดง ร้อน หนองบริเวณ Access)</span>
+                <span class="fw-semibold">Inflammation / Infection</span>
                 <div class="d-flex align-items-center gap-2">
                   <div class="yn-group">
                     <input type="radio" name="vaInflam" id="inf_y" value="Y" onchange="toggleVascularFields()"><label for="inf_y">Y</label>
@@ -844,7 +915,7 @@
       <div class="row g-2 mb-3">
         <div class="col-6 col-md-3">
           <label class="form-label small fw-semibold mb-1">Machine #</label>
-          <input type="text" id="machineNo" class="form-control" placeholder="หมายเลขเครื่อง">
+          <input type="text" id="machineNo" class="form-control">
         </div>
         <div class="col-6 col-md-4">
           <label class="form-label small fw-semibold mb-1">Dialyzer</label>
@@ -857,7 +928,7 @@
         </div>
         <div class="col-6 col-md-2">
           <label class="form-label small fw-semibold mb-1">Use No.</label>
-          <input type="text" id="dialyzerUseNo" class="form-control text-center" placeholder="ครั้งที่">
+          <input type="text" id="dialyzerUseNo" class="form-control text-center">
         </div>
         <div class="col-6 col-md-3">
           <label class="form-label small fw-semibold mb-1">Dialysate Flow (cc/min)</label>
@@ -1073,7 +1144,7 @@
               <div>
                 <input type="checkbox" class="pill-input danger-opt" id="e_hascomp">
                 <label class="pill-btn justify-content-start text-start w-100 mb-1" for="e_hascomp">มีภาวะแทรกซ้อน</label>
-                <input type="text" id="e_comp_detail" class="form-control form-control-sm" placeholder="ระบุภาวะแทรกซ้อน...">
+                <input type="text" id="e_comp_detail" class="form-control form-control-sm">
               </div>
               <div class="p-2 rounded-2 bg-light border">
                 <div class="small fw-semibold mb-1">V/S post HD</div>
@@ -1103,7 +1174,7 @@
           <div class="input-group input-group-sm" style="width: 245px;">
             <span class="input-group-text bg-white">Hct (%)</span>
             <input type="number" step="0.1" id="preHdHct" class="form-control text-center" placeholder="%">
-            <button type="button" class="btn btn-gold-emerald fw-semibold" onclick="openEpoModal()" title="กดดูคำนวณยา EPO หน้างาน (ไม่แสดงในฟอร์ม/PDF)">
+            <button type="button" class="btn btn-gold-emerald fw-semibold" onclick="openEpoModal()">
               <i class="bi bi-eyedropper"></i> คำนวณ EPO 💉
             </button>
           </div>
@@ -1189,7 +1260,7 @@
           <div class="p-3 rounded-3 h-100" style="background: rgba(255,255,255,0.8); border: 1px solid rgba(212,175,55,0.4);">
             <div class="fw-bold text-success small mb-2">Nursing Management & Note</div>
             <div class="d-flex flex-wrap gap-1" id="mgmtChecks"></div>
-            <input type="text" id="postHdNote" class="form-control form-control-sm mt-2" placeholder="NOTE เพิ่มเติม...">
+            <input type="text" id="postHdNote" class="form-control form-control-sm mt-2">
           </div>
         </div>
         <div class="col-12 col-md-4">
@@ -1232,6 +1303,23 @@
     </div>
   </div>
 
+  <!-- ================= MODAL: HISTORY FULL DETAIL VIEWER ================= -->
+  <div class="modal fade" id="historyDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 shadow-lg" style="background: #fdfbf7;">
+        <div class="modal-header text-white rounded-top-4" style="background: linear-gradient(135deg, #064e3b, #047857);">
+          <h5 class="modal-title fw-bold"><i class="bi bi-file-earmark-medical me-2"></i>รายละเอียดประวัติ HD Sheet ทั้งหมด</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-3 p-md-4" id="historyDetailModalBody"></div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">ปิด</button>
+          <button type="button" id="historyLoadIntoFormBtn" class="btn btn-emerald px-4">ดึงลงฟอร์มบันทึก HD</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= MODAL: SHARE LINE FLEX PICKER ================= -->
   <div class="modal fade" id="shareLineModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
@@ -1247,16 +1335,13 @@
           <div class="row g-3">
             <div class="col-12 col-md-6">
               <label class="form-label small fw-bold text-success mb-1">
-                <i class="bi bi-chat-left-text-fill me-1"></i> ข้อความรายงานเคส (แก้ไขเพิ่มเติมก่อนส่งได้)
+                <i class="bi bi-chat-left-text-fill me-1"></i> ข้อความรายงานเคส
               </label>
               <textarea id="lineReportText" class="form-control" rows="10" style="font-size: 0.88rem; line-height: 1.5;"></textarea>
-              <div class="small text-muted mt-1">
-                <i class="bi bi-shield-check text-success"></i> ระบบดึงข้อมูลตามการตั้งค่า PDPA ที่เลือกไว้
-              </div>
             </div>
             <div class="col-12 col-md-6">
               <label class="form-label small fw-bold text-success mb-1">
-                <i class="bi bi-file-earmark-image-fill me-1"></i> ตัวอย่างรูปใบ HD Sheet (สร้างจากฟอร์มอัตโนมัติ)
+                <i class="bi bi-file-earmark-image-fill me-1"></i> ตัวอย่างรูปใบ HD Sheet
               </label>
               <div class="border rounded-3 bg-white p-2 text-center" style="min-height: 240px; max-height: 310px; overflow: auto;">
                 <div id="hdSheetPreviewLoading" class="py-5 text-muted small">
@@ -1481,11 +1566,11 @@
             <div class="row g-2">
               <div class="col-6">
                 <label class="form-label small fw-bold text-primary mb-1">📊 ค่า Hct (%)</label>
-                <input type="number" step="0.1" id="epoHctVal" class="form-control form-control-lg text-center fw-bold text-primary" placeholder="ระบุ Hct" oninput="autoSuggestEpoQty(); calculateEpoUI();">
+                <input type="number" step="0.1" id="epoHctVal" class="form-control form-control-lg text-center fw-bold text-primary" oninput="autoSuggestEpoQty(); calculateEpoUI();">
               </div>
               <div class="col-6" id="epo-hb-box">
                 <label class="form-label small fw-bold text-danger mb-1">🩸 ค่า Hb (เจาะทุก 3 เดือน)</label>
-                <input type="number" step="0.1" id="epoHbVal" class="form-control form-control-lg text-center fw-bold text-danger" placeholder="ระบุ Hb" oninput="autoSuggestEpoQty(); calculateEpoUI();">
+                <input type="number" step="0.1" id="epoHbVal" class="form-control form-control-lg text-center fw-bold text-danger" oninput="autoSuggestEpoQty(); calculateEpoUI();">
               </div>
             </div>
           </div>
@@ -1825,6 +1910,7 @@
     let epoModalInstance = null;
     let abxModalInstance = null;
     let shareLineModalInstance = null;
+    let historyDetailModalInstance = null;
     let historyOffcanvasInstance = null;
     let isHistoryUnlocked = false;
     let fetchedRecordsCache = [];
@@ -1834,7 +1920,6 @@
     document.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('hdDate').value = new Date().toISOString().split('T')[0];
 
-      // Initialize LINE LIFF SDK
       try {
         await liff.init({ liffId: LINE_LIFF_ID });
         liffReady = true;
@@ -1874,19 +1959,322 @@
       ['sigPatient', 'sigDoctor', 'sigNurse'].forEach(initSignaturePad);
 
       renderAbxMasterCards();
+      updatePdpaPreview();
 
       hendrichModalInstance = new bootstrap.Modal(document.getElementById('hendrichModal'));
       idhModalInstance = new bootstrap.Modal(document.getElementById('idhModal'));
       epoModalInstance = new bootstrap.Modal(document.getElementById('epoModal'));
       abxModalInstance = new bootstrap.Modal(document.getElementById('abxLockModal'));
       shareLineModalInstance = new bootstrap.Modal(document.getElementById('shareLineModal'));
-      historyOffcanvasInstance = new bootstrap.Offcanvas(document.getElementById('historySidebar'));
+      historyDetailModalInstance = new bootstrap.Modal(document.getElementById('historyDetailModal'));
+      historyOffcanvasInstance = new bootstrap.Offcanvas(document.getElementById('appSidebar'));
     });
+
+    /* ================= SIDEBAR MENU (บันทึก HD | ประวัติ HD | ตั้งค่า) ================= */
+    function openSidebarMenu(tabName) {
+      if (tabName === 'history' && !isHistoryUnlocked) {
+        Swal.fire({
+          title: 'ยืนยันสิทธิ์เข้าถึงประวัติผู้ป่วย',
+          input: 'password',
+          inputAttributes: {
+            maxlength: 10,
+            autocapitalize: 'off',
+            autocorrect: 'off',
+            autocomplete: 'off',
+            inputmode: 'numeric'
+          },
+          showCancelButton: true,
+          confirmButtonText: 'ยืนยัน',
+          cancelButtonText: 'ยกเลิก',
+          confirmButtonColor: '#047857',
+          preConfirm: (val) => {
+            if (val !== HISTORY_ACCESS_PIN) {
+              Swal.showValidationMessage('รหัสยืนยันไม่ถูกต้อง');
+              return false;
+            }
+            return true;
+          }
+        }).then(res => {
+          if (res.isConfirmed) {
+            isHistoryUnlocked = true;
+            historyOffcanvasInstance.show();
+            switchSidebarTab('history');
+            searchHdHistory(true);
+          }
+        });
+        return;
+      }
+
+      historyOffcanvasInstance.show();
+      switchSidebarTab(tabName);
+      if (tabName === 'history') {
+        searchHdHistory(true);
+      }
+    }
+
+    function switchSidebarTab(tabName) {
+      document.getElementById('navTabRecord').classList.toggle('active', tabName === 'record');
+      document.getElementById('navTabHistory').classList.toggle('active', tabName === 'history');
+      document.getElementById('navTabSettings').classList.toggle('active', tabName === 'settings');
+
+      document.getElementById('sidebarTabRecord').style.display = (tabName === 'record') ? 'block' : 'none';
+      document.getElementById('sidebarTabHistory').style.display = (tabName === 'history') ? 'block' : 'none';
+      document.getElementById('sidebarTabSettings').style.display = (tabName === 'settings') ? 'block' : 'none';
+
+      if (tabName === 'settings') updatePdpaPreview();
+    }
+
+    function getMonthHeading(dateStr, tsStr) {
+      const raw = dateStr || tsStr || '';
+      const d = new Date(raw);
+      if (!isNaN(d.getTime())) {
+        return d.toLocaleDateString('th-TH', { month: 'long', year: 'numeric' });
+      }
+      return 'รายการบันทึก';
+    }
+
+    async function searchHdHistory(loadRecent = false) {
+      const query = loadRecent ? '' : document.getElementById('historySearchInput').value.trim();
+      const statusEl = document.getElementById('historyStatusText');
+      const container = document.getElementById('historyGroupedTables');
+
+      statusEl.textContent = 'กำลังดึงข้อมูล...';
+      container.innerHTML = '<div class="text-center py-4 text-muted small"><div class="spinner-border spinner-border-sm text-success me-2"></div>กำลังโหลด...</div>';
+
+      try {
+        const url = `${GAS_WEBAPP_URL}?action=history&hn=${encodeURIComponent(query)}`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+
+        if (data.status !== 'success') {
+          statusEl.textContent = 'ดึงข้อมูลไม่สำเร็จ';
+          container.innerHTML = `<div class="alert alert-warning small">${data.message || ''}</div>`;
+          return;
+        }
+
+        fetchedRecordsCache = (data.records || []).sort((a, b) => {
+          const tA = new Date(a.timestamp || a.hdDate || 0).getTime();
+          const tB = new Date(b.timestamp || b.hdDate || 0).getTime();
+          return tB - tA;
+        });
+
+        statusEl.textContent = `ทั้งหมด ${fetchedRecordsCache.length} รายการ`;
+
+        if (fetchedRecordsCache.length === 0) {
+          container.innerHTML = '<div class="text-center py-4 text-muted small">ไม่พบข้อมูล</div>';
+          return;
+        }
+
+        // จัดกลุ่มตารางรายวันแยกตามเดือน
+        const groupsMap = new Map();
+        fetchedRecordsCache.forEach((rec, idx) => {
+          const mKey = getMonthHeading(rec.hdDate, rec.timestamp);
+          if (!groupsMap.has(mKey)) groupsMap.set(mKey, []);
+          groupsMap.get(mKey).push({ rec, idx });
+        });
+
+        let htmlOut = '';
+        groupsMap.forEach((items, monthTitle) => {
+          htmlOut += `<div class="month-group-header">${monthTitle}</div>`;
+          htmlOut += `
+            <div class="table-responsive mb-2">
+              <table class="table table-bordered compact-history-table mb-0">
+                <thead>
+                  <tr>
+                    <th>HN</th>
+                    <th>ชื่อ</th>
+                    <th>UF</th>
+                    <th>complication</th>
+                  </tr>
+                </thead>
+                <tbody>
+          `;
+          items.forEach(({ rec, idx }) => {
+            const shortName = maskThaiName(rec.patientName || '') || '-';
+            const ufDisplay = rec.totalUf ? `${rec.totalUf} kg` : '-';
+            const compRaw = rec.complicationSummary || '';
+            const compShort = compRaw.includes('Comp:')
+              ? (compRaw.split('|')[0].replace('Comp:', '').trim() || '-')
+              : (compRaw || '-');
+
+            htmlOut += `
+              <tr onclick="openHistoryDetailModal(${idx})" style="cursor:pointer;" title="คลิกดูรายละเอียดทั้งหมด">
+                <td>${rec.hn || '-'}</td>
+                <td>${shortName}</td>
+                <td class="text-center">${ufDisplay}</td>
+                <td>${compShort}</td>
+              </tr>
+            `;
+          });
+          htmlOut += `</tbody></table></div>`;
+        });
+
+        container.innerHTML = htmlOut;
+      } catch (err) {
+        statusEl.textContent = 'เชื่อมต่อไม่ได้';
+        container.innerHTML = `<div class="alert alert-danger small">${err.message}</div>`;
+      }
+    }
+
+    function openHistoryDetailModal(idx) {
+      const rec = fetchedRecordsCache[idx];
+      if (!rec) return;
+
+      const rows = [
+        ['วันที่ฟอกเลือด', rec.hdDate],
+        ['HN', rec.hn],
+        ['ชื่อ-สกุล', rec.patientName],
+        ['อายุ', rec.age],
+        ['เตียง/หอผู้ป่วย', rec.bedCode],
+        ['แผนก', rec.department],
+        ['สิทธิ์การรักษา', rec.treatmentRight],
+        ['ประเภทเคส', rec.caseType],
+        ['HD No.', rec.hdNo],
+        ['Dx.', rec.dx],
+        ['Last BW (kg)', rec.lastBw],
+        ['Pre BW (kg)', rec.preBw],
+        ['E. DW (kg)', rec.edw],
+        ['Total UF (kg)', rec.totalUf],
+        ['Post BW (kg)', rec.postBw],
+        ['Fall Score', rec.fallScore],
+        ['IDH Risk', rec.idhSummary],
+        ['ผล Lab เดิม', rec.labSummary],
+        ['Vascular Access', rec.vascularSummary],
+        ['Machine / Dialyzer / Flow', rec.rxMachineSummary],
+        ['Temp / Conduct / HD Time', rec.rxTempTimeSummary],
+        ['Anticoagulant', rec.anticoagSummary],
+        ['Medications', rec.medSummary],
+        ['Nursing Focus (F-I-E)', rec.fieSummary],
+        ['สัญญาณชีพ (V/S)', rec.vsSummary],
+        ['สรุปสารน้ำ', rec.fluidBalanceSummary],
+        ['Complications & Management', rec.complicationSummary],
+        ['ลายเซ็นผู้ป่วย/ญาติ', rec.patientSignUrl ? `<a href="${rec.patientSignUrl}" target="_blank">เปิดดูรูป</a>` : '-'],
+        ['ลายเซ็น Nephrologist', rec.doctorSignUrl ? `<a href="${rec.doctorSignUrl}" target="_blank">เปิดดูรูป</a>` : '-'],
+        ['ลายเซ็น Nurse', rec.nurseSignUrl ? `<a href="${rec.nurseSignUrl}" target="_blank">เปิดดูรูป</a>` : '-']
+      ];
+
+      document.getElementById('historyDetailModalBody').innerHTML = `
+        <table class="table table-bordered table-sm small mb-0">
+          <tbody>
+            ${rows.map(([k, v]) => `
+              <tr>
+                <th style="width: 34%; background:#f8fafc;">${k}</th>
+                <td>${v || '-'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      const loadBtn = document.getElementById('historyLoadIntoFormBtn');
+      loadBtn.onclick = () => {
+        historyDetailModalInstance.hide();
+        applyHistoryRecord(idx);
+      };
+
+      historyDetailModalInstance.show();
+    }
+
+    function applyHistoryRecord(idx) {
+      const rec = fetchedRecordsCache[idx];
+      if (!rec) return;
+
+      document.getElementById('hn').value = rec.hn || '';
+      document.getElementById('patientName').value = rec.patientName || '';
+      document.getElementById('patientAge').value = rec.age || '';
+      document.getElementById('bedWard').value = rec.bedCode || '';
+      document.getElementById('department').value = rec.department || '';
+      document.getElementById('dx').value = rec.dx || '';
+
+      const prevNo = parseInt(rec.hdNo);
+      document.getElementById('hdNo').value = !isNaN(prevNo) ? (prevNo + 1) : (rec.hdNo || '');
+
+      if (rec.treatmentRight) {
+        document.querySelectorAll('input[name="treatmentRight"]').forEach(r => { r.checked = (r.value === rec.treatmentRight); });
+      }
+      if (rec.caseType) {
+        document.querySelectorAll('input[name="caseType"]').forEach(r => { r.checked = (r.value === rec.caseType); });
+      }
+
+      if (rec.postBw) document.getElementById('lastBw').value = rec.postBw;
+      else if (rec.lastBw) document.getElementById('lastBw').value = rec.lastBw;
+      if (rec.edw) document.getElementById('edw').value = rec.edw;
+
+      const p = rec.payload;
+      if (p) {
+        if (p.vaSide) { const sEl = document.querySelector(`input[name="vaSide"][value="${p.vaSide}"]`); if (sEl) sEl.checked = true; }
+        if (p.vaType) { const tEl = document.querySelector(`input[name="vaType"][value="${p.vaType}"]`); if (tEl) { tEl.checked = true; toggleVascularFields(); } }
+        if (p.cathA) document.getElementById('cathA').value = p.cathA;
+        if (p.cathV) document.getElementById('cathV').value = p.cathV;
+        if (p.cathPriming) document.getElementById('cathPriming').value = p.cathPriming;
+        if (p.dialyzer) {
+          const sel = document.getElementById('dialyzerSelect');
+          if (!Array.from(sel.options).some(o => o.value === p.dialyzer)) sel.innerHTML += `<option value="${p.dialyzer}">${p.dialyzer}</option>`;
+          sel.value = p.dialyzer;
+        }
+        if (p.dialysateFlow) document.getElementById('dialysateFlow').value = p.dialysateFlow;
+        if (p.hepLoading) document.getElementById('hepLoading').value = p.hepLoading;
+        if (p.hepMn) document.getElementById('hepMn').value = p.hepMn;
+      }
+
+      calcWeights();
+      calcAnticoag();
+      updatePdpaPreview();
+      historyOffcanvasInstance.hide();
+
+      Swal.fire({
+        icon: 'success',
+        title: 'ดึงข้อมูลเรียบร้อย',
+        timer: 1400,
+        showConfirmButton: false
+      });
+    }
+
+    /* ================= PDPA MASKING HELPERS ================= */
+    function maskHn(rawHn) {
+      const s = String(rawHn || '').trim();
+      if (!s) return '';
+      return s.length <= 2 ? s : s.slice(0, -2) + 'XX';
+    }
+
+    function maskThaiName(rawName) {
+      const s = String(rawName || '').trim();
+      if (!s) return '';
+      return s.split(/\s+/).map(part => {
+        const clean = part.replace(/^(นาย|นางสาว|นาง|ด\.ช\.|ด\.ญ\.|น\.ส\.)/, '');
+        const prefix = part.slice(0, part.length - clean.length);
+        if (clean.length <= 2) return prefix + clean;
+        return prefix + Array.from(clean).slice(0, 3).join('') + 'XX';
+      }).join(' ');
+    }
+
+    function getDisplayIdentity() {
+      const rawHn = document.getElementById('hn').value.trim();
+      const rawName = document.getElementById('patientName').value.trim();
+      const isMasked = document.querySelector('input[name="pdpaMode"]:checked')?.value === 'mask';
+      if (!isMasked) return { hn: rawHn, name: rawName };
+      return {
+        hn: maskHn(rawHn),
+        name: maskThaiName(rawName)
+      };
+    }
+
+    function updatePdpaPreview() {
+      const isMasked = document.querySelector('input[name="pdpaMode"]:checked')?.value === 'mask';
+      const previewEl = document.getElementById('pdpaPreviewText');
+      if (!previewEl) return;
+      if (!isMasked) {
+        previewEl.textContent = 'โหมดปัจจุบัน: แสดงเต็ม';
+        return;
+      }
+      const disp = getDisplayIdentity();
+      previewEl.textContent = `โหมดปัจจุบัน: HN ${disp.hn || '123XX'} | ${disp.name || 'สมชXX ทองXX'}`;
+    }
 
     /* ================= SHARE LINE FLEX & HD SHEET IMAGE GENERATOR ================= */
     function buildDoctorReportMessage() {
       const dispId = getDisplayIdentity();
-      const nameStr = dispId.name ? `คุณ ${dispId.name}` : 'ไม่ระบุชื่อ';
+      const nameStr = dispId.name ? `คุณ ${dispId.name}` : '-';
       const hnStr = dispId.hn ? ` (HN: ${dispId.hn})` : '';
       const ward = document.getElementById('bedWard').value.trim() || '-';
       const dx = document.getElementById('dx').value.trim() || '-';
@@ -1980,7 +2368,6 @@
 
       Swal.fire({
         title: 'กำลังเตรียมรูป HD Sheet & LINE Flex...',
-        text: 'กำลังสร้างลิงก์รูปภาพดิจิทัลคมชัดสำหรับส่งเข้ากลุ่ม LINE',
         allowOutsideClick: false,
         didOpen: () => Swal.showLoading()
       });
@@ -1990,7 +2377,6 @@
           currentHdSheetPngDataUrl = await renderHdSheetSnapshot();
         }
 
-        // อัปโหลดรูป HD Sheet ไปยัง Google Drive เพื่อรับ Direct Image URL สำหรับ Flex Message
         let sheetImgUrl = '';
         try {
           const upResp = await fetch(GAS_WEBAPP_URL, {
@@ -2013,7 +2399,6 @@
 
         Swal.close();
 
-        // สร้างข้อความ + Flex Message (รูป HD Sheet ดิจิทัลคมชัด) ตามตัวอย่าง
         const messagesToShare = [
           {
             type: 'text',
@@ -2102,209 +2487,21 @@
             Swal.fire({
               icon: 'success',
               title: 'ส่งเข้ากลุ่ม LINE สำเร็จ!',
-              timer: 1800,
+              timer: 1600,
               showConfirmButton: false
             });
           }
         } else {
-          // Fallback กรณีเปิดนอก LINE App ที่ไม่รองรับ shareTargetPicker
-          const shareUrl = `https://line.me/R/share?text=${encodeURIComponent(reportText + (sheetImgUrl ? '\n\n📄 ดูใบ HD Sheet: ' + sheetImgUrl : ''))}`;
+          const shareUrl = `https://line.me/R/share?text=${encodeURIComponent(reportText + (sheetImgUrl ? '\n\n' + sheetImgUrl : ''))}`;
           window.open(shareUrl, '_blank');
         }
-
       } catch (err) {
         Swal.fire({
           icon: 'error',
           title: 'ไม่สามารถเปิด LINE Share Picker ได้',
-          text: err.message || 'กรุณาเปิดผ่านลิงก์ LIFF ในแอป LINE'
+          text: err.message || ''
         });
       }
-    }
-
-    /* ================= PIN-PROTECTED HISTORY SIDEBAR ================= */
-    function requestHistoryAccess() {
-      if (isHistoryUnlocked) {
-        historyOffcanvasInstance.show();
-        searchHdHistory(true);
-        return;
-      }
-
-      Swal.fire({
-        title: 'ยืนยันสิทธิ์เข้าถึงประวัติผู้ป่วย',
-        input: 'password',
-        inputAttributes: {
-          maxlength: 10,
-          autocapitalize: 'off',
-          autocorrect: 'off',
-          autocomplete: 'off',
-          inputmode: 'numeric'
-        },
-        showCancelButton: true,
-        confirmButtonText: 'ยืนยัน',
-        cancelButtonText: 'ยกเลิก',
-        confirmButtonColor: '#047857',
-        preConfirm: (val) => {
-          if (val !== HISTORY_ACCESS_PIN) {
-            Swal.showValidationMessage('รหัสยืนยันไม่ถูกต้อง');
-            return false;
-          }
-          return true;
-        }
-      }).then(res => {
-        if (res.isConfirmed) {
-          isHistoryUnlocked = true;
-          historyOffcanvasInstance.show();
-          searchHdHistory(true);
-        }
-      });
-    }
-
-    async function searchHdHistory(loadRecent = false) {
-      const query = loadRecent ? '' : document.getElementById('historySearchInput').value.trim();
-      const statusEl = document.getElementById('historyStatusText');
-      const container = document.getElementById('historyListContainer');
-
-      statusEl.textContent = 'กำลังดึงข้อมูลจาก Google Sheets...';
-      container.innerHTML = '<div class="text-center py-4 text-muted"><div class="spinner-border spinner-border-sm text-success me-2"></div>กำลังค้นหา...</div>';
-
-      try {
-        const url = `${GAS_WEBAPP_URL}?action=history&hn=${encodeURIComponent(query)}`;
-        const resp = await fetch(url);
-        const data = await resp.json();
-
-        if (data.status !== 'success') {
-          statusEl.textContent = 'ไม่สามารถดึงข้อมูลได้';
-          container.innerHTML = `<div class="alert alert-warning small">${data.message || 'กรุณาตรวจสอบการ Deploy Apps Script'}</div>`;
-          return;
-        }
-
-        fetchedRecordsCache = (data.records || []).sort((a, b) => {
-          const tA = new Date(a.timestamp || a.hdDate || 0).getTime();
-          const tB = new Date(b.timestamp || b.hdDate || 0).getTime();
-          return tB - tA;
-        });
-
-        statusEl.textContent = `พบ ${fetchedRecordsCache.length} รายการ (ล่าสุดอยู่บนสุด)`;
-
-        if (fetchedRecordsCache.length === 0) {
-          container.innerHTML = '<div class="text-center py-4 text-muted small">ไม่พบประวัติที่ตรงกับคำค้นหา</div>';
-          return;
-        }
-
-        container.innerHTML = fetchedRecordsCache.map((rec, idx) => `
-          <div class="history-item-card">
-            <div class="d-flex justify-content-between align-items-start mb-1">
-              <span class="badge bg-success">HN: ${rec.hn || '-'}</span>
-              <small class="text-muted">${rec.hdDate || rec.timestamp}</small>
-            </div>
-            <div class="fw-bold text-dark">${rec.patientName || 'ไม่ระบุชื่อ'} <small class="fw-normal text-muted">(${rec.age ? rec.age + ' ปี' : '-'})</small></div>
-            <div class="small text-muted mt-1">
-              <div><strong>สิทธิ์:</strong> ${rec.treatmentRight || '-'} | <strong>HD No:</strong> ${rec.hdNo || '-'}</div>
-              <div><strong>DW:</strong> ${rec.edw || '-'} kg | <strong>Access:</strong> ${rec.vascularSummary || '-'}</div>
-              <div class="text-truncate"><strong>Lab:</strong> ${rec.labSummary || '-'}</div>
-            </div>
-            <button type="button" class="btn btn-sm btn-emerald w-100 mt-2" onclick="applyHistoryRecord(${idx})">
-              <i class="bi bi-box-arrow-in-down-right me-1"></i> ดึงข้อมูลนี้ลงฟอร์มปัจจุบัน
-            </button>
-          </div>
-        `).join('');
-      } catch (err) {
-        statusEl.textContent = 'เชื่อมต่อไม่สำเร็จ';
-        container.innerHTML = `<div class="alert alert-danger small">ไม่สามารถดึงข้อมูลเก่าได้ (${err.message})</div>`;
-      }
-    }
-
-    function applyHistoryRecord(idx) {
-      const rec = fetchedRecordsCache[idx];
-      if (!rec) return;
-
-      document.getElementById('hn').value = rec.hn || '';
-      document.getElementById('patientName').value = rec.patientName || '';
-      document.getElementById('patientAge').value = rec.age || '';
-      document.getElementById('bedWard').value = rec.bedCode || '';
-      document.getElementById('department').value = rec.department || '';
-      document.getElementById('dx').value = rec.dx || '';
-
-      const prevNo = parseInt(rec.hdNo);
-      document.getElementById('hdNo').value = !isNaN(prevNo) ? (prevNo + 1) : (rec.hdNo || '');
-
-      if (rec.treatmentRight) {
-        document.querySelectorAll('input[name="treatmentRight"]').forEach(r => { r.checked = (r.value === rec.treatmentRight); });
-      }
-      if (rec.caseType) {
-        document.querySelectorAll('input[name="caseType"]').forEach(r => { r.checked = (r.value === rec.caseType); });
-      }
-
-      if (rec.postBw) document.getElementById('lastBw').value = rec.postBw;
-      else if (rec.lastBw) document.getElementById('lastBw').value = rec.lastBw;
-      if (rec.edw) document.getElementById('edw').value = rec.edw;
-
-      const p = rec.payload;
-      if (p) {
-        if (p.vaSide) { const sEl = document.querySelector(`input[name="vaSide"][value="${p.vaSide}"]`); if (sEl) sEl.checked = true; }
-        if (p.vaType) { const tEl = document.querySelector(`input[name="vaType"][value="${p.vaType}"]`); if (tEl) { tEl.checked = true; toggleVascularFields(); } }
-        if (p.cathA) document.getElementById('cathA').value = p.cathA;
-        if (p.cathV) document.getElementById('cathV').value = p.cathV;
-        if (p.cathPriming) document.getElementById('cathPriming').value = p.cathPriming;
-        if (p.dialyzer) {
-          const sel = document.getElementById('dialyzerSelect');
-          if (!Array.from(sel.options).some(o => o.value === p.dialyzer)) sel.innerHTML += `<option value="${p.dialyzer}">${p.dialyzer}</option>`;
-          sel.value = p.dialyzer;
-        }
-        if (p.dialysateFlow) document.getElementById('dialysateFlow').value = p.dialysateFlow;
-        if (p.hepLoading) document.getElementById('hepLoading').value = p.hepLoading;
-        if (p.hepMn) document.getElementById('hepMn').value = p.hepMn;
-      }
-
-      calcWeights();
-      calcAnticoag();
-      updatePdpaPreview();
-      historyOffcanvasInstance.hide();
-
-      Swal.fire({
-        icon: 'success',
-        title: 'ดึงข้อมูลเรียบร้อย',
-        text: `โหลดข้อมูลพื้นฐานของ HN ${rec.hn} ลงฟอร์มแล้ว`,
-        timer: 1600,
-        showConfirmButton: false
-      });
-    }
-
-    /* ================= PDPA MASKING HELPERS ================= */
-    function maskHn(rawHn) {
-      const s = String(rawHn || '').trim();
-      if (!s) return '';
-      return s.length <= 2 ? s : s.slice(0, -2) + 'XX';
-    }
-
-    function maskThaiName(rawName) {
-      const s = String(rawName || '').trim();
-      if (!s) return '';
-      return s.split(/\s+/).map(part => {
-        const clean = part.replace(/^(นาย|นางสาว|นาง|ด\.ช\.|ด\.ญ\.|น\.ส\.)/, '');
-        const prefix = part.slice(0, part.length - clean.length);
-        if (clean.length <= 2) return prefix + clean;
-        return prefix + Array.from(clean).slice(0, 3).join('') + 'XX';
-      }).join(' ');
-    }
-
-    function getDisplayIdentity() {
-      const rawHn = document.getElementById('hn').value.trim();
-      const rawName = document.getElementById('patientName').value.trim();
-      const isMasked = document.querySelector('input[name="pdpaMode"]:checked')?.value === 'mask';
-      if (!isMasked) return { hn: rawHn, name: rawName };
-      return { hn: maskHn(rawHn), name: maskThaiName(rawName) };
-    }
-
-    function updatePdpaPreview() {
-      const isMasked = document.querySelector('input[name="pdpaMode"]:checked')?.value === 'mask';
-      const previewEl = document.getElementById('pdpaPreviewText');
-      if (!isMasked) {
-        previewEl.textContent = 'ตัวอย่าง: แสดงข้อมูลเต็มในใบ HD Sheet';
-        return;
-      }
-      const disp = getDisplayIdentity();
-      previewEl.textContent = `แสดงในใบงาน: HN ${disp.hn || '123XX'} | ${disp.name || 'สมชXX ทองXX'}`;
     }
 
     /* ================= LAB SUMMARY HELPER ================= */
@@ -2825,7 +3022,6 @@
       Swal.fire({
         title: 'เพิ่มรุ่น Dialyzer ใหม่',
         input: 'text',
-        inputPlaceholder: 'เช่น Elisio-21H, Revaclear 400',
         showCancelButton: true,
         confirmButtonText: 'เพิ่มรายการ',
         cancelButtonText: 'ยกเลิก',
@@ -3221,7 +3417,6 @@
       const payload = collectPayload();
       Swal.fire({
         title: 'กำลังบันทึกข้อมูลและลายเซ็น...',
-        text: 'กำลังส่งข้อมูลเข้า Google Sheets (เก็บ HN เต็มสำหรับค้นหา) และเก็บรูปลายเซ็นลง Google Drive',
         allowOutsideClick: false,
         didOpen: () => Swal.showLoading()
       });
@@ -3236,8 +3431,7 @@
 
         Swal.fire({
           icon: 'success',
-          title: 'ส่งบันทึกข้อมูลสำเร็จ!',
-          html: 'ระบบได้ส่งประวัติการฟอกเลือดและไฟล์ลายเซ็นไปยัง <b>Google Drive</b> และสร้างแถวข้อมูลใน <b>Google Sheets</b> เรียบร้อยแล้ว',
+          title: 'บันทึกข้อมูลเรียบร้อย',
           confirmButtonColor: '#047857'
         });
       } catch (err) {
@@ -3373,7 +3567,6 @@
     function resetAllForm() {
       Swal.fire({
         title: 'ล้างข้อมูลทั้งฟอร์ม?',
-        text: 'ข้อมูลที่กรอกและลายเซ็นทั้งหมดจะถูกล้างออก',
         icon: 'warning',
         showCancelButton: true,
         confirmButtonText: 'ล้างฟอร์ม',
