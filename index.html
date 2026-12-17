@@ -403,7 +403,7 @@ body.nav-open .scrim{opacity:1;pointer-events:auto}
 .brand{padding:12px 10px 10px}
 .brand .emblem{width:48px;height:48px}
 .brand .b-title{font-size:22px}
-body[data-tab="hd"] .pbar,body[data-tab="hist"] .pbar{display:none}
+body[data-tab="hd"] .pbar,body[data-tab="hist"] .pbar,body[data-tab="admit"] .pbar{display:none}
 .pbar{margin-bottom:16px}
 /* สถานะการซิงก์ */
 .mode-pill.on{background:linear-gradient(180deg,#17604d,#0f4a3c);color:#f6e7bf;border-color:#0b3a30}
@@ -465,6 +465,15 @@ body[data-tab="hd"] .pbar,body[data-tab="hist"] .pbar{display:none}
   .hbar .in{flex:1 1 40%}
   .hbar .in.sel select{width:100%}
 }
+/* ทะเบียน Admit */
+#dlgAdm{width:min(980px,96vw)}
+#dlgAdm .db{max-height:72vh}
+#dlgAdm .db label{display:inline-flex;margin:0;font-size:14px;color:inherit}
+#dlgAdm .db label.in{display:flex}
+#dlgAdm .qh:first-child{margin-top:4px}
+#dlgAdm .ck input{width:auto}
+.aflags{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 8px}
+#pane-admit .ht td .st{margin-left:6px}
 /* แท็บเคสวันนี้ */
 .ctabs{display:flex;gap:8px;align-items:stretch;overflow-x:auto;padding:2px 2px 10px;margin:0 0 4px;scrollbar-width:thin}
 .ctabs[hidden]{display:none}
@@ -534,6 +543,8 @@ body[data-tab="hd"] .pbar,body[data-tab="hist"] .pbar{display:none}
 .qc .rv.md:not([hidden]){flex:1 1 100%;gap:6px 12px}
 .qc .rv.md .pair{flex:0 1 auto}.qc .rv.md .pair .in.sel select{min-width:150px}
 .mdn{color:var(--green);font-weight:600;min-width:132px}
+.ynb.seg span{min-width:0;padding:6px 14px;white-space:nowrap}
+.ynb.seg{flex-wrap:wrap}
 .vach{display:inline-flex;align-items:center;gap:6px;margin-right:10px}
 .vach .rv:not([hidden]){border:0;background:none;padding:0;animation:none}
 /* ความเสี่ยงพลัดตกหกล้ม */
@@ -666,6 +677,7 @@ body[data-tab="hd"] .pbar,body[data-tab="hist"] .pbar{display:none}
       <button class="nav-item active" data-t="hd"><span class="nav-ico"><i data-ico="hd"></i></span><span class="lbl"><b>HD Sheet</b><small>REAL-TIME RECORD</small></span></button>
       <button class="nav-item" data-t="ad"><span class="nav-ico"><i data-ico="admit"></i></span><span class="lbl"><b>บันทึกแรกรับ</b><small>ADMISSION</small></span></button>
       <button class="nav-item" data-t="fu"><span class="nav-ico"><i data-ico="lab"></i></span><span class="lbl"><b>ติดตามการรักษา</b><small>FOLLOW-UP · LAB</small></span></button>
+      <button class="nav-item" data-t="admit"><span class="nav-ico"><i data-ico="admit"></i></span><span class="lbl"><b>ทะเบียน Admit</b><small>ADMISSION REGISTER</small></span></button>
       <button class="nav-item" data-t="hist"><span class="nav-ico"><i data-ico="history"></i></span><span class="lbl"><b>ประวัติการฟอกเลือด</b><small>HD HISTORY · REPORT</small></span></button>
     </nav>
     <div class="nav-label">ระบบ</div>
@@ -767,8 +779,30 @@ body[data-tab="hd"] .pbar,body[data-tab="hist"] .pbar{display:none}
       <p class="hint">กดที่แถวเพื่อเปิด HD Sheet ของครั้งนั้น · ปุ่ม PDF พิมพ์หรือบันทึกเป็น PDF รายครั้ง · ปุ่ม “รายงาน PDF” สรุปทั้งเดือนในแนวนอน</p>
     </section>
   </section>
+  <!-- ===== ทะเบียน Admit (ชีต Admited) ===== -->
+  <section class="pane" id="pane-admit">
+    <div class="tb hbar">
+      <label class="in grow"><span class="lb">ค้นหา</span><input id="aFind" placeholder="HN ชื่อ สาเหตุ สิทธิ…" aria-label="ค้นหา"></label>
+      <button class="btn ghost sm" id="aReload"><i data-ico="refresh"></i>โหลดใหม่</button>
+      <button class="btn gold sm" id="aAdd"><i data-ico="plus"></i>เพิ่ม Admit</button>
+      <span class="ss" id="aInfo"></span>
+    </div>
+    <section class="sec frame">
+      <div class="htwrap"><table class="ht"><thead><tr id="aHead"></tr></thead><tbody id="aBody"></tbody></table></div>
+      <p class="hint">ข้อมูลมาจากชีต Admited โดยตรง · กดที่แถวเพื่อดู/แก้ไขทุกคอลัมน์ · บันทึกแล้วชีตเปลี่ยนทันที (ต้องเชื่อมต่ออินเทอร์เน็ต)</p>
+    </section>
+  </section>
 </main>
 <datalist id="ptList"></datalist>
+<dialog id="dlgAdm">
+  <div class="dh"><i data-ico="admit"></i><span id="admTitle">ทะเบียน Admit</span></div>
+  <div class="db"><div id="admForm"></div></div>
+  <div class="df">
+    <span style="flex:1"></span>
+    <button class="btn ghost" id="admCancel">ยกเลิก</button>
+    <button class="btn pri" id="admSave">บันทึกลงชีต</button>
+  </div>
+</dialog>
 
 <!-- ===== settings ===== -->
 <dialog id="dlgSet">
@@ -1348,7 +1382,7 @@ function focusA(k){
     case 'bl': add(Y('pa_bleed'), 'Bleeding'); v('plt', 'plt'); break;
     case 'an': lab('hb', 'Hb', ' g/dL'); v('preHct', 'Hct', '%'); add(Y('pa_pale'), 'Pale'); break;
     case 'sk': add(Y('pa_itch'), 'Itching'); add(Y('pa_edema'), 'Edema'); break;
-    case 'sc': add(d.mobility, { walk: 'Walk', wheel: 'Wheelchair', stretcher: 'Stretcher' }[d.mobility]); add(d.conscious, { alert: 'Alert', confuse: 'Confuse', drowsy: 'Drowsy', stupor: 'Stuporous', uncon: 'Unconscious' }[d.conscious]); v('fallScore', 'Fall score'); break;
+    case 'sc': add(d.mobility, (MOBI.find(([k]) => k === d.mobility) || [])[1]); add(d.conscious, CONS_OLD[d.conscious] || d.conscious); v('fallScore', 'Fall score'); break;
     case 'hm': bp(); v('wtGain', 'Wt. gain', ' kg'); add(d.inotrope === 'Y', 'On inotrope ' + (d.inotropeTx || '')); break;
     case 'mn': v('alb', 'Alb', ' g/dL'); add(Y('pa_anor'), 'Anorexia'); add(Y('pa_nv'), 'Nausea/Vomiting'); break;
     case 'ps': add(Y('pa_anx'), 'Anxiety'); add(Y('pa_sleep'), 'Sleep disturbance'); add(Y('pa_social'), 'Social problem'); break;
@@ -1386,6 +1420,18 @@ const SB = k => `<span class="ynb side">${['Lt', 'Rt'].map(v => `<label><input t
 const MS = (items, prefix, otherTx) => `<div class="msel"><button type="button" class="msel-btn"><span class="msel-sum">— เลือก (เลือกได้หลายข้อ) —</span><span class="msel-car">▾</span></button>
   <div class="msel-pop">${items.map(([k, l]) => `<label class="msel-it"><input type="checkbox" data-f="${prefix + k}"><span>${l}</span></label>`).join('')}</div></div>${otherTx ? RV(prefix + 'other', F.in(otherTx, '', '', { c: 'm', ph: 'Other ระบุ' })) : ''}`;
 const VA_T = [['avf', 'AVF'], ['avg', 'AVG'], ['dlc', 'DLC'], ['pc', 'Perm Cath']];
+const MOBI = [['walk', 'Walk'], ['wheel', 'Wheelchair'], ['stretcher', 'Stretcher'], ['ward', 'HD at ward']];
+const CONS_OLD = { alert: 'Alert', confuse: 'Confuse', drowsy: 'Drowsy', stupor: 'Stuporous', uncon: 'Unconscious' };
+/* ปุ่มเลือกได้ 1 ข้อ (กดซ้ำ = ยกเลิก) */
+const RB = (k, opts) => `<span class="ynb seg">${opts.map(([v, l]) => `<label><input type="radio" name="${G}-${k}" data-f="${k}" value="${v}"><span>${l}</span></label>`).join('')}</span>`;
+/* BP: ใส่ / ให้เอง (ตัวบนขึ้นต้น 1–2 = 3 หลัก นอกนั้น 2 หลัก) พิมพ์เฉพาะตัวเลขได้เลย */
+function fmtBP(el, e){
+  const raw = el.value, del = /^delete/.test(e?.inputType || '');
+  const d = raw.replace(/\D/g, ''); if (!d){ if (raw !== '') el.value = ''; return; }
+  const n = /^[12]/.test(d) ? 3 : 2;
+  const out = d.length > n ? d.slice(0, n) + '/' + d.slice(n, n + 3) : d.length === n && !del ? d + '/' : d;
+  if (out !== raw){ el.value = out; try { el.setSelectionRange(out.length, out.length); } catch (x) {} }
+}
 /* Hendrich II Fall Risk Model */
 const HF_ITEMS = [['conf', 'Confusion / Disorientation / Impulsivity', 'สับสน มึนงง หุนหันพลันแล่น', 4], ['dep', 'Symptomatic depression', 'มีอาการซึมเศร้า', 2],
   ['elim', 'Altered elimination', 'การขับถ่ายผิดปกติ (กลั้นไม่ได้ ปัสสาวะบ่อย ท้องเสีย)', 1], ['dizzy', 'Dizziness / Vertigo', 'เวียนศีรษะ บ้านหมุน', 1],
@@ -1404,6 +1450,13 @@ function buildHD(){
     ['med_lprc', 'LPRC', n('med_lprcU', 'U', { c: 'fix' }) + n('med_lprcMl', 'ml', { c: 'fix' })], ['med_esa', 'Erythropoietin / ESA', t('med_esaTx', { c: 'm', ph: 'ชื่อยา ขนาด' })]];
   const meds = MEDS.map(([k, l]) => F.ck(k, l)).join('') + MEDS.map(([k, l, det]) => `<span class="rv md" data-rv="${k}" hidden><b class="mdn">${l}</b>${det}${PL('Time', F.tm(k + 'Time', ''))}${PL('Sign', NS(k + 'Sign'))}</span>`).join('');
   return `
+  ${F.sec('บันทึกสัญญาณชีพขณะฟอกเลือด', `
+    <div class="vbar"><span class="due" id="due">ยังไม่เริ่มบันทึก</span></div>
+    <div class="vwrap"><table class="vt grid"><thead><tr>
+      <th style="width:108px">Time</th><th style="width:84px">BP<br>mmHg</th><th>PR<br>/min</th><th>RR<br>/min</th><th>BFR<br>ml/min</th><th>AP<br>mmHg</th><th>VP<br>mmHg</th><th>TMP<br>mmHg</th><th>UFR<br>ml/hr</th><th>Fluid removed<br>ml</th><th style="width:22%">Intradialytic note</th><th style="width:30px"></th>
+    </tr></thead><tbody id="vbody"></tbody></table></div>
+    <div class="vbar"><button type="button" class="btn ghost sm" data-vrow="1"><i data-ico="plus"></i>เพิ่มแถว</button>
+    <span class="hint" style="margin:0">จิ้มช่อง BP ระบบลงเวลาปัจจุบันให้ (แก้ได้) · แถว Pre HD ใช้สัญญาณชีพจากประเมินแรกรับ · บันทึกอัตโนมัติ</span></div>`)}
   ${F.sec('ข้อมูลผู้ป่วย', QX(
     QF('HN', t('hn', { im: 'numeric', ph: 'พิมพ์ HN แล้วกด Enter' })),
     QF('ประเภท', sel('cat', [['aki','AKI (3500)'],['c2000','Chronic 2000'],['c4000','Chronic 4000']])),
@@ -1419,18 +1472,18 @@ function buildHD(){
     QF('เตียง', t('bed'))
   ))}
   ${F.sec('ประเมินแรกรับ (Initial assessment)', QX(
-    QF('การมาถึง', sel('mobility', [['walk','Walk'],['wheel','Wheelchair'],['stretcher','Stretcher']])),
+    QF('การมาถึง', RB('mobility', MOBI), 'w2'),
     QF('Fall score', n('fallScore', 'points', { c: 'fix' }) + '<button type="button" class="mini gold" data-fall="1">ประเมิน Hendrich II</button><span class="risk" id="fallRisk"></span><input type="hidden" data-f="fallHx">', 'w2'),
     QF('Pain score', sel('painScore', range(0, 10), { ph: '–' })),
-    QF('Conscious', sel('conscious', [['alert','Alert'],['confuse','Confuse'],['drowsy','Drowsy'],['stupor','Stuporous'],['uncon','Unconscious']])),
+    QF('Conscious', t('conscious', { ph: 'เช่น Alert รู้สึกตัวดี' }), 'w2'),
     QF('GCS', PL('E', sel('gcsE', range(1, 4), { ph: '–' })) + PL('V', sel('gcsV', [...range(1, 5), 'T'], { ph: '–' })) + PL('M', sel('gcsM', range(1, 6), { ph: '–' })), 'w2'),
-    QF('Oxygenation', sel('resp', [['ra','Room air'],['cannula','Cannula'],['mask','Mask with bag'],['hfnc','HFNC'],['ett','ETT/TT'],['vent','Respirator'],['o2','on O2 อื่นๆ']])),
+    QF('Oxygenation', sel('resp', [['ra','Room air'],['cannula','Cannula'],['mask','Mask with bag'],['hfnc','HFNC'],['niv','NIV'],['ett','ETT/TT'],['vent','Respirator'],['o2','on O2 อื่นๆ']])),
     QF('O2', n('o2Lpm', 'LPM')),
     QF('O2sat', n('o2sat', '%')),
     QF('T', n('preBT', '°C')),
     QF('P', n('preP', '/min')),
     QF('RR', n('preRR', '/min')),
-    QF('BP', F.in('preBPv', '', 'mmHg', { ph: '120/80' })),
+    QF('BP', F.in('preBPv', '', 'mmHg', { ph: '120/80', im: 'numeric' })),
     QF('Pre HD On Inotrope', YB('inotrope') + RV('inotrope=Y', t('inotropeTx', { c: 'm', ph: 'ชื่อยา / อัตรา' })), 'w2'),
     QF('Initial assessment', F.ta('initAssess', '', 2), 'full')
   ))}
@@ -1499,13 +1552,6 @@ function buildHD(){
     QF('ทุก (q)', n('nssQ', 'min')),
     QF('Sign', NS('acSign'))
   ) + '<h5 class="qh">Med</h5>' + QX(QF('ยาที่ให้', meds, 'full')))}
-  ${F.sec('บันทึกสัญญาณชีพขณะฟอกเลือด', `
-    <div class="vbar"><span class="due" id="due">ยังไม่เริ่มบันทึก</span></div>
-    <div class="vwrap"><table class="vt grid"><thead><tr>
-      <th style="width:108px">Time</th><th style="width:84px">BP<br>mmHg</th><th>PR<br>/min</th><th>RR<br>/min</th><th>BFR<br>ml/min</th><th>AP<br>mmHg</th><th>VP<br>mmHg</th><th>TMP<br>mmHg</th><th>UFR<br>ml/hr</th><th>Fluid removed<br>ml</th><th style="width:22%">Intradialytic note</th><th style="width:30px"></th>
-    </tr></thead><tbody id="vbody"></tbody></table></div>
-    <div class="vbar"><button type="button" class="btn ghost sm" data-vrow="1"><i data-ico="plus"></i>เพิ่มแถว</button>
-    <span class="hint" style="margin:0">จิ้มช่อง BP ระบบลงเวลาปัจจุบันให้ (แก้ได้) · แถว Pre HD ใช้สัญญาณชีพจากประเมินแรกรับ · บันทึกอัตโนมัติ</span></div>`)}
   ${F.sec('สรุปสารน้ำ และ Post-HD assessment', QX(
     QF('NSS', n('nss', 'ml')),
     QF('50% Glucose', n('glu50', 'ml')),
@@ -1517,7 +1563,7 @@ function buildHD(){
     QF('Post T', n('postT', '°C')),
     QF('Post P', n('postP', '/min')),
     QF('Post RR', n('postRR', '/min')),
-    QF('Post BP', F.in('postBPv', '', 'mmHg', { ph: '120/80' })),
+    QF('Post BP', F.in('postBPv', '', 'mmHg', { ph: '120/80', im: 'numeric' })),
     QF('Discharge status', sel('dcStatus', [['stable','Stable'],['unstable','Unstable']])),
     QF('Discharge type', sel('dcType', [['home','Home'],['ward','Ward'],['icu','ICU']])),
     QF('Next follow up', F.in('nextFU', '', '', { t: 'date', calc: 1 }))
@@ -1540,6 +1586,7 @@ function buildHD(){
 function normHD(d){
   if (!d) return d;
   if (d.inotrope === true) d.inotrope = 'Y'; else if (d.inotrope === false) d.inotrope = '';
+  if (CONS_OLD[d.conscious]) d.conscious = CONS_OLD[d.conscious];
   const m = { AVF: 'avf', AVG: 'avg', DLC: 'dlc', PC: 'pc' }[d.vaType];
   if (m && !VA_T.some(([k]) => d['va_' + k])){ d['va_' + m] = true; if (d.vaSide) d['va_' + m + 'Side'] = d.vaSide; }
   return d;
@@ -1604,7 +1651,7 @@ function applyFall(){
 }
 /* ---------- ทะเบียนในชีต (HDรายวัน / Admited): ค่าที่ส่งไปลงคอลัมน์เดิมของชีต ---------- */
 const RIGHT_SHORT = { 'บัตรทอง (สปสช.)': 'บัตรทอง', 'บัตรทองข้ามเขต': 'บัตรทอง', 'ประกันสังคม': 'ปกส', 'เบิกจ่ายตรงกรมบัญชีกลาง': 'จ่ายตรง', 'เบิกต้นสังกัด / รัฐวิสาหกิจ': 'รัฐวิสาหกิจ', 'ชำระเงินเอง': 'เงินสด' };
-const RESP_N = { ra: 'Room air', cannula: 'Canular', mask: 'Mask with bag', hfnc: 'HFNC', ett: 'ET-tube', vent: 'Respirator', o2: 'on O2' };
+const RESP_N = { ra: 'Room air', cannula: 'Canular', mask: 'Mask with bag', hfnc: 'HFNC', niv: 'NIV', ett: 'ET-tube', vent: 'Respirator', o2: 'on O2' };
 const hnVal = hn => /^[1-9]\d{0,14}$/.test(String(hn)) ? Number(hn) : String(hn);
 const ynTx = v => v === 'Y' || v === true ? 'Yes' : v === 'N' ? 'No' : '';
 function regHD(rec){
@@ -1620,11 +1667,11 @@ function regHD(rec){
   return { mode: 'upsert', values: {
     'วัน': dd, 'เดือน': m, 'ปี': y, 'HN': hnVal(rec.hn), 'ชื่อ นามสกุล': rec.name || '', 'Dx': d.dx || '',
     'สิทธิ์การรักษา': RIGHT_SHORT[d.right] || d.right || '', 'ประเภท': { aki: 'AKI', c2000: 'Chronic', c4000: 'Chronic' }[d.cat] || '',
-    'Vascular access': vaText(d), 'อาการทั่วไป': [gcs, d.initAssess].filter(Boolean).join(' '), 'Pre HD On Inotrop': ynTx(d.inotrope),
+    'Vascular access': vaText(d), 'อาการทั่วไป': [gcs, d.conscious, d.initAssess].filter(Boolean).join(' '), 'Pre HD On Inotrop': ynTx(d.inotrope),
     'On O2': RESP_N[d.resp] || '', 'Set UF': uf === null ? '' : Math.round(uf <= 20 ? uf * 1000 : uf),
     'UF Net': tuf === null ? '' : Math.round(tuf - (tr || 0)),
     'Complication': cx.join(', ') || (rec.status === 'done' ? 'No complication' : ''),
-    'แผนก Admited': d.ward || '', 'หมายเหตุ': d.hdNote || '', 'Time (hr)': nn(d.hdTime),
+    'แผนก Admited': d.ward || '', 'Set HD at': d.mobility === 'ward' ? d.ward || '' : d.mobility ? '4/2' : '', 'หมายเหตุ': d.hdNote || '', 'Time (hr)': nn(d.hdTime),
     'ผู้รายงาน/เวลาบันทึก': `${d.nurse || rec.updatedBy || ''} (${pad(t.getDate())}/${pad(t.getMonth() + 1)}/${t.getFullYear()} ${pad(t.getHours())}:${pad(t.getMinutes())})`.trim()
   } };
 }
@@ -1641,6 +1688,34 @@ function regAD(rec, p = S.patient || {}, L = S.lastHd?.data || {}){
     'Vascular Access': vaText(normHD({ ...L })) || { AVF: 'AVF', AVBG: 'AVG', PC: 'Perm cath', DLC: 'DLC' }[d.vaType] || ''
   } };
 }
+/* แถวล่าสุดในทะเบียน (HDรายวัน / Admited) → ค่าในแบบบันทึก HD */
+const RIGHT_FROM_REG = { 'บัตรทอง': 'บัตรทอง (สปสช.)', 'ปกส': 'ประกันสังคม', 'ประกันสังคม': 'ประกันสังคม', 'จ่ายตรง': 'เบิกจ่ายตรงกรมบัญชีกลาง', 'รัฐวิสาหกิจ': 'เบิกต้นสังกัด / รัฐวิสาหกิจ', 'เงินสด': 'ชำระเงินเอง' };
+function parseVA(s){
+  const o = {};
+  String(s || '').split(/[,;+]|และ/).forEach(part => {
+    const t = part.trim(); if (!t) return;
+    const k = /avf/i.test(t) ? 'avf' : /av\s*b?g/i.test(t) ? 'avg' : /perm/i.test(t) ? 'pc' : /dlc|cath/i.test(t) ? 'dlc' : ''; if (!k) return;
+    o['va_' + k] = true;
+    const sd = /(^|[^a-z])(lt|left)([^a-z]|$)/i.test(t) ? 'Lt' : /(^|[^a-z])(rt|right)([^a-z]|$)/i.test(t) ? 'Rt' : '';
+    if (sd) o['va_' + k + 'Side'] = sd;
+  });
+  return o;
+}
+function regToForm(x){
+  if (!x || (!x.hd && !x.admit)) return {};
+  const h = x.hd || {}, a = x.admit || {}, nm = String(h.name || a.name || '').trim().split(/\s+/), right = String(h.right || a.right || '').trim();
+  const g = /E\s*(\d)\s*V\s*(\d|T)\s*M\s*(\d)/i.exec(h.general || ''), gen = String(h.general || '').replace(/E\s*\d\s*V\s*(\d|T)\s*M\s*\d/i, '').trim();
+  return { date: h.date || '', fname: nm.shift() || '', lname: nm.join(' '), dx: h.dx || a.reason || '', right: RIGHT_FROM_REG[right] || right,
+    cat: /aki|acute/i.test(h.cat || a.cat || '') ? 'aki' : '', ward: h.ward || '', ...parseVA(h.va || a.va),
+    gcsE: g ? g[1] : '', gcsV: g ? g[2].toUpperCase() : '', gcsM: g ? g[3] : '', conscious: gen, resp: respFromReg(h.o2), regCount: +h.count || 0 };
+}
+/* On O2 ในทะเบียน → ตัวเลือก Oxygenation */
+function respFromReg(s){
+  const t = String(s || '').toLowerCase(); if (!t) return '';
+  return /room/.test(t) ? 'ra' : /hfnc|high flow/.test(t) ? 'hfnc' : /niv|bipap|cpap/.test(t) ? 'niv' : /canu|cannula|nasal/.test(t) ? 'cannula'
+    : /mask/.test(t) ? 'mask' : /et|tt|tube|tracheo/.test(t) ? 'ett' : /respi|vent/.test(t) ? 'vent' : 'o2';
+}
+const nzObj = o => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v !== '' && v !== null && v !== undefined && v !== false));
 const regOf = (rec, p, L) => rec.type === 'hdsheet' ? regHD(rec) : rec.type === 'admission' ? regAD(rec, p, L) : null;
 
 /* bind / collect */
@@ -1694,7 +1769,7 @@ const DEF = {
   fu: () => ({ evalDate: todayISO(), unitName: CFG.unitName, hospital: CFG.hospital, signDate: todayISO() }),
   hd: () => ({ hdDate: todayISO(), temp: '36.5', conduct: '14.0', hco3: '32', na: '138', hdTime: '4', med_gluVol: '50', nurse: defNurse() })
 };
-const S = { patient: null, labs: [], labsLoaded: false, patients: [], tab: 'hd', cur: {}, hist: { ad: [], fu: [], hd: [] }, q: {}, lastHd: null, opening: null, histRows: [], histYm: '' };
+const S = { patient: null, labs: [], labsLoaded: false, patients: [], tab: 'hd', cur: {}, hist: { ad: [], fu: [], hd: [] }, q: {}, lastHd: null, opening: null, histRows: [], histYm: '', regLast: null };
 const fullName = p => p ? `${p.title || ''}${p.fname || ''} ${p.lname || ''}`.trim() : '';
 
 function setSS(t, st, tx){
@@ -1725,15 +1800,23 @@ function applyPatient(t){
   if (t === 'fu') setF(el, 'fullname', fullName(p));
   if (t === 'hd'){
     // ข้อมูลจากครั้งล่าสุด (ประเภท สิทธิ ชื่อ นามสกุล อายุ AN Dx) · ถ้าเชื่อม EMR ใช้ค่าจาก EMR ก่อน
-    const L = S.lastHd?.data || {}, emr = !!p.fetchedAt, pk = (a, b) => emr ? (a || b) : (b || a);
+    // ข้อมูลล่าสุด = บันทึก Smart HD ครั้งล่าสุด รวมกับแถวล่าสุดในชีต HDรายวัน (อันที่ใหม่กว่ามาก่อน)
+    const L0 = normHD({ ...(S.lastHd?.data || {}) }), R = regToForm(S.regLast), Ld = L0.hdDate || S.lastHd?.date || '';
+    const L = R.date && R.date > Ld ? { ...L0, ...nzObj(R) } : { ...R, ...nzObj(L0) };
+    const emr = !!p.fetchedAt, pk = (a, b) => emr ? (a || b) : (b || a);
     setF(el, 'hn', p.hn);
     setF(el, 'fname', (p.fname ? `${p.title || ''}${p.fname}` : '') || L.fname, true); setF(el, 'lname', p.lname || L.lname, true);
     setF(el, 'age', p.age || ageFrom(p.birthdate) || L.age, true);
     setF(el, 'cat', L.cat, true); setF(el, 'right', pk(p.right, L.right), true);
     setF(el, 'an', pk(p.an, L.an), true); setF(el, 'dx', pk(p.dx, L.dx), true);
-    setF(el, 'ward', p.ward || L.ward, true); setF(el, 'bed', p.bed, true);
+    setF(el, 'ward', pk(p.ward, L.ward), true); setF(el, 'bed', p.bed, true);
+    ['gcsE', 'gcsV', 'gcsM', 'conscious', 'resp', 'o2Lpm'].forEach(k => setF(el, k, L[k], true));   // GCS · Conscious · Oxygenation · O2 จากครั้งล่าสุด
+    if (!VA_T.some(([k]) => $(`[data-f="va_${k}"]`, el)?.checked)) VA_T.forEach(([k]) => { if (L['va_' + k]){ setF(el, 'va_' + k, true); setF(el, 'va_' + k + 'Side', L['va_' + k + 'Side']); } });
     if (!S.cur.hd?.id) applyHdLabs();
-    const nx = num(L.hdNo); $('[data-f="hdNo"]', el).placeholder = 'ครั้งที่ ' + (nx !== null ? nx + 1 : S.hist.hd.length + 1);
+    // HD No = ครั้งล่าสุด + 1 (จากบันทึก Smart HD หรือจำนวนครั้งในทะเบียน HDรายวัน ใช้ค่าที่มากกว่า)
+    const nx = Math.max(num(L0.hdNo) ?? 0, R.regCount || 0);
+    $('[data-f="hdNo"]', el).placeholder = 'ครั้งที่ ' + (nx ? nx + 1 : S.hist.hd.length + 1);
+    if (!S.cur.hd?.id && nx) setF(el, 'hdNo', String(nx + 1), true);
   }
 }
 /* ประวัติแพ้ยาจาก EMR: แยก “ไม่มี” ออกจาก “มี + ชื่อยา” */
@@ -1893,6 +1976,11 @@ async function openPatient(hn, opts = {}){
     busy(true, 'กำลังเปิดข้อมูลผู้ป่วย…');
     let p = await IDB.get('patients', hn), labs = null;
     if (!p && Sync.can()){ await Promise.race([pullPatients(), sleep(4000)]); p = await IDB.get('patients', hn); }
+    // ข้อมูลล่าสุดของผู้ป่วยจากชีตทะเบียน HDรายวัน / Admited
+    S.regLast = null;
+    if (Sync.can()){ try { const r = await Promise.race([Remote.call('regLatest', { hn }), sleep(6000).then(() => null)]); if (r && r.data) S.regLast = r.data; } catch (e) {} }
+    const RG = regToForm(S.regLast);
+    if (!p && (RG.fname || RG.lname)){ p = { hn, fname: RG.fname, lname: RG.lname, dx: RG.dx, right: RG.right, ward: RG.ward }; Store.call('savePatient', { patient: p }); }
     if (EMR.ready()){
       try { const e = normPatient(await EMR.patient(hn), hn); if (e.fname || e.lname){ const clean = Object.fromEntries(Object.entries(e).filter(([, v]) => v !== '' && v != null)); p = { ...(p || {}), ...clean, fetchedAt: new Date().toISOString() }; Store.call('savePatient', { patient: p }); } }
       catch (e) { toast('ดึงข้อมูลจาก EMR ไม่สำเร็จ: ' + e.message, 'warn'); }
@@ -1901,6 +1989,7 @@ async function openPatient(hn, opts = {}){
     busy(false);
     await selectPatient(p || { hn }, labs, { ...opts, keep });
     if (!p) toast('ผู้ป่วยใหม่ HN ' + hn + ' · กรอกข้อมูลได้เลย ระบบจำไว้เมื่อบันทึก');
+    else if (RG.date || RG.fname) toast('ดึงข้อมูลล่าสุดจากทะเบียน HDรายวันแล้ว');
     loadPatients();
   })();
   try { await S.opening; } finally { S.opening = null; }
@@ -2009,7 +2098,7 @@ function renderVitals(){
   const V = S.cur.hd.vitals, tb = $('#vbody');
   tb.innerHTML = V.map(v => `<tr data-vid="${v.id}" class="${v.tag ? 'tagged' : ''} ${rowEmpty(v) ? '' : 'filled'}">${VF.map(f => {
     if (f === 'time') return `<td>${v.tag ? `<span class="tg">${TAGN[v.tag]}</span>` : ''}<input type="time" data-vf="time" value="${esc(v.time || '')}" aria-label="เวลา"></td>`;
-    return `<td class="${f === 'note' ? 'note' : ''}"><input data-vf="${f}" value="${esc(v[f] || '')}" ${f === 'bp' ? 'placeholder="—/—"' : f === 'note' ? '' : 'inputmode="decimal"'} aria-label="${f}"></td>`;
+    return `<td class="${f === 'note' ? 'note' : ''}"><input data-vf="${f}" value="${esc(v[f] || '')}" ${f === 'bp' ? 'placeholder="—/—" inputmode="numeric"' : f === 'note' ? '' : 'inputmode="decimal"'} aria-label="${f}"></td>`;
   }).join('')}<td class="x"><button type="button" class="del" title="ล้างแถว">✕</button></td></tr>`).join('');
   updateDue();
 }
@@ -2079,23 +2168,18 @@ function renderCaseTabs(){
       <button type="button" class="ct-x" data-close="${esc(x.hn)}" title="ปิดแท็บ (ข้อมูลยังอยู่ในประวัติ)" aria-label="ปิดแท็บ">×</button></div>`).join('') +
     '<button type="button" class="ctab-new" data-newcase="1"><i data-ico="plus"></i>เคสใหม่</button>';
   decorate(el);
-  el.querySelector('.ctab.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-}
-/* เลื่อนไปที่ตารางสัญญาณชีพ */
-function scrollToVitals(){
-  if (S.tab !== 'hd') return;
-  setTimeout(() => $('#vbody')?.closest('.sec')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  const on = el.querySelector('.ctab.on');   // เลื่อนเฉพาะแถบแท็บ (แนวนอน) ไม่เลื่อนหน้า
+  if (on && (on.offsetLeft < el.scrollLeft || on.offsetLeft + on.offsetWidth > el.scrollLeft + el.clientWidth)) el.scrollLeft = Math.max(0, on.offsetLeft - 60);
 }
 /* บันทึก HD ที่ค้าง (ในเครื่อง) ก่อนเปลี่ยนเคส */
 async function flushHD(){ clearTimeout(autoT); const c = S.cur.hd; if (S.patient && c?.dirty) await saveRec('hd', true); }
-async function openCase(hn, toVitals = true){
+async function openCase(hn){
   const tab = Today.get().tabs.find(x => x.hn === hn); if (!tab) return;
   if (S.tab !== 'hd') goTab('hd');
   const same = S.patient && String(S.patient.hn) === hn;
   if (same && (!tab.id || S.cur.hd?.id === tab.id)){ Today.setActive(hn); renderCaseTabs(); }
   else if (same){ await flushHD(); await loadRec('hd', tab.id); }
   else await openPatient(hn, { open: tab.id ? { t: 'hd', id: tab.id } : null, force: true });
-  if (toVitals && S.patient && String(S.patient.hn) === hn) scrollToVitals();
 }
 async function closeCase(hn){
   const cur = S.patient && String(S.patient.hn) === hn;
@@ -2148,9 +2232,9 @@ function printHD(rec){
       <div>วันที่ ${ln(thDate(d.hdDate), 20)} &nbsp;HD. No ${L('hdNo', 9)} &nbsp;แผนก ${L('ward', 22)} &nbsp;เตียง ${L('bed', 8)}</div></td></tr></table>`;
   /* ประเมินแรกรับ */
   const ia = `<table class="g ia" style="margin-top:-.2mm"><colgroup><col style="width:136mm"><col></colgroup><tr>
-    <td class="wr2"><div><b>Initial assessment</b> &nbsp;${C('mobility','walk')}Walk ${C('mobility','wheel')}Wheelchair ${C('mobility','stretcher')}Stretcher &nbsp; Fall score${L('fallScore', 6)}points &nbsp; Pain score${L('painScore', 5)}</div>
-      <div>Conscious ${C('conscious','alert')}Alert ${C('conscious','confuse')}Confuse ${C('conscious','drowsy')}Drowsy ${C('conscious','stupor')}Stuporous ${C('conscious','uncon')}Unconscious &nbsp; E${L('gcsE', 3)} V${L('gcsV', 3)} M${L('gcsM', 3)}</div>
-      <div>Oxygenation O2sat${L('o2sat', 6)}% ${C('resp','ra')}Room air ${C('resp','cannula')}Cannula ${C('resp','mask')}Mask with bag ${C('resp','hfnc')}HFNC ${C('resp','ett')}ETT/TT ${C('resp','vent')}Respirator ${C('resp','o2')}on O2 ${L('o2Lpm', 6)}LPM</div>
+    <td class="wr2"><div><b>Initial assessment</b> &nbsp;${C('mobility','walk')}Walk ${C('mobility','wheel')}Wheelchair ${C('mobility','stretcher')}Stretcher ${C('mobility','ward')}HD at ward &nbsp; Fall score${L('fallScore', 6)}points &nbsp; Pain score${L('painScore', 5)}</div>
+      <div>Conscious ${Object.values(CONS_OLD).map(l => `${ci(new RegExp('^' + l.slice(0, 5), 'i').test(String(d.conscious || '').trim()))}${l}`).join(' ')}${d.conscious && !Object.values(CONS_OLD).some(l => new RegExp('^' + l.slice(0, 5), 'i').test(String(d.conscious).trim())) ? ' ' + ln(d.conscious, 20) : ''} &nbsp; E${L('gcsE', 3)} V${L('gcsV', 3)} M${L('gcsM', 3)}</div>
+      <div>Oxygenation O2sat${L('o2sat', 6)}% ${C('resp','ra')}Room air ${C('resp','cannula')}Cannula ${C('resp','mask')}Mask with bag ${C('resp','hfnc')}HFNC ${C('resp','niv')}NIV ${C('resp','ett')}ETT/TT ${C('resp','vent')}Respirator ${C('resp','o2')}on O2 ${L('o2Lpm', 6)}LPM</div>
       <div>Vital signs T${L('preBT', 8)}°C &nbsp;P${L('preP', 8)}/min &nbsp;RR${L('preRR', 8)}/min &nbsp;BP${L('preBPv', 14)}mmHg &nbsp; ${ci(d.inotrope === 'Y')}Pre HD On Inotrope ${L('inotropeTx', 18)}</div></td>
     <td class="note"><b style="color:#000">Initial assessment:</b> ${esc(d.initAssess || '')}</td></tr></table>`;
   /* ตารางหลัก 4 กลุ่ม */
@@ -2440,6 +2524,121 @@ function printMonthReport(){
   printHTML(printMonth(S.histRows, histYM()), '@page{size:A4 landscape;margin:8mm 8mm}', 0);
 }
 
+/* ---------- 9c) ทะเบียน Admit (ชีต Admited) : แสดง · ค้นหา · เพิ่ม · แก้ไข ---------- */
+const ADM = { head: [], rows: [], cur: null, at: 0 };
+const nzk = s => String(s).replace(/\s+/g, '').toLowerCase();
+const AD_FLAGS = ['B24', 'EID', 'Sepsis', 'Hyper K', 'Pneumonia', 'Covid-19', 'Flu', 'Mpox', 'Volume Over load', 'pleural effusion', 'Acidosis', 'TB', 'Vascular Infection'].map(nzk);
+const AD_BOOLS = ['New case ESRD', '(เฉพาะ AKI) Recovery', 'E-lyte,Cr,Ca,P,Alb', 'HBsAg,HBsAb,HCV', 'CXR', 'EKG', 'Iron study', 'iPTH'].map(nzk);
+const AD_NUMS = ['จำนวนครั้ง total HD', 'จำนวนวันนอน'].map(nzk);
+const AD_LONG = ['Chief complaint', 'หมายเหตุ'].map(nzk);
+const AD_DL = ['สิทธิ์การรักษา', 'ประเภท', 'Vascular Access', 'ศูนย์ HD ที่ประจำ', 'ประเภทจำหน่าย', 'การติดเชื้อที่ Vasular'].map(nzk);   // มีรายการให้เลือกจากค่าที่เคยใช้
+const AD_GROUPS = [
+  ['ข้อมูลการ Admit', ['วันที่ admited', 'HN', 'ชื่อ-นามสกุล', 'สิทธิ์การรักษา', 'ประเภท', 'Vascular Access', 'ศูนย์ HD ที่ประจำ', 'สาเหตุที่ Admite', 'Chief complaint']],
+  ['ภาวะที่พบ (กด = มี 1 · ไม่กด = 0)', AD_FLAGS, 'flags'],
+  ['การจำหน่าย', ['จำนวนครั้ง total HD', 'วันที่ D/C', 'จำนวนวันนอน', 'ประเภทจำหน่าย', 'การติดเชื้อที่ Vasular', 'หมายเหตุ']],
+  ['ติดตาม ESRD / AKI (ติ๊กเมื่อทำแล้ว)', AD_BOOLS, 'flags']
+].map(([t, L, k]) => [t, L.map(nzk), k]);
+const AD_LIST = ['วันที่ admited', 'HN', 'ชื่อ-นามสกุล', 'สิทธิ์การรักษา', 'ประเภท', 'สาเหตุที่ Admite', 'Vascular Access', 'ศูนย์ HD ที่ประจำ', 'วันที่ D/C', 'จำนวนวันนอน', 'ประเภทจำหน่าย'].map(nzk);
+const admIdx = k => ADM.head.findIndex(h => nzk(h) === k);
+const admKind = k => k === nzk('วันที่ admited') ? 'betext' : k === nzk('วันที่ D/C') ? 'date' : AD_FLAGS.includes(k) ? 'flag' : AD_BOOLS.includes(k) ? 'bool'
+  : AD_NUMS.includes(k) ? 'num' : AD_LONG.includes(k) ? 'long' : 'text';
+const flagOn = v => !['', '0', 'false', 'no', '-'].includes(String(v ?? '').trim().toLowerCase());
+/* วันที่ในชีต (เช่น 3/11/68, 22/11/2569, 24/11/2026) → YYYY-MM-DD */
+function parseThDate(s){
+  const m = /^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/.exec(String(s || '').trim()); if (!m) return '';
+  let y = +m[3]; if (y < 100) y += 2500; if (y > 2400) y -= 543;
+  return `${y}-${pad(+m[2])}-${pad(+m[1])}`;
+}
+const isoToBE = iso => { const [y, m, d] = iso.split('-'); return `${d}/${m}/${+y + 543}`; };
+async function loadAdmit(){
+  const info = $('#aInfo');
+  if (!CFG.apiUrl){ info.className = 'ss error'; info.textContent = 'ยังไม่ได้เชื่อม Google Sheet'; return; }
+  if (navigator.onLine === false){ info.className = 'ss dirty'; info.textContent = 'ออฟไลน์ · ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อเปิดทะเบียน'; return; }
+  info.className = 'ss saving'; info.textContent = 'กำลังโหลดจากชีต Admited…';
+  try {
+    const r = await Remote.call('admitList');
+    ADM.head = r.head || []; ADM.rows = r.rows || []; ADM.at = Date.now();
+    renderAdmit(); info.className = 'ss saved'; info.textContent = `${ADM.rows.length} รายการ · โหลดเมื่อ ${hm(Date.now())}`;
+  } catch (e) { info.className = 'ss error'; info.textContent = 'โหลดไม่สำเร็จ: ' + e.message; }
+}
+function renderAdmit(){
+  const cols = AD_LIST.map(admIdx).filter(i => i >= 0), q = $('#aFind').value.trim().toLowerCase();
+  const dcI = admIdx(nzk('วันที่ D/C'));
+  const L = ADM.rows.filter(r => !q || r.v.some(x => String(x).toLowerCase().includes(q))).sort((a, b) => b.r - a.r);
+  $('#aHead').innerHTML = cols.map(i => `<th>${esc(ADM.head[i].replace(/\s+/g, ' '))}</th>`).join('') + '<th></th>';
+  $('#aBody').innerHTML = L.length ? L.map(r => `<tr data-r="${r.r}">${cols.map(i => `<td class="${[nzk('ชื่อ-นามสกุล'), nzk('สาเหตุที่ Admite')].includes(nzk(ADM.head[i])) ? 'nm' : ''}">${esc(r.v[i] || '')}${i === dcI && !String(r.v[i] || '').trim() ? '<span class="st run">ยังไม่จำหน่าย</span>' : ''}</td>`).join('')}<td class="c"><button type="button" class="mini">แก้ไข</button></td></tr>`).join('')
+    : `<tr class="empty"><td colspan="${cols.length + 1}">${ADM.rows.length ? 'ไม่พบรายการที่ค้นหา' : 'ยังไม่มีข้อมูลในทะเบียน'}</td></tr>`;
+}
+/* ฟอร์มแก้ไข / เพิ่ม (ทุกคอลัมน์ของชีต จัดเป็นกลุ่ม) */
+function openAdmit(r){
+  if (!ADM.head.length) return toast('ยังโหลดทะเบียนไม่เสร็จ', 'warn');
+  ADM.cur = r || null;
+  const v = i => r ? (r.v[i] ?? '') : '', used = new Set(), idI = admIdx(nzk('Smart HD ID'));
+  const dl = i => { const k = nzk(ADM.head[i]); if (!AD_DL.includes(k)) return ''; const o = [...new Set(ADM.rows.map(x => String(x.v[i] || '').trim()).filter(Boolean))];
+    if (k === nzk('ประเภท')) ['CKD', 'AKI'].forEach(x => o.includes(x) || o.push(x)); return `<datalist id="adl-${i}">${o.map(x => `<option value="${esc(x)}">`).join('')}</datalist>`; };
+  const field = i => {
+    used.add(i); const h = ADM.head[i], k = nzk(h), kind = admKind(k), val = v(i), lab = esc(h.replace(/\s+/g, ' '));
+    if (kind === 'flag' || kind === 'bool') return `<label class="ck"><input type="checkbox" data-ai="${i}" data-k="${kind}"${(kind === 'bool' ? /^true$/i.test(val) : flagOn(val)) ? ' checked' : ''}><span>${lab}${kind === 'flag' && flagOn(val) && !/^1$/.test(String(val).trim()) ? ' (' + esc(val) + ')' : ''}</span></label>`;
+    const ctl = kind === 'long' ? `<label class="in ta"><textarea data-ai="${i}" data-k="text" rows="2">${esc(val)}</textarea></label>`
+      : kind === 'betext' || kind === 'date' ? `<label class="in"><input type="date" data-ai="${i}" data-k="${kind}" value="${parseThDate(val) || (!r && kind === 'betext' ? todayISO() : '')}"></label>`
+      : `<label class="in"><input data-ai="${i}" data-k="${kind === 'num' ? 'num' : 'text'}" value="${esc(val)}"${kind === 'num' ? ' inputmode="numeric"' : ''}${AD_DL.includes(k) ? ` list="adl-${i}"` : ''}></label>${dl(i)}`;
+    return QF(lab, ctl, kind === 'long' || k === nzk('สาเหตุที่ Admite') ? 'full' : '');
+  };
+  let html = AD_GROUPS.map(([t, L, k]) => { const ix = L.map(admIdx).filter(i => i >= 0); if (!ix.length) return '';
+    return `<h5 class="qh">${t}</h5>` + (k === 'flags' ? `<div class="aflags">${ix.map(field).join('')}</div>` : QX(...ix.map(field))); }).join('');
+  const rest = ADM.head.map((h, i) => i).filter(i => !used.has(i) && i !== idI && ADM.head[i].trim());
+  if (rest.length) html += '<h5 class="qh">อื่นๆ</h5>' + QX(...rest.map(field));
+  $('#admForm').innerHTML = html;
+  $('#admTitle').textContent = r ? `แก้ไขทะเบียน Admit · HN ${v(admIdx(nzk('HN')))}` : 'เพิ่มทะเบียน Admit';
+  $('#dlgAdm').showModal(); $('#dlgAdm .db').scrollTop = 0;
+}
+/* จำนวนวันนอน = วันที่ D/C − วันที่ admited (เติมให้เมื่อยังว่าง แก้ได้) */
+function admDays(){
+  const a = $(`#admForm [data-ai="${admIdx(nzk('วันที่ admited'))}"]`)?.value, d = $(`#admForm [data-ai="${admIdx(nzk('วันที่ D/C'))}"]`)?.value;
+  const f = $(`#admForm [data-ai="${admIdx(nzk('จำนวนวันนอน'))}"]`);
+  if (!f || !a || !d || (f.value && f.dataset.auto !== '1')) return;
+  const n = Math.round((new Date(d) - new Date(a)) / 864e5); if (n >= 0){ f.value = n; f.dataset.auto = '1'; }
+}
+/* HN ใหม่: เติมชื่อ สิทธิ ประเภท VA ศูนย์ HD จากข้อมูลล่าสุดในทะเบียน (เฉพาะช่องที่ว่าง) */
+async function admPrefill(hn){
+  if (ADM.cur || !hn || !Sync.can()) return;
+  try {
+    const x = (await Remote.call('regLatest', { hn })).data || {}, h = x.hd || {}, a = x.admit || {};
+    const put = (col, val) => { const f = $(`#admForm [data-ai="${admIdx(nzk(col))}"]`); if (f && !f.value && val) f.value = val; };
+    put('ชื่อ-นามสกุล', a.name || h.name); put('สิทธิ์การรักษา', a.right || h.right);
+    put('ประเภท', a.cat || (/aki|acute/i.test(h.cat || '') ? 'AKI' : h.cat ? 'CKD' : ''));
+    put('Vascular Access', h.va || a.va); put('ศูนย์ HD ที่ประจำ', a.center);
+  } catch (e) {}
+}
+async function saveAdmit(){
+  if (!Sync.can()) return toast('ต้องเชื่อมต่ออินเทอร์เน็ตเพื่อบันทึกลงชีต', 'warn');
+  const cur = ADM.cur, values = {}, types = {};
+  $$('#admForm [data-ai]').forEach(f => {
+    const i = +f.dataset.ai, h = ADM.head[i], k = f.dataset.k, orig = cur ? String(cur.v[i] ?? '') : '';
+    let v, t;
+    if (k === 'flag'){ if (cur && f.checked === flagOn(orig)) return; v = f.checked ? 1 : 0; t = 'num'; }
+    else if (k === 'bool'){ if (cur && f.checked === /^true$/i.test(orig)) return; v = f.checked; t = 'bool'; }
+    else if (k === 'betext'){ if (cur && f.value === parseThDate(orig)) return; v = f.value ? isoToBE(f.value) : ''; t = 'text'; }
+    else if (k === 'date'){ if (cur && f.value === parseThDate(orig)) return; v = f.value; t = 'date'; }
+    else { v = f.value.trim(); if (cur ? v === orig.trim() : !v) return; t = k === 'num' ? 'num' : 'text'; }
+    values[h] = v; types[h] = t;
+  });
+  const hnH = ADM.head[admIdx(nzk('HN'))];
+  if (!cur && !String(values[hnH] || '').trim()) return toast('กรุณาใส่ HN', 'warn');
+  if (cur && !Object.keys(values).length){ $('#dlgAdm').close(); return toast('ไม่มีการเปลี่ยนแปลง'); }
+  if (hnH in values) values[hnH] = String(values[hnH]).trim();
+  if (hnH in values && /^[1-9]\d{0,14}$/.test(values[hnH])) types[hnH] = 'num';
+  busy(true, 'กำลังบันทึกลงชีต Admited…');
+  try {
+    const r = await Remote.call('admitSave', { r: cur ? cur.r : 0, hn0: cur ? cur.v[admIdx(nzk('HN'))] : '', values, types });
+    const L = ADM.rows, i = L.findIndex(x => x.r === r.r), row = { r: r.r, v: r.v };
+    i >= 0 ? (L[i] = row) : L.push(row);
+    if (r.v.length > ADM.head.length) loadAdmit(); else renderAdmit();
+    $('#dlgAdm').close(); toast(cur ? 'แก้ไขทะเบียน Admit แล้ว' : 'เพิ่มทะเบียน Admit แล้ว');
+  } catch (e) { toast('บันทึกไม่สำเร็จ: ' + e.message, 'err'); }
+  finally { busy(false); }
+}
+
 /* ---------- settings ---------- */
 const SET_KEYS = ['apiUrl','appKey','emrMode','emrBase','emrPatientPath','emrLabPath','emrToken','labMonths','unitName','hospital','nurseName'];
 function openSet(){ SET_KEYS.forEach(k => $('#s_' + k).value = CFG[k] ?? ''); $('#dlgSet').showModal(); }
@@ -2464,7 +2663,7 @@ function renderMode(pending = 0){
 }
 
 /* ---------- 10) init ---------- */
-const TITLES = { hd: 'HD Sheet', ad: 'บันทึกแรกรับ', fu: 'บันทึกติดตามการรักษา', hist: 'ประวัติการฟอกเลือด' };
+const TITLES = { hd: 'HD Sheet', ad: 'บันทึกแรกรับ', fu: 'บันทึกติดตามการรักษา', hist: 'ประวัติการฟอกเลือด', admit: 'ทะเบียน Admit' };
 function goTab(t){
   S.tab = t; document.body.dataset.tab = t;
   $$('#tabs .nav-item').forEach(x => x.classList.toggle('active', x.dataset.t === t));
@@ -2472,6 +2671,7 @@ function goTab(t){
   $('#tbTitle').textContent = TITLES[t]; document.body.classList.remove('nav-open');
   scrollTo({ top: 0 });
   if (t === 'hist') loadHist();
+  if (t === 'admit') loadAdmit();
   if (t === 'hd') renderCaseTabs();
 }
 async function init(){
@@ -2488,7 +2688,7 @@ async function init(){
   document.addEventListener('keydown', e => { if (e.key === 'Escape'){ document.body.classList.remove('nav-open'); $$('.msel.open').forEach(m => m.classList.remove('open')); } });
   // toolbars
   $$('.pane').forEach(p => p.addEventListener('click', e => {
-    const t = p.id.slice(5); if (t === 'hist') return;
+    const t = p.id.slice(5); if (t === 'hist' || t === 'admit') return;
     const a = e.target.closest('[data-act]')?.dataset.act;
     if (a === 'new'){ if (S.cur[t].dirty && !confirm('มีข้อมูลที่ยังไม่บันทึก ต้องการเริ่มฉบับใหม่หรือไม่?')) return; newRecord(t); }
     if (a === 'save') saveRec(t);
@@ -2545,6 +2745,8 @@ async function init(){
     if (ta.value && !confirm('แทนที่ข้อความในช่อง A ด้วยข้อมูลจากแบบบันทึกหรือไม่?')) return;
     fillFocusA(b.dataset.fa, true); markDirty('hd');
   });
+  // BP ประเมินแรกรับ / หลังฟอก: ใส่ / ให้
+  form('hd').addEventListener('input', e => { if (['preBPv', 'postBPv'].includes(e.target.dataset?.f)) fmtBP(e.target, e); }, true);
   // Fall score: ประเมินตาม Hendrich II
   form('hd').addEventListener('click', e => { if (e.target.closest('[data-fall]')) openFall(); });
   form('hd').addEventListener('input', e => { if (e.target.dataset?.f === 'fallScore') fallRisk(); });
@@ -2574,6 +2776,7 @@ async function init(){
   });
   $('#vbody').addEventListener('input', e => {
     const i = e.target, v = vRowOf(i); if (!v) return;
+    if (i.dataset.vf === 'bp') fmtBP(i, e);
     v[i.dataset.vf] = i.value;
     const tr = i.closest('tr');
     if (i.dataset.vf !== 'time' && !v.time){ v.time = nowHM(); tr.querySelector('[data-vf="time"]').value = v.time; }
@@ -2597,6 +2800,19 @@ async function init(){
   $('#ptSelect').onchange = e => { if (e.target.value) openPatient(e.target.value); };
   $('#btnLab').onclick = () => S.patient ? loadLabs(false) : toast('กรุณาเลือกผู้ป่วยก่อน', 'warn');
   $('#btnLatest').onclick = () => S.labs.length ? useLatestLabs(false) : toast('ยังไม่มีผลเลือดของผู้ป่วยรายนี้', 'warn');
+  // ทะเบียน Admit
+  $('#aFind').addEventListener('input', renderAdmit);
+  $('#aReload').onclick = loadAdmit;
+  $('#aAdd').onclick = () => openAdmit(null);
+  $('#aBody').addEventListener('click', e => { const tr = e.target.closest('tr[data-r]'); if (tr) openAdmit(ADM.rows.find(r => r.r === +tr.dataset.r)); });
+  $('#admCancel').onclick = () => $('#dlgAdm').close();
+  $('#admSave').onclick = saveAdmit;
+  $('#admForm').addEventListener('change', e => {
+    const k = nzk(ADM.head[+e.target.dataset.ai] || '');
+    if (k === nzk('วันที่ admited') || k === nzk('วันที่ D/C')) admDays();
+    if (k === nzk('HN')) admPrefill(e.target.value.trim());
+  });
+  $('#admForm').addEventListener('input', e => { if (nzk(ADM.head[+e.target.dataset.ai] || '') === nzk('จำนวนวันนอน')) e.target.dataset.auto = ''; });
   // หน้าประวัติ
   $('#hMonth').onchange = $('#hYear').onchange = () => loadHist();
   $('#hReload').onclick = () => loadHist();
@@ -2619,7 +2835,7 @@ async function init(){
     try { if (!CFG.apiUrl) toast('ยังไม่ได้ใส่ URL ของ Apps Script — ข้อมูลเก็บในเครื่องนี้เท่านั้น', 'warn'); else { await Remote.call('ping'); toast('เชื่อมต่อ Apps Script สำเร็จ'); } }
     catch (e) { toast('เชื่อมต่อไม่สำเร็จ: ' + e.message, 'err'); } finally { CFG = old; } };
   // keyboard: Ctrl+S
-  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); if (S.tab !== 'hist') saveRec(S.tab); } });
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); if (['hd', 'ad', 'fu'].includes(S.tab)) saveRec(S.tab); } });
   window.addEventListener('beforeunload', e => { if (anyDirty()){ e.preventDefault(); e.returnValue = ''; } });
   // ออนไลน์/ออฟไลน์: ส่งข้อมูลที่ค้างทันทีเมื่อกลับมาออนไลน์
   window.addEventListener('online', () => { Sync.flush(); if (S.tab === 'hist') loadHist(); });
