@@ -544,7 +544,7 @@ body[data-tab="hd"] .pbar,body[data-tab="hist"] .pbar,body[data-tab="admit"] .pb
 .qc .rv.md .pair{flex:0 1 auto}.qc .rv.md .pair .in.sel select{min-width:150px}
 .mdn{color:var(--green);font-weight:600;min-width:132px}
 .ynb.seg span{min-width:0;padding:6px 14px;white-space:nowrap}
-.ynb.seg{flex-wrap:wrap}
+.ynb.seg{flex-wrap:wrap;flex:0 1 auto;max-width:100%}
 .vach{display:inline-flex;align-items:center;gap:6px;margin-right:10px}
 .vach .rv:not([hidden]){border:0;background:none;padding:0;animation:none}
 /* ความเสี่ยงพลัดตกหกล้ม */
@@ -552,16 +552,54 @@ body[data-tab="hd"] .pbar,body[data-tab="hist"] .pbar,body[data-tab="admit"] .pb
 .risk:empty{display:none}
 .risk.hi{background:#fbeaea;color:var(--bad);font-weight:600}.risk.lo{background:var(--green-xl);color:var(--green)}
 .mini.gold{background:linear-gradient(180deg,#f5e3b3,#e2c27a);border-color:#c9a24f;color:#5a3d0c;padding:4px 12px;font-size:13px}
-#dlgFall .hf-it{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;border-bottom:1px dashed rgba(184,137,59,.25)}
-#dlgFall .hf-it:hover{background:#fbf3df}
-#dlgFall .hf-it input{width:18px;height:18px;accent-color:var(--green);flex:none}
-#dlgFall .hf-it span{flex:1;display:flex;flex-direction:column;line-height:1.3}
-#dlgFall .hf-it small{color:var(--muted);font-size:12.5px}
-#dlgFall .hf-it em{font-style:normal;font-weight:700;color:var(--gold-dd);min-width:22px;text-align:right}
+.hf-it{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;border-bottom:1px dashed rgba(184,137,59,.25)}
+.hf-it:hover{background:#fbf3df}
+.hf-it input{width:18px;height:18px;accent-color:var(--green);flex:none}
+.hf-it span{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.hf-it small{color:var(--muted);font-size:12.5px}
+.hf-it em{font-style:normal;font-weight:700;color:var(--gold-dd);min-width:22px;text-align:right}
 #dlgFall .hf-g{margin-top:10px}
 #dlgFall .hf-g>b{display:block;margin:6px 0 2px;color:var(--green)}
 #dlgFall .hf-sum{display:flex;align-items:center;gap:10px;margin:12px 0 2px;font-size:15px}
 #dlgFall .hf-sum b{font-size:22px;color:var(--green)}
+/* Focus list */
+.fi{display:flex;gap:9px;align-items:flex-start;padding:6px 4px;border-bottom:1px dashed rgba(184,137,59,.22);cursor:pointer;border-radius:8px}
+.fi:hover{background:#fbf3df}
+.fi-b{width:20px;height:20px;margin-top:2px;flex:none;border:1.5px solid var(--gold);border-radius:6px;background:#fff;padding:0;cursor:pointer;color:#f6e7bf;font-size:13px;line-height:1}
+.fi.on .fi-b{background:linear-gradient(180deg,#17604d,#0f4a3c);border-color:#0b3a30}.fi.on .fi-b::after{content:'✓';font-weight:700}
+.fi-b:focus-visible{box-shadow:0 0 0 3px rgba(184,137,59,.35)}
+.fi-t{flex:1;min-width:0;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.fi.on .fi-t{color:var(--ink);line-height:2}
+.fs{font:inherit;font-size:14px;border:1px solid rgba(184,137,59,.45);border-radius:7px;padding:2px 5px;background:#fff;max-width:100%;text-align:center;outline:0;color:var(--ink)}
+select.fs{text-align:left}.fs::placeholder{color:#b9ad95}
+.fs:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(15,74,60,.14)}
+.fs.au{background:var(--green-xl);color:var(--green);font-weight:600;border-color:rgba(15,74,60,.3)}
+.fc-c>textarea{margin-top:6px}
+.fsr{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px dashed rgba(184,137,59,.3)}
+.fsr.off .fst{opacity:.5}
+.fsm{display:flex;flex-direction:column;gap:4px}
+.fst{flex:1;min-width:0}.fst b{display:block;font-weight:500;line-height:1.4}.fst small{color:var(--muted);font-size:12.5px}
+.fsa{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.fsr .mini,.feb .mini{padding:4px 11px;font-size:13px}.fsr .mini:disabled{opacity:.3}
+.fel{display:block;font:600 14.5px var(--f-head);color:var(--green);margin:12px 0 4px}
+#dlgFe textarea{width:100%;font:400 14.5px/1.5 var(--f-th);border:1px solid rgba(184,137,59,.4);border-radius:10px;padding:7px 10px;background:#fff;resize:vertical;color:var(--ink)}
+.fer{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}.feb{display:flex;gap:4px;padding-top:5px}
+.feh{position:sticky;top:-14px;z-index:2;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fffdf8;padding:8px 0;font-size:13.5px;color:var(--ink-2)}
+#feIns{font:inherit;border:1px solid var(--gold);border-radius:10px;padding:6px 10px;background:#fff;max-width:100%}
+@media (max-width:700px){.fsr{flex-wrap:wrap}.fst{flex:1 1 70%}.fsa{flex:1 1 100%;justify-content:flex-start}.fer{flex-direction:column;gap:0}.fer textarea{flex:none}}
+/* ตรวจทาน: เกณฑ์จำหน่าย · อาการก่อน/หลังฟอก · ค่านอกช่วง */
+.chk{border:1px solid rgba(184,137,59,.4);border-radius:12px;background:#fffdf8;padding:10px 12px;margin:10px 0}
+.chk[hidden]{display:none}
+.chk>b{display:block;font:600 14.5px var(--f-head);color:var(--green);margin-bottom:6px}
+.chk.warn{border-color:rgba(178,58,58,.5);background:#fff7f5}.chk.warn>b{color:var(--bad)}
+.chk ul{margin:6px 0 0;padding-left:20px;font-size:14px;color:var(--bad);line-height:1.5}
+.dcs{display:flex;flex-wrap:wrap;gap:6px}
+.dcs span{font-size:13.5px;padding:3px 10px;border-radius:999px;background:#f4efe2;color:var(--ink-2)}
+.dcs span.ok{background:var(--green-xl);color:var(--green)}
+.dcs span.out{background:#fbeaea;color:var(--bad);font-weight:600}
+.ppre{font-style:normal;font-size:12.5px;color:var(--muted);display:block;line-height:1.2}
+.ppre.good{color:var(--green)}.ppre.bad{color:var(--bad);font-weight:600}
+.vt.grid input.oor{color:var(--bad);font-weight:700;background:#fdeeee}
 /* สารน้ำอื่นๆ */
 .fxl{display:flex;flex-direction:column;gap:6px;flex:1 1 100%}
 .fxl:empty{display:none}
@@ -618,6 +656,7 @@ body[data-tab="hd"] .pbar,body[data-tab="hist"] .pbar,body[data-tab="admit"] .pb
 .hdp table.g td.wr2{white-space:normal}
 .hdp table.g.nn td,.hdp table.g.nn th{white-space:normal;height:auto;vertical-align:top;line-height:1.38;padding:.8mm 1.2mm;font-size:8.2pt}
 .hdp table.g.nn th{text-align:center}
+.hdp table.g.nn thead{display:table-header-group}.hdp table.g.nn tr{break-inside:avoid}
 .hdp table.g.nn td.tx,.hdp table.g.nn div.tx{color:#0d2b6b;white-space:pre-wrap}
 .hdp table.g.nn td.fcl{font-weight:600}
 .hdp table.g.nn .bx{margin-right:1.3mm}
@@ -679,6 +718,7 @@ body[data-tab="hd"] .pbar,body[data-tab="hist"] .pbar,body[data-tab="admit"] .pb
       <button class="nav-item" data-t="fu"><span class="nav-ico"><i data-ico="lab"></i></span><span class="lbl"><b>ติดตามการรักษา</b><small>FOLLOW-UP · LAB</small></span></button>
       <button class="nav-item" data-t="admit"><span class="nav-ico"><i data-ico="admit"></i></span><span class="lbl"><b>ทะเบียน Admit</b><small>ADMISSION REGISTER</small></span></button>
       <button class="nav-item" data-t="hist"><span class="nav-ico"><i data-ico="history"></i></span><span class="lbl"><b>ประวัติการฟอกเลือด</b><small>HD HISTORY · REPORT</small></span></button>
+      <button class="nav-item" data-t="focus"><span class="nav-ico"><i data-ico="save"></i></span><span class="lbl"><b>ตั้งค่า Focus list</b><small>NURSE NOTE · F I E</small></span></button>
     </nav>
     <div class="nav-label">ระบบ</div>
     <button class="nav-item" id="navSet"><span class="nav-ico"><i data-ico="gear"></i></span><span class="lbl"><b>ตั้งค่าการเชื่อมต่อ</b><small>SETTINGS</small></span></button>
@@ -792,7 +832,34 @@ body[data-tab="hd"] .pbar,body[data-tab="hist"] .pbar,body[data-tab="admit"] .pb
       <p class="hint">ข้อมูลมาจากชีต Admited โดยตรง · กดที่แถวเพื่อดู/แก้ไขทุกคอลัมน์ · บันทึกแล้วชีตเปลี่ยนทันที (ต้องเชื่อมต่ออินเทอร์เน็ต)</p>
     </section>
   </section>
+  <section class="pane" id="pane-focus">
+    <div class="tb hbar">
+      <button class="btn gold sm" id="fsAdd"><i data-ico="plus"></i>เพิ่มข้อวินิจฉัยใหม่</button>
+      <button class="btn ghost sm" id="fsLib"><i data-ico="search"></i>เลือกจากคลัง Nurse note</button>
+    </div>
+    <section class="sec frame">
+      <h4>Focus list · ข้อวินิจฉัย (F) กิจกรรม (I) ประเมินผล (E)</h4>
+      <div id="fsetList"></div>
+      <p class="hint">รายการนี้ใช้ร่วมกันทุกเครื่องผ่าน Google Sheet · การแก้ไขมีผลกับบันทึกใหม่ รายการที่เลือกไว้แล้วในบันทึกเดิมไม่เปลี่ยน</p>
+    </section>
+  </section>
 </main>
+<dialog id="dlgFe">
+  <div class="dh"><i data-ico="gear"></i><span id="feTitle">แก้ไข Focus</span></div>
+  <div class="db">
+    <label class="fel">F · Focus / ข้อวินิจฉัย<textarea id="feT" rows="2"></textarea></label>
+    <div class="feh"><span>แตะช่องที่ต้องการ แล้วเลือก</span><select id="feIns" aria-label="แทรกช่อง"></select></div>
+    <div class="fel">I · กิจกรรมการพยาบาล</div><div id="feI"></div><button type="button" class="mini gold" data-ea="I">＋ เพิ่ม I</button>
+    <div class="fel">E · ประเมินผล</div><div id="feE"></div><button type="button" class="mini gold" data-ea="E">＋ เพิ่ม E</button>
+    <p class="hint">ในวงเล็บปีกกาคือช่องกรอก เช่น {30} = ช่องกรอกที่มีตัวอย่าง 30 · {ก|ข} = ตัวเลือก · {300~BFR} = ดึงค่า BFR จาก HD Sheet ให้ · พิมพ์ข้อความธรรมดาโดยไม่มีวงเล็บก็ได้</p>
+  </div>
+  <div class="df"><button class="btn ghost" id="feCancel">ยกเลิก</button><button class="btn pri" id="feOk">บันทึก</button></div>
+</dialog>
+<dialog id="dlgFl">
+  <div class="dh"><i data-ico="search"></i>คลังข้อวินิจฉัยจากระบบ Nurse note</div>
+  <div class="db"><div id="flList"></div></div>
+  <div class="df"><button class="btn ghost" id="flCancel">ยกเลิก</button><button class="btn pri" id="flOk">เพิ่มที่เลือก</button></div>
+</dialog>
 <datalist id="ptList"></datalist>
 <dialog id="dlgAdm">
   <div class="dh"><i data-ico="admit"></i><span id="admTitle">ทะเบียน Admit</span></div>
@@ -1333,13 +1400,22 @@ const NURSES = ['สุกัญญา','อ้อมอารีย์'];      
 const RO_MACH = ['Uno','Uno2','RO social'];       // เครื่อง RO Portable
 const DIALYZERS = ['Almedical'];
 const PA_ITEMS = [['pa_anx','Anxiety'],['pa_sleep','Sleep disturbance'],['pa_dysp','Dyspnea'],['pa_fever','Fever'],['pa_head','Headache'],['pa_nv','Nausea/Vomiting'],['pa_anor','Anorexia'],['pa_bleed','Prolong bleeding / Bleeding','Prolong bleeding'],['pa_itch','Itching'],['pa_neck','Engorged neck vein'],['pa_pale','Pale'],['pa_edema','Edema'],['pa_const','Constipation'],['pa_chest','Chest discomfort'],['pa_social','Social problem (caregiver / financial)','Social problem']];
+/* อาการที่ประเมินซ้ำหลังฟอก (คู่กับ pa_ ก่อนฟอก) */
+const PP_ITEMS = ['dysp','fever','head','nv','sleep','bleed','itch','neck','pale','edema'].map(k => [k, PA_ITEMS.find(x => x[0] === 'pa_' + k)[1]]);
+const TRIAGE = [['1','Resuscitate'],['2','Emergency'],['3','Urgent'],['4','Less urgent'],['5','Non urgent']];
+const ISO = [['no','No'],['ap','AP'],['dp','DP'],['cp','CP'],['pi','PI']];
+const PAIN_TOOL = [['nrs','NRS'],['faces','FACES'],['nonverbal','สื่อสารไม่ได้ (MORGAN)']];
+const PAIN_ON = Array.from({ length: 10 }, (_, i) => 'painScore=' + (i + 1)).join('|');
+/* เกณฑ์จำหน่ายหลังฟอก: [คีย์, ชื่อ, ต่ำสุด, สูงสุด, หน่วย] ← แก้ตัวเลขเกณฑ์ที่นี่ที่เดียว */
+const DC_RULES = [['sbp','SBP',100,180,'mmHg'],['dbp','DBP',60,90,'mmHg'],['pr','Pulse',50,100,'/min'],['rr','RR',12,20,'/min'],['bt','BT',35.8,37.4,'°C']];
+const WT_DIFF = 0.5;   // น้ำหนักที่ลดจริงต่างจากสมดุลน้ำเกินกี่ กก. จึงเตือนให้ชั่งซ้ำ
 const CX = [['hypo','Hypotension'],['cramp','Muscle cramp'],['head','Headache'],['nv','Nausea/Vomiting'],['fever','Fever/chill'],['htn','Hypertension'],['chest','Chest pain'],['arrh','Arrhythmia'],['access','Access problem'],['other','Other'],['none','No complication']];
 const NM1 = [['psy','Psychological support'],['trend','Trendelenburg position'],['mvs','Monitor V/S'],['pauseuf','Pause UF'],['hyper','Hypertonic solution'],['o2','Oxygen therapy'],['dbfr1','Decrease BFR'],['hot','Hot compress'],['strength','Strength exercise'],['cold','Cold compress']];
 const NM2 = [['aspirate','Aware aspiration'],['ekg','Monitor EKG'],['dbfr2','Decrease BFR'],['flow','Monitor flow'],['chdz','Change dialyzer'],['chbl','Change blood line'],['notify','Notified doctor'],['post','Post HD nursing care'],['other','Other']];
 const TC = [['leak','Blood leak'],['cdz','Clotted dialyzer'],['cbl','Clotted blood line'],['mach','Machine problem'],['none','No complication']];
 const HE = [['nut','Nutrition'],['va','Vascular access'],['ex','Exercise'],['hyg','Personal hygiene'],['med','Medication'],['fluid','Fluid control'],['kt','KT'],['other','Other']];
 
-/* Nurse's note แบบ Focus Charting (A–I–E): Focus เดิมของหน่วย + Problem list ของโรงพยาบาลพระนั่งเกล้า
+/* Focus เดิมของหน่วย + Problem list ของโรงพยาบาลพระนั่งเกล้า (ใช้เป็นรายการตั้งต้น และใช้เปิดบันทึกรุ่นก่อน)
    I = [คีย์, ข้อความ, คีย์ช่องกรอกต่อท้าย?, หน่วย?]   E = [คีย์, ข้อความ] */
 const FOCUS = [
   { k: 'vo', f: 'fo_vo', t: 'Volume overload / Fluid excess',
@@ -1353,12 +1429,12 @@ const FOCUS = [
   { k: 'inf', f: 'fo_inf', t: 'Risk for systemic or local infection',
     I: [['fi_inf_exit','Assess exit site of catheter'],['fi_inf_infl','Assess inflammation of vascular access or catheter'],['fi_inf_med','Medication','fi_inf_medTx','']], E: [] },
   { k: 'bl', f: 'fo_bl', t: 'Risk for bleeding', I: [['fi_bl_med','Medication','fi_bl_medTx','']], E: [] },
-  { k: 'an', f: 'fo_an', t: 'Risk for anemia', I: [['fi_an_epo','EPO','fi_an_epoTx',''],['fi_an_prc','PRC','fi_an_prcTx','']], E: [] },
+  { k: 'an', f: 'fo_an', t: 'Risk for anemia', I: [['fi_an_epo','EPO','fi_an_epoTx','','ESA'],['fi_an_prc','PRC','fi_an_prcTx','']], E: [] },
   { k: 'sk', f: 'fo_sk', t: 'Risk for impaired skin integrity',
     I: [['fi_sk_pit','Assess skin integrity for pitting of extremities'],['fi_sk_dry','Assess for dry, pruritus, scaling skin'],['fi_sk_med','Medication','fi_sk_medTx','']], E: [] },
   { k: 'sc', f: 'fo_sc', t: 'Risk for self care deficit', I: [['fi_sc_fall','ป้องกันการพลัดตกหกล้มตามแนวทางการปฏิบัติ'],['fi_sc_adq','Adequate HD']], E: [] },
   { k: 'hm', f: 'fo_hm', t: 'Risk for hemodynamic instability',
-    I: [['fi_hm_ca','Used dialysate Ca','fi_hm_caV','mEq/L'],['fi_hm_prof','Used UF/Na profile'],['fi_hm_temp','Used dialysate temperature','fi_hm_tempV','°C'],['fi_hm_ufr','UF rate','fi_hm_ufrV','L/hr'],['fi_hm_med','Medication','fi_hm_medTx','']], E: [] },
+    I: [['fi_hm_ca','Used dialysate Ca','fi_hm_caV','mEq/L','Ca'],['fi_hm_prof','Used UF/Na profile'],['fi_hm_temp','Used dialysate temperature','fi_hm_tempV','°C','Temp'],['fi_hm_ufr','UF rate','fi_hm_ufrV','L/hr'],['fi_hm_med','Medication','fi_hm_medTx','']], E: [] },
   { k: 'mn', f: 'fo_mn', t: 'Risk for malnutrition',
     I: [['fi_mn_sga','ประเมินผู้ป่วยโดย SGA score, dietary recall'],['fi_mn_inv','Investigation','fi_mn_invTx',''],['fi_mn_med','Medication','fi_mn_medTx',''],['fi_mn_cons','Consult nutritionist']], E: [] },
   { k: 'ps', f: 'fo_ps', t: 'Risk for psychological disorder', I: [['fi_ps_sup','Psychological support'],['fi_ps_relax','สอนให้ฝึกผ่อนคลายกล้ามเนื้อ และฝึกการหายใจทำสมาธิ']], E: [] },
@@ -1373,12 +1449,13 @@ function focusA(k){
   const lab = (key, name, u = '') => { if (L[key]) out.push(`${name} ${L[key].v}${u} (${thShort(L[key].d)})`); };
   const bp = () => v('preBPv', 'BP', ' mmHg');
   switch (k){
+    case 'ur': v('dx', 'Dx'); add(autoVals(d).GCS, 'GCS ' + autoVals(d).GCS); add(d.conscious, d.conscious); lab('bun', 'BUN', ' mg/dL'); lab('cr', 'Cr', ' mg/dL'); lab('k', 'K', ' mmol/L'); lab('hco3', 'HCO3', ' mmol/L'); add(Y('pa_nv'), 'Nausea/Vomiting'); add(Y('pa_anor'), 'Anorexia'); add(Y('pa_itch'), 'Itching'); add(d.urine, 'Urine ' + d.urine + ' cc/day'); bp(); break;
     case 'vo': add(Y('pa_edema'), 'Edema'); add(Y('pa_dysp'), 'Dyspnea'); add(Y('pa_neck'), 'Engorged neck vein'); v('wtGain', 'Wt. gain', ' kg'); v('preBW', 'Pre BW', ' kg'); v('edw', 'E.DW', ' kg'); v('o2sat', 'O2sat', '%'); break;
     case 'hk': lab('k', 'K', ' mmol/L'); break;
     case 'hd': v('dx', 'Dx'); bp(); v('ufGoal', 'UF goal', ' kg'); break;
     case 'co': bp(); v('preP', 'P', '/min'); v('o2sat', 'O2sat', '%'); add(Y('pa_chest'), 'Chest discomfort'); add(d.inotrope === 'Y', 'On inotrope ' + (d.inotropeTx || '')); break;
     case 'va': add(vaText(d), vaText(d)); add(d.thrill, 'Thrill ' + d.thrill); add(d.bruit, 'Bruit ' + d.bruit); add(d.inflam, 'Inflammation ' + d.inflam); break;
-    case 'inf': v('preBT', 'T', ' °C'); add(Y('pa_fever'), 'Fever'); add(d.inflam === 'Y', 'Inflammation ที่หลอดเลือดสำหรับฟอก'); break;
+    case 'inf': v('preBT', 'T', ' °C'); add(ISO.some(([k]) => k !== 'no' && d['iso_' + k]), 'Isolation ' + ISO.filter(([k]) => k !== 'no' && d['iso_' + k]).map(([, l]) => l).join(', ')); add(Y('pa_fever'), 'Fever'); add(d.inflam === 'Y', 'Inflammation ที่หลอดเลือดสำหรับฟอก'); break;
     case 'bl': add(Y('pa_bleed'), 'Bleeding'); v('plt', 'plt'); break;
     case 'an': lab('hb', 'Hb', ' g/dL'); v('preHct', 'Hct', '%'); add(Y('pa_pale'), 'Pale'); break;
     case 'sk': add(Y('pa_itch'), 'Itching'); add(Y('pa_edema'), 'Edema'); break;
@@ -1386,23 +1463,246 @@ function focusA(k){
     case 'hm': bp(); v('wtGain', 'Wt. gain', ' kg'); add(d.inotrope === 'Y', 'On inotrope ' + (d.inotropeTx || '')); break;
     case 'mn': v('alb', 'Alb', ' g/dL'); add(Y('pa_anor'), 'Anorexia'); add(Y('pa_nv'), 'Nausea/Vomiting'); break;
     case 'ps': add(Y('pa_anx'), 'Anxiety'); add(Y('pa_sleep'), 'Sleep disturbance'); add(Y('pa_social'), 'Social problem'); break;
+    case 'kd': case 'ot': break;
+    default: v('dx', 'Dx'); add(vaText(d), 'HD via ' + vaText(d)); add(d.conscious, d.conscious); bp(); v('preP', 'P', '/min'); v('o2sat', 'O2sat', '%');
   }
   return out.filter(Boolean).join(', ');
 }
-function syncFocus(){ $$('#f-hd .fc').forEach(c => c.classList.toggle('on', !!c.querySelector('.fc-h input')?.checked)); }
-function fillFocusA(k, force){
-  const ta = $(`#f-hd [data-f="fa_${k}"]`); if (!ta) return;
-  if (ta.value && !force) return;
-  const t = focusA(k); if (t) ta.value = t; else if (force) toast('ยังไม่มีข้อมูลประเมินที่เกี่ยวข้องในแบบบันทึกนี้', 'warn');
+/* ---------- Focus list: ข้อวินิจฉัย (F) · กิจกรรม (I) · ประเมินผล (E) ----------
+   ข้อความแม่แบบ: {300} = ช่องกรอก (300 คือตัวอย่าง ไม่ถูกบันทึก) · {ก|ข} = ตัวเลือก · {_} = พิมพ์เอง · {?..} = ไม่บังคับ
+   {300~BFR} = ดึงค่าจาก HD Sheet ให้เอง (ชื่อค่าดูใน autoVals) · {+, UF rate #750~UF rate# ml/hr} = แสดงเมื่อมีค่าเท่านั้น */
+const FN_DATA = {"ur":{"t":"มีภาวะของเสียคั่งในร่างกาย เนื่องจากไตสูญเสียหน้าที่ในการขับของเสียออกจากร่างกาย","I":["ประเมิน GCS ทุก {30} นาที","ป้องกันพลัดตกหกล้ม ยกไม้กั้นเตียงขึ้นทั้งสองข้าง ดูแลใกล้ชิด","ทำ HD ตามแผนการรักษา: time {4~Duration} hr, BFR {300~BFR} ml/min, DFR {500~DFR} ml/min, UF goal {3,000~UF goal} ml, K {2.0~K} mEq/L, Ca {3.0~Ca} mEq/L{+, UF rate #750~UF rate# ml/hr}{+, Isolated UF #1~Isolated UF# hr}","ใช้ dialyzer low flux ตามแผนการรักษา","anticoagulant: heparin loading {1,000~Heparin LD} U, maintenance {500~Heparin MD} U/hr","ดูแลให้ {ondansetron 4 mg IV|metoclopramide 10 mg IV} ตามแผนการรักษา","ดูแลความสะอาดช่องปากและผิวหนัง ทาโลชั่นลดอาการคัน","ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","ดูแลให้ 50% glucose {50~50% glucose} ml ตามแผนการรักษา","ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตามผล lab อย่างต่อเนื่อง","ติดตาม urine output"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","HD ครบ {4~เวลาฟอกจริง} hr UF ได้ {500~Total UF} ml","รู้สึกตัวดีขึ้น GCS {E4V5M6} ตอบคำถามได้ตรง","flapping tremor {ลดลง|negative}","คลื่นไส้ลดลง ไม่อาเจียน","Lab post-HD: BUN {105} mg/dL (URR {30}%)","ไม่เกิดพลัดตกหกล้ม","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}"]},"ext":{"vo":{"I":["จัดท่า Fowler's position {45–60}°","ดูแลให้ O2 {cannula 3 LPM|mask with bag 10 LPM~O2} ตามแผนการรักษา","ทำ HD ตามแผนการรักษา: time {4~Duration} hr, BFR {300~BFR} ml/min, DFR {500~DFR} ml/min, UF goal {3,000~UF goal} ml, K {2.0~K} mEq/L, Ca {3.0~Ca} mEq/L{+, UF rate #750~UF rate# ml/hr}{+, Isolated UF #1~Isolated UF# hr}","dialysate Na {140~Na} mEq/L, HCO3 {35~HCO3} mEq/L, temp {36.5~Temp} °C","anticoagulant: heparin loading {1,000~Heparin LD} U, maintenance {500~Heparin MD} U/hr","แทงเข็ม {AVF|AVG~AVF/AVG} ด้วย fistula needle {16G|15G|17G~Needle} ทั้ง A-needle และ V-needle","ติดตาม V/S, AP, VP, TMP ทุก {30} นาที","ฟังปอดซ้ำและประเมิน edema ก่อน off HD","ชั่ง Post-HD BW","แนะนำจำกัดน้ำดื่มวันละ {500} ml ตามแผนการรักษา และลดอาหารรสเค็ม","รายงานแพทย์ ได้รับแผนการรักษา {_~คำสั่งแพทย์}","ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","ดูแลให้ 50% glucose {50~50% glucose} ml ตามแผนการรักษา","ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตามผล lab อย่างต่อเนื่อง","ติดตาม urine output"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","Off HD ครบ {4~เวลาฟอกจริง} hr UF ได้ {3,000~Total UF} ml","Post-HD BW {69~Post BW} kg","หายใจเหนื่อยลดลง นอนศีรษะสูง {30}° ได้","ฟังปอด {fine crepitation ลดลง|clear}","pitting edema ลดลงเหลือ {1+|2+|3+}","ถอนเข็มกดห้ามเลือด {10} นาที เลือดหยุด {ไม่มี hematoma|มี hematoma เล็กน้อย}","{AVF|AVG} คลำได้ thrill ฟังได้ bruit ชัดเจน","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}"]},"hk":{"I":["รายงานแพทย์ทันที","ติด EKG monitor ตลอดเวลา เตรียม emergency cart ให้พร้อมใช้","ดูแลให้ 10% calcium gluconate {10} ml IV ช้า ๆ ใน {10} นาที ตามแผนการรักษา","ดูแลให้ RI {10} U ผสม 50% glucose {50} ml IV ตามแผนการรักษา","ดูแลให้ 7.5% NaHCO3 {50} ml IV ตามแผนการรักษา","ดูแลให้ {Kalimate|Kayexalate} {30} g oral ตามแผนการรักษา","ทำ HD ตามแผนการรักษา: time {4~Duration} hr, BFR {300~BFR} ml/min, DFR {500~DFR} ml/min, UF goal {3,000~UF goal} ml, K {2.0~K} mEq/L, Ca {3.0~Ca} mEq/L{+, UF rate #750~UF rate# ml/hr}{+, Isolated UF #1~Isolated UF# hr}","dialysate Na {140~Na} mEq/L, HCO3 {35~HCO3} mEq/L, temp {36.5~Temp} °C","anticoagulant: heparin loading {1,000~Heparin LD} U, maintenance {500~Heparin MD} U/hr","เจาะ DTX ทุก {1} hr หลังได้ RI ตามแผนการรักษา","แนะนำงดอาหารโพแทสเซียมสูง เช่น {กล้วย ส้ม ทุเรียน มะละกอ}","ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","ดูแลให้ 50% glucose {50~50% glucose} ml ตามแผนการรักษา","ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตามผล lab อย่างต่อเนื่อง","ติดตาม urine output"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","HD ครบ {4~เวลาฟอกจริง} hr UF ได้ {1,000~Total UF} ml","Lab post-HD: K {4.0} mmol/L","EKG ซ้ำ: {sinus rhythm, T wave ปกติ|sinus rhythm|ยังพบ peaked T wave} rate {78}/min","ไม่มีใจสั่น กำลังแขนขาปกติ","DTX {110}–{145} mg/dL ไม่มี hypoglycemia","ผู้ป่วยบอกอาหารโพแทสเซียมสูงที่ควรหลีกเลี่ยงได้ถูกต้อง","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}"]},"hd":{"I":["ทำ HD ตามแผนการรักษา: time {4~Duration} hr, BFR {300~BFR} ml/min, DFR {500~DFR} ml/min, UF goal {3,000~UF goal} ml, K {2.0~K} mEq/L, Ca {3.0~Ca} mEq/L{+, UF rate #750~UF rate# ml/hr}{+, Isolated UF #1~Isolated UF# hr}","dialysate Na {140~Na} mEq/L, HCO3 {35~HCO3} mEq/L, temp {36.5~Temp} °C","anticoagulant: heparin loading {1,000~Heparin LD} U, maintenance {500~Heparin MD} U/hr","ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","ดูแลให้ 50% glucose {50~50% glucose} ml ตามแผนการรักษา","ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตามผล lab อย่างต่อเนื่อง","ติดตาม urine output","รายงานแพทย์ ได้รับแผนการรักษา {_~คำสั่งแพทย์}"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","Off HD ครบ {4~เวลาฟอกจริง} hr UF ได้ {3,000~Total UF} ml","Post-HD BW {69~Post BW} kg","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}","ถอนเข็มกดห้ามเลือด {10} นาที เลือดหยุด {ไม่มี hematoma|มี hematoma เล็กน้อย}"]},"va":{"I":["ตรวจสายไม่หักพับและ clamp เปิดครบ","ปรับตำแหน่งเข็มหรือปรับท่าผู้ป่วย หันศีรษะ ยกแขน และให้ไอ","aspirate heparin lock และ clot ออก flush NSS {10} ml แบบ push-pause","reverse lines ตามแนวทางของหน่วย","รายงานแพทย์ พิจารณา {thrombolytic lock|Doppler ultrasound|ปรึกษาศัลยแพทย์}","บันทึก BFR, AP, VP ทุก {30} นาที","ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","ดูแลให้ 50% glucose {50~50% glucose} ml ตามแผนการรักษา","ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตามผล lab อย่างต่อเนื่อง","ติดตาม urine output"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","BFR ได้ {300} ml/min, AP {-150} mmHg, VP {140} mmHg ไม่มี alarm","HD ครบ {4~เวลาฟอกจริง} hr UF ได้ตาม UF goal","{ไม่ต้อง reverse lines|ต้อง reverse lines}","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}"]},"inf":{"I":["hand hygiene ตาม 5 moments","สวม mask และ sterile gloves ทุกครั้งที่ต่อและปลดสาย","scrub hub ด้วย 2% chlorhexidine in 70% alcohol นาน {15} วินาที ปล่อยให้แห้งก่อนต่อสาย","ทำแผล exit site ตาม WI ของหน่วย ปิดด้วย {transparent film dressing|gauze dressing} ระบุวันที่","lock สายด้วย {heparin 1,000 U/ml|heparin 5,000 U/ml|4% citrate|NSS} ตามปริมาตรที่ระบุบนสาย A-lumen {1.4} ml, V-lumen {1.5} ml","ใช้สายเฉพาะ HD ไม่ใช้ให้ยาหรือเจาะเลือด","ประเมินความจำเป็นในการคาสายร่วมกับแพทย์ทุกวัน"],"E":["exit site สะอาด ไม่บวมแดง ไม่มีหนอง","BT {36.8} °C ไม่มีไข้หนาวสั่นระหว่าง HD"]},"bl":{"I":["รายงานแพทย์ก่อนเริ่ม HD","ทำ HD แบบ heparin-free ตามแผนการรักษา flush NSS {100~NSS flush} ml ทุก {30~NSS flush q} นาที (รวมปริมาตร flush ใน UF goal)","ทำ HD แบบ low-dose heparin {500~Heparin MD} U/hr ตามแผนการรักษา","ทำ HD ตามแผนการรักษา: time {4~Duration} hr, BFR {300~BFR} ml/min, DFR {500~DFR} ml/min, UF goal {3,000~UF goal} ml, K {2.0~K} mEq/L, Ca {3.0~Ca} mEq/L{+, UF rate #750~UF rate# ml/hr}{+, Isolated UF #1~Isolated UF# hr}","ติดตาม AP, VP, TMP และสังเกต clot ใน dialyzer และ venous chamber ทุก {30} นาที","สังเกตเลือดออกที่แผล ตำแหน่งแทงเข็ม exit site เหงือก ปัสสาวะ และอุจจาระ","กดห้ามเลือดตำแหน่งแทงเข็มจนเลือดหยุด","แนะนำใช้แปรงสีฟันขนนุ่มและหลีกเลี่ยงการกระทบกระแทก","ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","ดูแลให้ 50% glucose {50~50% glucose} ml ตามแผนการรักษา","ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตามผล lab อย่างต่อเนื่อง","ติดตาม urine output"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","Off HD ครบ {4~เวลาฟอกจริง} hr UF ได้ {3,000~Total UF} ml","TMP คงที่ dialyzer clot grade {0|1|2|3|4}","ไม่มีเลือดออกจากแผลและตำแหน่งแทงเข็ม","ถอนเข็มกดห้ามเลือด {10} นาที เลือดหยุด {ไม่มี hematoma|มี hematoma เล็กน้อย}","Hb post-HD {9.4} g/dL","{AVF|AVG} คลำได้ thrill ฟังได้ bruit ชัดเจน","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}"]},"hm":{"I":["งดยาลดความดันโลหิตก่อน HD ตามแผนการรักษา","ทำ HD ตามแผนการรักษา: time {4~Duration} hr, BFR {300~BFR} ml/min, DFR {500~DFR} ml/min, UF goal {3,000~UF goal} ml, K {2.0~K} mEq/L, Ca {3.0~Ca} mEq/L{+, UF rate #750~UF rate# ml/hr}{+, Isolated UF #1~Isolated UF# hr}","ใช้ {UF profile และ Na profile|UF profile|Na profile~UF/Na profile} ตามแผนการรักษา","dialysate Na {140~Na} mEq/L, HCO3 {35~HCO3} mEq/L, temp {36.5~Temp} °C","anticoagulant: heparin loading {1,000~Heparin LD} U, maintenance {500~Heparin MD} U/hr","วัด BP ทุก {15} นาที","งดรับประทานอาหารระหว่าง HD","สอนให้แจ้งทันทีเมื่อมีอาการหน้ามืด หาวบ่อย คลื่นไส้ หรือเหงื่อออก","ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","ดูแลให้ 50% glucose {50~50% glucose} ml ตามแผนการรักษา","ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตามผล lab อย่างต่อเนื่อง","ติดตาม urine output"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","Off HD ครบ {4~เวลาฟอกจริง} hr UF ได้ {3,000~Total UF} ml","Post-HD BW {69~Post BW} kg","BP อยู่ระหว่าง {102/62}–{118/72} mmHg","ไม่มีอาการหน้ามืดหรือคลื่นไส้","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}"]},"ps":{"I":["สร้างสัมพันธภาพ เปิดโอกาสให้ระบายความรู้สึก","อธิบายขั้นตอน HD ระยะเวลา {2} hr และความรู้สึกที่อาจเกิดขึ้น","ให้ดูเครื่องไตเทียมก่อนเริ่ม","ประสานแพทย์อธิบายแผนการรักษาและโอกาส renal recovery","อยู่ใกล้ชิดและให้กำลังใจระหว่าง HD","ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","ดูแลให้ 50% glucose {50~50% glucose} ml ตามแผนการรักษา","ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตามผล lab อย่างต่อเนื่อง","ติดตาม urine output"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","ผู้ป่วยบอกว่า \"{สบายใจขึ้น เข้าใจแล้วว่าต้องทำอะไรบ้าง}\"","สีหน้าผ่อนคลาย anxiety score {3}/10","ให้ความร่วมมือตลอด HD ญาติซักถามได้ตรงประเด็น","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}"]},"co":{"I":["ติดตาม V/S, AP, VP, TMP ทุก {30} นาที","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตาม urine output","ติดตามผล lab อย่างต่อเนื่อง","รายงานแพทย์ ได้รับแผนการรักษา {_~คำสั่งแพทย์}"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}"]},"an":{"I":["ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ติดตามผล lab อย่างต่อเนื่อง","รายงานแพทย์ ได้รับแผนการรักษา {_~คำสั่งแพทย์}"],"E":["Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","ไม่มีอาการแพ้เลือด"]},"sk":{"I":["ดูแลความสะอาดช่องปากและผิวหนัง ทาโลชั่นลดอาการคัน"],"E":[]},"sc":{"I":["ป้องกันพลัดตกหกล้ม ยกไม้กั้นเตียงขึ้นทั้งสองข้าง ดูแลใกล้ชิด"],"E":["ไม่เกิดพลัดตกหกล้ม"]},"mn":{"I":["ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","แนะนำเลือกผลไม้โพแทสเซียมต่ำ เช่น {ชมพู่ แอปเปิ้ล สับปะรด}","แนะนำลวกผักและทิ้งน้ำก่อนปรุงเพื่อลดโพแทสเซียม","แนะนำหลีกเลี่ยงอาหารฟอสฟอรัสสูง เช่น {นม เครื่องในสัตว์ น้ำอัดลมสีเข้ม}","แนะนำรับประทานยาจับฟอสเฟต {_} พร้อมอาหาร","แนะนำจำกัดน้ำ {1,000} ml/day ตามแผนการรักษา และชั่งน้ำหนักทุกวัน","ประสานนักโภชนาการ"],"E":["ผู้ป่วยเลือกเมนูอาหารที่เหมาะสมได้ {3} จาก {3} เมนู","บอกอาหารที่ควรหลีกเลี่ยงได้ถูกต้อง","นัดติดตาม K และ PO4 {_}"]},"kd":{"I":["ให้คำแนะนำรายบุคคลพร้อม{เอกสารและสื่อวิดีโอ|เอกสาร|สื่อวิดีโอ}ของหน่วย","รักษา dressing ให้แห้ง ห้ามแกะ ห้ามเปียกน้ำ","ไม่ดึงหรือนอนทับสาย ไม่ใช้สายฉีดยาหรือเจาะเลือด","สังเกตไข้ หนาวสั่น exit site บวมแดง มีหนอง หรือเลือดซึม แล้วแจ้งพยาบาลทันที","หากสายหลุดให้กดแผลแน่นทันทีและแจ้งพยาบาล","เปิดโอกาสให้ซักถามและให้ทวนกลับ"],"E":["ผู้ป่วยตอบถูก {5} จาก {5} ข้อ","บอกวิธีปฏิบัติตนและอาการที่ต้องแจ้งพยาบาลได้ถูกต้อง","ญาติรับทราบ"]}},"lib":[{"k":"n1","g":"HD","t":"มีภาวะเลือดเป็นกรดจากการเผาผลาญ เนื่องจากไตขับกรดและสร้างไบคาร์บอเนตได้ลดลง","I":["รายงานแพทย์","จัดท่า Fowler's position ดูแลให้ O2 {cannula 3 LPM~O2} ตามแผนการรักษา","ดูแลให้ 7.5% NaHCO3 {50} ml IV ตามแผนการรักษา","ทำ HD ตามแผนการรักษา: time {4~Duration} hr, BFR {300~BFR} ml/min, DFR {500~DFR} ml/min, UF goal {3,000~UF goal} ml, K {2.0~K} mEq/L, Ca {3.0~Ca} mEq/L{+, UF rate #750~UF rate# ml/hr}{+, Isolated UF #1~Isolated UF# hr}","dialysate Na {140~Na} mEq/L, HCO3 {35~HCO3} mEq/L, temp {36.5~Temp} °C","ติดตาม V/S, RR และระดับความรู้สึกตัวทุก {30} นาที","สังเกตอาการชา เกร็ง Chvostek's sign และ Trousseau's sign จาก hypocalcemia เมื่อภาวะกรดได้รับการแก้ไข","ส่ง ABG และ Ca ซ้ำหลัง HD ตามแผนการรักษา","ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","ดูแลให้ 50% glucose {50~50% glucose} ml ตามแผนการรักษา","ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตามผล lab อย่างต่อเนื่อง","ติดตาม urine output"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","HD ครบ {4~เวลาฟอกจริง} hr UF ได้ {1,000~Total UF} ml","หายใจสม่ำเสมอ RR {20}/min","ABG post-HD: pH {7.35}, PaCO2 {34} mmHg, HCO3 {20} mmol/L","Ca {8.4} mg/dL","ไม่มีอาการชาหรือเกร็ง Chvostek's sign และ Trousseau's sign negative","คลื่นไส้ลดลง","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}"]},{"k":"n2","g":"HD","t":"มีภาวะความดันโลหิตต่ำระหว่างฟอกเลือด (intradialytic hypotension) เนื่องจากการดึงน้ำออกจากหลอดเลือดในปริมาณมากและรวดเร็วกว่าการเติมน้ำกลับจากเนื้อเยื่อ","I":["จัดท่า Trendelenburg ยกขาสูง","UF off ชั่วคราว ลด BFR เหลือ {200} ml/min","ดูแลให้ NSS {100} ml IV bolus ทางสาย HD ตามแผนการรักษา","วัด BP ทุก {5} นาที","รายงานแพทย์ ได้รับแผนการรักษา {_~คำสั่งแพทย์}","ปรับ UF goal ใหม่เหลือ {2,500} ml ตามแผนการรักษา","ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","ดูแลให้ 50% glucose {50~50% glucose} ml ตามแผนการรักษา","ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตามผล lab อย่างต่อเนื่อง","ติดตาม urine output"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","{10} นาทีต่อมา BP {108/68} mmHg, P {90}/min","อาการหน้ามืดและคลื่นไส้หายไป","เริ่ม UF ใหม่ในอัตราที่ลดลง HD ครบ {4~เวลาฟอกจริง} hr UF ได้ {2,500~Total UF} ml","ไม่เกิด intradialytic hypotension ซ้ำ","Post-HD BW {69~Post BW} kg","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}"]},{"k":"n3","g":"HD","t":"เสี่ยงต่อกลุ่มอาการเสียสมดุลจากการฟอกเลือด (disequilibrium syndrome) เนื่องจากระดับของเสียในเลือดลดลงอย่างรวดเร็วในการฟอกเลือดครั้งแรก","I":["ทำ HD ครั้งแรกตามแผนการรักษา: dialyzer low flux, time {2~Duration} hr, BFR {150~BFR} ml/min, DFR {300~DFR} ml/min, UF goal {500~UF goal} ml, K {3.0~K} mEq/L, Ca {3.0~Ca} mEq/L","dialysate Na {140~Na} mEq/L, HCO3 {35~HCO3} mEq/L, temp {36.5~Temp} °C","ประเมินอาการปวดศีรษะ คลื่นไส้ อาเจียน กระสับกระส่าย ตาพร่ามัว GCS และ BP ทุก {30} นาที","ดูแลให้ยา {_} ตามแผนการรักษา","อธิบายให้แจ้งทันทีเมื่อมีอาการผิดปกติ","ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","ดูแลให้ 50% glucose {50~50% glucose} ml ตามแผนการรักษา","ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตามผล lab อย่างต่อเนื่อง","ติดตาม urine output"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","HD ครบ {4~เวลาฟอกจริง} hr UF ได้ {500~Total UF} ml","ไม่มีปวดศีรษะ คลื่นไส้ อาเจียน หรือชัก","GCS {15}","Lab post-HD: BUN {105} mg/dL (URR {30}%)","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}"]},{"k":"n4","g":"HD","t":"ไม่สุขสบายจากการปวดเกร็งกล้ามเนื้อ เนื่องจากการดึงน้ำออกปริมาณมากและการเปลี่ยนแปลงระดับเกลือแร่ในเลือดอย่างรวดเร็ว","I":["ลด UF rate เหลือ minimum UF ชั่วคราว","ยืดกล้ามเนื้อ (dorsiflexion) นวดเบา ๆ และประคบอุ่น","ดูแลให้ NSS {100} ml IV bolus ตามแผนการรักษา","รายงานแพทย์เพื่อทบทวน DW และ UF goal","ประเมิน pain score ซ้ำทุก {5} นาที","ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","ดูแลให้ 50% glucose {50~50% glucose} ml ตามแผนการรักษา","ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตามผล lab อย่างต่อเนื่อง","ติดตาม urine output"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","{10} นาทีต่อมา ตะคริวหายไป pain score {0}/10","BP {112/70} mmHg","ปรับ UF goal เหลือ {3,000} ml ตามแผนการรักษา HD ครบ {4~เวลาฟอกจริง} hr","Post-HD BW {69~Post BW} kg","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}"]},{"k":"n5","g":"HD","t":"มีภาวะไข้หนาวสั่นระหว่างฟอกเลือด เนื่องจากการติดเชื้อที่สายสวนหลอดเลือดดำหรือได้รับสารก่อไข้จากระบบฟอกเลือด","I":["รายงานแพทย์ทันที","เจาะ H/C จาก {DLC|Permcath} และหลอดเลือดส่วนปลาย อย่างละ {1} specimen ตามแผนการรักษา","ดูแลให้ paracetamol {500} mg oral ตามแผนการรักษา","ดูแลให้ antibiotic {_} ตามแผนการรักษา","ห่มผ้าให้อบอุ่นขณะหนาวสั่น เช็ดตัวลดไข้เมื่อหยุดสั่น","ตรวจสอบ dialysate และระบบน้ำ RO ตามแนวทางของหน่วย ส่ง dialysate culture และ endotoxin","ติดตาม V/S ทุก {15} นาที","ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","ดูแลให้ 50% glucose {50~50% glucose} ml ตามแผนการรักษา","ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตามผล lab อย่างต่อเนื่อง","ติดตาม urine output"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","{30} นาทีต่อมา หยุดหนาวสั่น","BT {37.4} °C, P {90}/min, BP {118/72} mmHg","HD ครบตามแผนการรักษา","ส่งต่อข้อมูลหอผู้ป่วยติดตามผล H/C","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}"]},{"k":"n6","g":"HD","t":"มีภาวะความดันโลหิตสูงระหว่างฟอกเลือด เนื่องจากภาวะน้ำเกินและการตอบสนองของร่างกายต่อการฟอกเลือด","I":["รายงานแพทย์","ดูแลให้ {amlodipine|captopril|hydralazine} {_} ตามแผนการรักษา","ประเมิน DW และ UF goal ร่วมกับแพทย์","วัด BP ทุก {15} นาที","แนะนำจำกัดน้ำและเกลือ รับประทานยาตามแพทย์สั่ง","ดูแลให้ 20% Albumin {50~20% Albumin} ml ตามแผนการรักษา","ดูแลให้ 50% glucose {50~50% glucose} ml ตามแผนการรักษา","ดูแลให้ LPRC {1~LPRC} U ตามแผนการรักษา","ดูแลให้ LPPC {1} U ตามแผนการรักษา","ดูแลติดตามอาการแพ้เลือดอย่างใกล้ชิด","ดูแลเช็ค V/S ทุก {15–30} นาที","ติดตามผล lab อย่างต่อเนื่อง","ติดตาม urine output"],"E":["Intra HD {no complication~Complication} {?รายละเอียด เช่น BP 85/50 mmHg}","BP ลดลงเหลือ {150/90} mmHg","ไม่มีปวดศีรษะ","HD ครบตามแผนการรักษา","Post HD V/S: BT {37.0~Post BT} °C, BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%","Conscious: {รู้สึกตัวดี|ตื่นขึ้นกว่าเดิม|ซึมลง|ซึมเท่าเดิม} {?GCS หรือรายละเอียด}"]},{"k":"n7","g":"On DLC","t":"เสี่ยงต่อภาวะแทรกซ้อนจากการใส่สายสวนหลอดเลือดดำ ได้แก่ เลือดออก ก้อนเลือดใต้ผิวหนัง ปอดแฟบ และฟองอากาศเข้าหลอดเลือด เนื่องจากได้รับการแทงเข็มเข้าสู่หลอดเลือดดำใหญ่","I":["ทำ time-out ยืนยันตัวผู้ป่วย ตำแหน่ง ใบยินยอม และผลเลือด","จัดท่า {Trendelenburg หันหน้าไปด้านตรงข้าม|supine ขาเหยียดตรง (femoral)}","ติด EKG monitor และ pulse oximeter","ช่วยแพทย์ด้วย maximal sterile barrier precautions","ปิด clamp และ cap ทุก lumen ป้องกัน air embolism","lock สายด้วย {heparin 1,000 U/ml|heparin 5,000 U/ml|4% citrate|NSS} ตามปริมาตรที่ระบุบนสาย A-lumen {1.4} ml, V-lumen {1.5} ml","กดแผลและปิดด้วย {transparent film dressing|gauze dressing}","ส่ง CXR ตามแผนการรักษา","ติดตาม V/S ทุก {15} นาที {4} ครั้ง สังเกต bleeding, hematoma, dyspnea และเจ็บหน้าอก"],"E":["ใส่สายสำเร็จ แทงเข็ม {1} ครั้ง","ไม่มีเลือดซึม ไม่มี hematoma","หายใจปกติ SpO2 {98}%","CXR: catheter tip อยู่ที่ {SVC–RA junction|_} ไม่พบ pneumothorax","ทดสอบ aspirate และ flush ทั้งสอง lumen ไหลดี","แพทย์อนุญาตให้ใช้สายทำ HD ได้","V/S: BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%"]},{"k":"n8","g":"On DLC","t":"ผู้ป่วยวิตกกังวลเกี่ยวกับการใส่สายสวนหลอดเลือดดำ เนื่องจากขาดความรู้เกี่ยวกับขั้นตอนการทำหัตถการ","I":["อธิบายขั้นตอนการใส่สาย ระยะเวลา และความรู้สึกที่อาจเกิดขึ้น","แจ้งว่าแพทย์จะฉีดยาชาเฉพาะที่ก่อนใส่สาย","เปิดโอกาสให้ซักถาม","อยู่ใกล้ชิด พูดคุยให้กำลังใจระหว่างทำหัตถการ"],"E":["ผู้ป่วยบอกว่า \"{สบายใจขึ้น}\"","anxiety score {3}/10","ให้ความร่วมมือระหว่างทำหัตถการ"]},{"k":"n9","g":"On DLC","t":"มีภาวะติดเชื้อที่สายสวนหลอดเลือดดำ เนื่องจากสายสวนเป็นช่องทางให้เชื้อโรคเข้าสู่ร่างกาย","I":["รายงานแพทย์","เก็บหนองส่ง Gram stain และ C/S","เจาะ H/C จากสายและหลอดเลือดส่วนปลายตามแผนการรักษา","ดูแลให้ antibiotic {_} ตามแผนการรักษา","ดูแลให้ paracetamol {500} mg oral ตามแผนการรักษา","ช่วยแพทย์ off สายและส่ง catheter tip C/S","ทำแผลด้วยเทคนิคปราศจากเชื้อ","ติดตาม V/S ทุก {1} hr เฝ้าระวัง septic shock","ประสานแพทย์วางแผน vascular access ใหม่"],"E":["{4} hr ต่อมา BT {37.6} °C, P {92}/min, BP {118/70} mmHg","รู้สึกตัวดี ไม่มีภาวะช็อก","off สายเรียบร้อย ส่ง catheter tip C/S แล้ว","แพทย์วางแผน {ใส่สายตำแหน่งใหม่|_}"]},{"k":"n10","g":"On DLC","t":"เสี่ยงต่อการฟอกเลือดไม่มีประสิทธิภาพ เนื่องจากสายสวนหลอดเลือดดำอุดตันหรือเลือดไหลผ่านสายได้ไม่ดี","I":["aspirate heparin lock และ clot ออก flush NSS {10} ml แบบ push-pause","ตรวจสายไม่หักพับและ clamp เปิดครบ","ปรับท่าผู้ป่วย หันศีรษะ ยกแขน และให้ไอ","reverse lines ตามแนวทางของหน่วย","รายงานแพทย์ พิจารณา thrombolytic lock ตามแผนการรักษา","บันทึก BFR, AP, VP ทุก {30} นาที"],"E":["BFR ได้ {250} ml/min, AP {-150} mmHg, VP {140} mmHg ไม่มี alarm","{ไม่ต้อง reverse lines|ต้อง reverse lines}","HD ครบ {4~เวลาฟอกจริง} hr UF ได้ตาม UF goal"]},{"k":"n11","g":"On DLC","t":"เสี่ยงต่อสายสวนหลอดเลือดดำเลื่อนหลุดและเลือดออก เนื่องจากผู้ป่วยสับสนและเคลื่อนไหวบ่อย","I":["ยึดตรึงสายด้วยพลาสเตอร์ให้มั่นคง จัดสายไม่ให้ตึง","จำกัดการเคลื่อนไหวตามแนวทางของหน่วยเมื่อจำเป็น","ตรวจตำแหน่งสายและ dressing ทุก {1} hr","ระหว่าง HD ดูแลใกล้ชิด ตั้ง alarm VP ให้เหมาะสม","แจ้งญาติให้ช่วยดูแลและแจ้งพยาบาลทันทีเมื่อสายเลื่อน"],"E":["สายอยู่ตำแหน่งเดิม ไม่เลื่อนหลุด","ไม่มีเลือดออก exit site แห้ง"]},{"k":"n12","g":"On DLC","t":"พร่องความรู้ในการปฏิบัติตนขณะคาสายสวนหลอดเลือดดำ เนื่องจากได้รับการใส่สายสวนเป็นครั้งแรก","I":["ให้คำแนะนำรายบุคคลพร้อม{เอกสารและสื่อวิดีโอ|เอกสาร|สื่อวิดีโอ}ของหน่วย","รักษา dressing ให้แห้ง ห้ามแกะ ห้ามเปียกน้ำ","ไม่ดึงหรือนอนทับสาย ไม่ใช้สายฉีดยาหรือเจาะเลือด","สังเกตไข้ หนาวสั่น exit site บวมแดง มีหนอง หรือเลือดซึม แล้วแจ้งพยาบาลทันที","หากสายหลุดให้กดแผลแน่นทันทีและแจ้งพยาบาล","เปิดโอกาสให้ซักถามและให้ทวนกลับ"],"E":["ผู้ป่วยตอบถูก {5} จาก {5} ข้อ","บอกวิธีปฏิบัติตนและอาการที่ต้องแจ้งพยาบาลได้ถูกต้อง","ญาติรับทราบ"]},{"k":"n13","g":"Off DLC","t":"เสี่ยงต่อภาวะแทรกซ้อนหลังถอดสายสวนหลอดเลือดดำ ได้แก่ เลือดออกและฟองอากาศเข้าหลอดเลือด เนื่องจากมีรูเปิดของหลอดเลือดดำใหญ่ภายหลังถอดสาย","I":["อธิบายขั้นตอนให้ผู้ป่วยทราบ","ตัดไหมยึดสาย","จัดท่า {supine ศีรษะต่ำเล็กน้อย|supine ขาเหยียดตรง (femoral)}","ให้ผู้ป่วยกลั้นหายใจหรือทำ Valsalva maneuver ขณะดึงสาย","กดแผลอย่างน้อย {10} นาทีจนเลือดหยุด","ปิดแผลด้วย occlusive dressing ({vaseline gauze|transparent film})","ตรวจปลายสายครบสมบูรณ์","ส่ง catheter tip C/S ตามแผนการรักษา","ให้นอนราบพัก {30} นาที ติดตาม V/S"],"E":["เลือดหยุดภายใน {10} นาที","แผลแห้ง ไม่มี hematoma","ไม่มี dyspnea หรือเจ็บหน้าอก SpO2 {98}%","ปลายสายครบสมบูรณ์","V/S: BP {120/80~Post BP} mmHg, P {80~Post P}/min, RR {20~Post RR}/min, SpO2 {98}%"]},{"k":"n14","g":"Off DLC","t":"มีภาวะติดเชื้อที่ตำแหน่งสายสวนหลอดเลือดดำ เนื่องจากสายสวนเป็นช่องทางให้เชื้อโรคเข้าสู่ร่างกาย","I":["เก็บหนองส่ง Gram stain และ C/S ก่อนถอดสาย","off สายด้วยเทคนิคปราศจากเชื้อ ส่ง catheter tip C/S","ดูแลให้ antibiotic {_} ตามแผนการรักษา","ทำแผลวันละ {1} ครั้ง","ติดตาม V/S ทุก {4} hr"],"E":["BT {37.2} °C","แผลไม่มีหนองเพิ่ม","ส่ง catheter tip C/S แล้ว รอผล"]},{"k":"n15","g":"Off DLC","t":"พร่องความรู้ในการดูแลตนเองหลังถอดสายสวนหลอดเลือดดำ เนื่องจากขาดประสบการณ์ในการดูแลแผลบริเวณหลอดเลือดดำใหญ่","I":["แนะนำคง occlusive dressing ไว้ {24} hr ห้ามเปียกน้ำ","หลีกเลี่ยงการยกของหนัก การเบ่ง และการไอแรงในช่วงแรก","หากเลือดออกให้กดแผลแน่นด้วยผ้าสะอาดและแจ้งพยาบาลทันที","สังเกตไข้ บวมแดง หนอง dyspnea และเจ็บหน้าอก","ให้ผู้ป่วยทวนกลับ"],"E":["บอกวิธีดูแลแผลและอาการผิดปกติที่ต้องแจ้งพยาบาลได้ถูกต้อง","ผู้ป่วยทวนกลับได้ถูกต้อง {5} จาก {5} ข้อ"]},{"k":"n16","g":"Off DLC","t":"เสี่ยงต่อภาวะของเสียและน้ำคั่งซ้ำหลังหยุดฟอกเลือด เนื่องจากไตยังฟื้นตัวไม่สมบูรณ์","I":["บันทึก I/O และชั่งน้ำหนักทุกวัน","แนะนำสังเกตปัสสาวะออกน้อย บวม เหนื่อย คลื่นไส้ แล้วแจ้งพยาบาล","ติดตามผล BUN, Cr, K ตามนัด {_}","หลีกเลี่ยงยาที่มีผลต่อไต เช่น NSAIDs และสมุนไพร"],"E":["urine output {1,500} ml/day","BW คงที่ {60} kg ไม่มี edema","ผู้ป่วยบอกอาการที่ต้องมาพบแพทย์ได้ถูกต้อง"]},{"k":"n17","g":"RRT","t":"พร่องความรู้ในการชะลอความเสื่อมของไต เนื่องจากขาดข้อมูลเกี่ยวกับโรคไตเรื้อรังและการปฏิบัติตน","I":["อธิบายระยะของโรคไตเรื้อรัง ความหมายของ eGFR และผลตรวจของผู้ป่วย","แนะนำควบคุม BP ตามเป้าหมาย {<130/80} mmHg วัดความดันที่บ้านและบันทึก","แนะนำควบคุมระดับน้ำตาล HbA1c เป้าหมาย {<7}%","แนะนำอาหารโปรตีนต่ำ {0.6–0.8} g/kg/day เลือกโปรตีนคุณภาพดี เช่น ไข่ขาว ปลา","แนะนำจำกัดโซเดียมไม่เกิน {2,000} mg/day งดอาหารแปรรูปและเครื่องปรุงรสเค็ม","แนะนำหลีกเลี่ยงอาหารโพแทสเซียมและฟอสฟอรัสสูงตามผล lab","แนะนำหลีกเลี่ยง NSAIDs สมุนไพร ยาลูกกลอน และแจ้งแพทย์ทุกครั้งว่าเป็นโรคไต","แนะนำรับประทานยาตามแพทย์สั่ง {ACEI/ARB|SGLT2i|ยาลดความดันโลหิต|ยาจับฟอสเฟต} {?ยาอื่น}","แนะนำงดบุหรี่ ออกกำลังกายสม่ำเสมอ ควบคุมน้ำหนัก","แนะนำฉีดวัคซีน {HBV|ไข้หวัดใหญ่|ปอดอักเสบ}","ให้เอกสารความรู้ และนัดติดตาม {_}"],"E":["ผู้ป่วยตอบถูก {9} จาก {10} ข้อ","บอกแนวทางชะลอไตเสื่อมได้ถูกต้อง","บอกอาหารและยาที่ควรหลีกเลี่ยงได้","ตั้งเป้าหมายร่วมกัน: {ลดอาหารเค็ม|วัดความดันที่บ้าน|งดสมุนไพรและ NSAIDs|ควบคุมน้ำตาล} {?เป้าหมายอื่น}"]},{"k":"n18","g":"RRT","t":"เสี่ยงต่อไตเสื่อมเร็วขึ้น เนื่องจากใช้ยาหรือสารที่มีผลต่อไต","I":["อธิบายผลของ NSAIDs สมุนไพร และยาลูกกลอนต่อไต","แนะนำแจ้งแพทย์และเภสัชกรทุกครั้งว่าเป็นโรคไตก่อนรับยา","ประสานเภสัชกรทบทวนรายการยา","แนะนำนำยาทั้งหมดมาด้วยทุกครั้งที่มาตรวจ"],"E":["ผู้ป่วยบอกยาและสารที่ควรหลีกเลี่ยงได้ถูกต้อง","ผู้ป่วยตั้งใจหยุดใช้ {_}","นัดติดตาม eGFR {_}"]},{"k":"n19","g":"RRT","t":"เสี่ยงต่อภาวะโพแทสเซียมสูง ฟอสเฟตสูง และน้ำเกิน เนื่องจากการรับประทานอาหารและน้ำไม่เหมาะสมกับระยะของโรค","I":["แนะนำเลือกผลไม้โพแทสเซียมต่ำ เช่น {ชมพู่ แอปเปิ้ล สับปะรด}","แนะนำลวกผักและทิ้งน้ำก่อนปรุงเพื่อลดโพแทสเซียม","แนะนำหลีกเลี่ยงอาหารฟอสฟอรัสสูง เช่น {นม เครื่องในสัตว์ น้ำอัดลมสีเข้ม}","แนะนำรับประทานยาจับฟอสเฟต {_} พร้อมอาหาร","แนะนำจำกัดน้ำ {1,000} ml/day ตามแผนการรักษา และชั่งน้ำหนักทุกวัน","ประสานนักโภชนาการ"],"E":["ผู้ป่วยเลือกเมนูอาหารที่เหมาะสมได้ {3} จาก {3} เมนู","บอกอาหารที่ควรหลีกเลี่ยงได้ถูกต้อง","นัดติดตาม K และ PO4 {_}"]},{"k":"n20","g":"RRT","t":"พร่องความรู้เกี่ยวกับวิธีบำบัดทดแทนไต เนื่องจากเป็นโรคไตเรื้อรังระยะท้ายและต้องตัดสินใจเลือกวิธีการรักษา","I":["อธิบายหน้าที่ของไตและเหตุผลที่ต้องเตรียมบำบัดทดแทนไตเมื่อ eGFR < {15} mL/min/1.73m² หรือมีอาการของเสียคั่ง","ให้ข้อมูล HD: ฟอกเลือดที่หน่วยไตเทียมสัปดาห์ละ {2–3} ครั้ง ครั้งละ {4} ชั่วโมง ต้องเตรียมเส้นฟอกเลือด AVF ล่วงหน้า","ให้ข้อมูล PD: ล้างไตทางช่องท้อง {CAPD วันละ 4 รอบ|APD ด้วยเครื่องอัตโนมัติขณะนอนหลับ} ทำเองที่บ้าน ต้องผ่าตัดวางสาย Tenckhoff","ให้ข้อมูล KT: การปลูกถ่ายไตจากผู้บริจาคที่มีชีวิตหรือผู้บริจาคสมองตาย การขึ้นทะเบียนรอไต และการรับประทานยากดภูมิคุ้มกันตลอดชีวิต","ให้ข้อมูล CKM: การรักษาแบบประคับประคองโดยไม่บำบัดทดแทนไต ควบคุมอาการและคุณภาพชีวิต","เปรียบเทียบข้อดีข้อจำกัดของแต่ละวิธีให้เหมาะกับวิถีชีวิต อาชีพ ระยะทาง และผู้ดูแล","แจ้งสิทธิการรักษา {_}","ใช้สื่อ {แผ่นพับ|วิดีโอ|ตัวอย่างอุปกรณ์} ประกอบการสอน","เปิดโอกาสให้ผู้ป่วยและครอบครัวซักถามและร่วมตัดสินใจ (shared decision making)","ประสานแพทย์ {ส่งปรึกษาศัลยแพทย์ทำ AVF|ส่งปรึกษาวาง Tenckhoff catheter|ส่งประเมินปลูกถ่ายไต|นัดติดตาม}"],"E":["ผู้ป่วยบอกความแตกต่างของ HD, PD, KT และ CKM ได้ถูกต้อง","ตอบถูก {5} จาก {5} ข้อ","ผู้ป่วยและครอบครัวเลือก {HD|PD|KT|CKM|ขอเวลาตัดสินใจ}","นัดติดตามครั้งต่อไป {_}"]},{"k":"n21","g":"RRT","t":"พร่องความรู้ในการเตรียมและถนอมหลอดเลือดสำหรับทำเส้นฟอกเลือด เนื่องจากมีแผนบำบัดทดแทนไตด้วยการฟอกเลือด","I":["แนะนำงดเจาะเลือด ให้น้ำเกลือ และวัดความดันที่แขนข้างที่จะทำ AVF","แนะนำบริหารแขนด้วยการบีบลูกบอลวันละ {3} รอบ รอบละ {10–15} นาที","อธิบายการดูแลหลังผ่าตัด AVF การคลำ thrill ทุกวัน และอาการผิดปกติที่ต้องมาพบแพทย์","ส่งปรึกษาศัลยแพทย์ตามแผนการรักษา"],"E":["ผู้ป่วยบอกวิธีถนอมหลอดเลือดได้ถูกต้อง","สาธิตย้อนกลับการบริหารแขนได้ถูกต้อง","ได้รับนัดผ่าตัด AVF {_}"]},{"k":"n22","g":"RRT","t":"ผู้ป่วยและญาติวิตกกังวลเกี่ยวกับการบำบัดทดแทนไต เนื่องจากขาดความรู้และความไม่แน่นอนของโรค","I":["สร้างสัมพันธภาพ เปิดโอกาสให้ระบายความรู้สึก","ให้ข้อมูลตามความต้องการด้วยภาษาที่เข้าใจง่าย","แนะนำแหล่งสนับสนุน เช่น {กลุ่มผู้ป่วยไต|_}","ให้ครอบครัวมีส่วนร่วมในการวางแผน","ประสานพบแพทย์เพื่อตอบคำถามเพิ่มเติม"],"E":["ผู้ป่วยบอกว่า \"{สบายใจขึ้น}\"","anxiety score {3}/10","ผู้ป่วยและญาติซักถามได้ตรงประเด็น"]}]};
+const oldTpl = it => it[1] + (it[2] ? ` {_${it[4] ? '~' + it[4] : ''}}${it[3] ? ' ' + it[3] : ''}` : '');
+const uniq = a => [...new Set(a)];
+/* รายการมาตรฐาน: ของเสียคั่ง (ไตสูญเสียหน้าที่) เป็นข้อแรก ตามด้วย Focus เดิมของหน่วย + กิจกรรมจากระบบ Nurse note */
+const FDEF = [{ k: 'ur', ...FN_DATA.ur }, ...FOCUS.map(o => { const x = FN_DATA.ext[o.k] || { I: [], E: [] };
+  return { k: o.k, t: o.t, tx: !!o.tx, I: uniq([...o.I.map(oldTpl), ...x.I]), E: uniq([...o.E.map(e => e[1]), ...x.E]) }; })];
+const FLIB = FN_DATA.lib;
+const FKEYS = ['Duration','BFR','DFR','UF goal','UF rate','Isolated UF','UF/Na profile','K','Ca','Na','HCO3','Temp','Heparin LD','Heparin MD','NSS flush','NSS flush q','20% Albumin','50% glucose','LPRC','ESA','O2','AVF/AVG','Needle','Vascular access','GCS','Pre BW','DW','Pre BP','เวลาฟอกจริง','Total UF','Post BW','Post BT','Post BP','Post P','Post RR','Complication','คำสั่งแพทย์'];
+
+/* ค่าจากแบบบันทึก → ช่องในข้อความ (คำนวณจากบันทึกเดียวกันเสมอ จึงใช้ได้ทั้งหน้าจอและใบพิมพ์) */
+function autoVals(d, V){
+  V = V || []; const post = V.find(v => v.tag === 'post') || {}, during = V.filter(v => v.tag !== 'pre' && v.tag !== 'post');
+  const ml = x => { const v = num(x); return v === null ? '' : v.toLocaleString('en-US'); }, lastOf = f => [...during].reverse().map(v => v[f]).find(x => String(x || '').trim()) || '';
+  const ug = num(d.ufGoal), hep = d.ac === 'hep', nohep = d.ac === 'nohep', prof = [d.ufProf && 'UF profile', d.naProf && 'Na profile'].filter(Boolean);
+  const mins = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; }, a = mins(d.tStart), b = hdDone(V) ? mins(d.tEnd) : null;
+  const O2N = { cannula: 'cannula', mask: 'mask with bag', hfnc: 'HFNC', niv: 'NIV', ett: 'ETT/TT', vent: 'respirator' };
+  const cx = [...CX.filter(([k]) => k !== 'other' && k !== 'none' && d['cx_' + k]).map(([, l]) => l.toLowerCase()), d.cx_other ? d.cxOtherTx || '' : ''].filter(Boolean);
+  return {
+    'Duration': d.hdTime, 'BFR': d.bfr, 'DFR': d.dialFlow, 'UF goal': ug === null ? '' : ml(Math.round(ug <= 20 ? ug * 1000 : ug)), 'UF rate': ml(lastOf('ufr')), 'Isolated UF': d.isoUF, 'UF/Na profile': prof.join(' และ '),
+    'K': d.k, 'Ca': d.ca, 'Na': d.na, 'HCO3': d.hco3, 'Temp': d.temp,
+    'Heparin LD': hep ? ml(d.hepLoad) : '', 'Heparin MD': hep ? ml(d.hepMN) : '', 'NSS flush': nohep ? d.nssFlush : '', 'NSS flush q': nohep ? d.nssQ : '',
+    '20% Albumin': d.med_alb ? d.med_albVol : '', '50% glucose': d.med_glu ? d.med_gluVol : '', 'LPRC': d.med_lprc ? d.med_lprcU : '', 'ESA': d.med_esa ? d.med_esaTx : '',
+    'O2': O2N[d.resp] ? O2N[d.resp] + (d.o2Lpm ? ` ${d.o2Lpm} LPM` : '') : '', 'AVF/AVG': d.va_avf ? 'AVF' : d.va_avg ? 'AVG' : '', 'Needle': d.va_avf || d.va_avg ? d.needleNo : '', 'Vascular access': vaText(d),
+    'GCS': d.gcsE || d.gcsV || d.gcsM ? `E${d.gcsE || '-'}V${d.gcsV || '-'}M${d.gcsM || '-'}` : '', 'Pre BW': d.preBW, 'DW': d.edw, 'Pre BP': d.preBPv,
+    'เวลาฟอกจริง': a !== null && b !== null && a !== b ? fmtN(((b - a + 1440) % 1440) / 60) : '', 'Total UF': ml(d.totalUF),
+    'Post BW': d.postBW, 'Post BT': d.postT, 'Post BP': d.postBPv || post.bp, 'Post P': d.postP || post.pr, 'Post RR': d.postRR || post.rr,
+    'Complication': cx.length ? cx.join(', ') : d.cx_none ? 'no complication' : '', 'คำสั่งแพทย์': d.dcNotifyOrder
+  };
 }
-function focusCard(fc){
-  return `<div class="fc" data-fk="${fc.k}">
-    <div class="fc-top"><label class="fc-h"><input type="checkbox" data-f="${fc.f}"><span class="fc-box"></span><b>${fc.t}</b></label>${fc.tx ? F.in(fc.tx, '', '', { c: 'm', ph: 'ระบุ Focus' }) : ''}</div>
-    <div class="fc-b">
-      <div class="fc-c"><div class="fc-l">A · Assessment <button type="button" class="mini" data-fa="${fc.k}">ดึงข้อมูลประเมิน</button></div><textarea data-f="fa_${fc.k}" rows="3" placeholder="ข้อมูลสนับสนุน"></textarea></div>
-      <div class="fc-c"><div class="fc-l">I · Nursing intervention</div>${fc.I.map(([k, l, ik, u]) => `<div class="row">${F.ck(k, l)}${ik ? F.in(ik, '', u || '', { c: 's' }) : ''}</div>`).join('')}${F.in('fio_' + fc.k, 'อื่นๆ', '', { c: 'grow' })}</div>
-      <div class="fc-c"><div class="fc-l">E · Evaluation</div>${fc.E.map(([k, l]) => `<div class="row">${F.ck(k, l)}</div>`).join('')}<textarea data-f="fe_${fc.k}" rows="2" placeholder="ผลการประเมิน"></textarea></div>
-    </div></div>`;
+/* แยกข้อความแม่แบบ → ข้อความ (s) และช่อง (slot) */
+const TPLC = new Map();
+function tplParse(t){
+  if (TPLC.has(t)) return TPLC.get(t);
+  const out = [], re = /\{([^{}]*)\}/g; let last = 0, m;
+  const slot = b => { let au = ''; const i = b.lastIndexOf('~'); if (i >= 0){ au = b.slice(i + 1).trim(); b = b.slice(0, i); }
+    const opt = b[0] === '?'; if (opt) b = b.slice(1);
+    return b.includes('|') ? { o: b.split('|').filter(x => x !== '_'), au, opt: opt || b.split('|').includes('') } : { ph: b === '_' || !b ? 'ระบุ' : b, au, opt }; };
+  while ((m = re.exec(t))){
+    if (m.index > last) out.push({ s: t.slice(last, m.index) });
+    const g = /^\+(.*?)#(.*?)#(.*)$/.exec(m[1]);
+    out.push(g ? { ...slot(g[2]), opt: true, pre: g[1], suf: g[3] } : slot(m[1]));
+    last = re.lastIndex;
+  }
+  if (last < t.length) out.push({ s: t.slice(last) });
+  TPLC.set(t, out); return out;
+}
+/* ค่าของช่อง: ที่พิมพ์เอง (v) มาก่อน ไม่มีจึงใช้ค่าจาก HD Sheet */
+const slotVal = (p, v, AU) => v !== undefined && v !== null ? String(v) : String((p.au && AU[p.au]) || '');
+function tplText(t, v, AU){
+  let i = 0, s = '';
+  tplParse(t).forEach(p => { if (p.s !== undefined){ s += p.s; return; }
+    const x = slotVal(p, (v || [])[i++], AU).trim(); s += x ? (p.pre || '') + x + (p.suf || '') : p.opt ? '' : '…'; });
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+/* ---------- ค่าที่ตั้งเอง (ใช้ร่วมกันทุกเครื่องผ่านชีต FollowUp แถว id = cfg-focus) ---------- */
+const FCFG = {
+  ID: 'cfg-focus', HN: '_config', K: 'smarthd.focus', d: null, at: '',
+  clean: d => ({ order: d?.order || [], hide: d?.hide || [], add: d?.add || [], foc: d?.foc || {} }),
+  load(){ let o; try { o = JSON.parse(LS.get(this.K) || '{}'); } catch (e) { o = {}; } this.d = this.clean(o.d); this.at = o.at || ''; },
+  keep(){ LS.set(this.K, JSON.stringify({ d: this.d, at: this.at })); },
+  async save(){
+    if (JSON.stringify(this.d).length > 45000) throw new Error('รายการที่ตั้งเองยาวเกินกว่าที่ชีตเก็บได้ กรุณาลดจำนวนหรือความยาวของรายการ');
+    const r = await Store.call('saveRecord', { record: { id: this.ID, type: 'followup', hn: this.HN, name: 'ตั้งค่า Focus list', date: todayISO(), label: 'ตั้งค่า Focus list (ห้ามลบแถวนี้)', updatedBy: CFG.nurseName || '', data: { focus: this.d } }, now: true });
+    this.at = r.updatedAt; this.keep(); renderFocus(); renderFset();
+  },
+  /* ดึงฉบับใหม่กว่าจากชีต (ไม่ทับฉบับในเครื่องที่ยังรอส่ง) */
+  async pull(){
+    if (!Sync.can()) return;
+    try {
+      if (await IDB.get('queue', 'rec:' + this.ID)) return;
+      const r = (await Remote.call('getRecord', { type: 'followup', id: this.ID })).data;
+      if (!r?.data?.focus || String(r.updatedAt || '') <= this.at || await IDB.get('queue', 'rec:' + this.ID)) return;
+      this.d = this.clean(r.data.focus); this.at = r.updatedAt; this.keep(); await IDB.put('records', { ...r, hn: String(r.hn) }); renderFocus(); if (S.tab === 'focus') renderFset();
+    } catch (e) {}
+  }
+};
+const fBase = k => FDEF.find(x => x.k === k) || FLIB.find(x => x.k === k);
+function focusAll(){
+  const c = FCFG.d, own = Object.keys(c.foc).filter(k => k.startsWith('c_'));
+  const L = [...FDEF.map(x => x.k), ...c.add.filter(k => fBase(k)), ...own].map(k => ({ I: [], E: [], ...(fBase(k) || {}), ...(c.foc[k] || {}), k }));
+  const at = k => { const i = c.order.indexOf(k); return i < 0 ? 1e6 : i; };
+  return L.map((x, i) => [x, i]).sort((a, b) => at(a[0].k) - at(b[0].k) || a[1] - b[1]).map(x => x[0]);
+}
+const focusOn = () => focusAll().filter(x => !FCFG.d.hide.includes(x.k));
+
+/* ---------- ค่าในบันทึก: d.fnote = { คีย์: { on, t, a, I:[{p,v}], E:[{p,v}], ix, ex } } ---------- */
+let FS = {};
+const fnParse = s => { try { return JSON.parse(s || '{}') || {}; } catch (e) { return {}; } };
+/* บันทึกรุ่นก่อน (ช่องติ๊ก fo_/fi_/fa_/fe_) → รูปแบบใหม่ */
+function fnFromOld(d){
+  const o = {};
+  FOCUS.forEach(fc => {
+    const pick = L => L.filter(it => d[it[0]]).map(it => it[2] ? { p: oldTpl(it), v: [d[it[2]] || null] } : { p: oldTpl(it), v: [] });
+    const e = { on: !!d[fc.f], t: fc.tx ? d[fc.tx] || '' : fc.t, a: d['fa_' + fc.k] || '', I: pick(fc.I), E: pick(fc.E), ix: d['fio_' + fc.k] || '', ex: d['fe_' + fc.k] || '' };
+    if (e.on || e.a || e.I.length || e.E.length || e.ix || e.ex) o[fc.k] = e;
+  });
+  return Object.keys(o).length ? JSON.stringify(o) : '';
+}
+function saveFS(){ const h = $('#f-hd [data-f="fnote"]'); if (h) h.value = Object.keys(FS).length ? JSON.stringify(FS) : ''; }
+const fsOf = k => FS[k] || (FS[k] = { on: false, t: '', a: '', I: [], E: [], ix: '', ex: '' });
+function slotHTML(p, v, x){
+  const w = s => Math.min(26, Math.max(4, [...String(s)].length + 1));
+  if (p.o && (!x || p.o.includes(x))) return `${esc(p.pre || '')}<select class="fs" data-fs>${p.o.includes('') ? '' : '<option value="">เลือก…</option>'}${p.o.map(o => `<option value="${esc(o)}"${o === x ? ' selected' : ''}>${esc(o) || '–'}</option>`).join('')}<option value="__own">พิมพ์เอง…</option></select>${esc(p.suf || '')}`;
+  return `${esc(p.pre || '')}<input class="fs${p.au && (v === null || v === undefined) && x ? ' au' : ''}" data-fs value="${esc(x)}" placeholder="${esc(p.o ? 'ระบุ' : p.ph)}" style="width:calc(${w(x || (p.o ? 'ระบุ' : p.ph))}ch + 14px)"${p.au ? ` title="ดึงจาก HD Sheet: ${esc(p.au)}"` : ''}>${esc(p.suf || '')}`;
+}
+function fiHTML(t, sel, AU){
+  if (!sel) return `<div class="fi" data-p="${esc(t)}"><button type="button" class="fi-b" role="checkbox" aria-checked="false" aria-label="${esc(tplText(t, [], AU))}"></button><div class="fi-t">${esc(tplText(t, [], AU))}</div></div>`;
+  let i = 0;
+  return `<div class="fi on" data-p="${esc(t)}"><button type="button" class="fi-b" role="checkbox" aria-checked="true" aria-label="${esc(tplText(t, sel.v, AU))}"></button><div class="fi-t">${tplParse(t).map(p => p.s !== undefined ? esc(p.s) : slotHTML(p, sel.v[i], slotVal(p, sel.v[i++], AU))).join('')}</div></div>`;
+}
+const hdAuto = () => autoVals(collect(form('hd')), S.cur.hd?.vitals);
+function focusCardHTML(fc, AU){
+  const s = FS[fc.k] || {}, on = !!s.on;
+  const list = sec => { const sel = s[sec] || []; return uniq([...fc[sec], ...sel.map(x => x.p)]).map(t => fiHTML(t, sel.find(x => x.p === t), AU)).join(''); };
+  return `<div class="fc${on ? ' on' : ''}" data-fk="${esc(fc.k)}">
+    <div class="fc-top"><label class="fc-h"><input type="checkbox" data-fon${on ? ' checked' : ''}><span class="fc-box"></span><b>${esc(fc.t)}</b></label>${fc.tx ? `<label class="in m"><input data-ft value="${esc(s.t || '')}" placeholder="ระบุ Focus"></label>` : ''}</div>
+    ${on ? `<div class="fc-b">
+      <div class="fc-c"><div class="fc-l">A · Assessment <button type="button" class="mini" data-fa="${esc(fc.k)}">ดึงข้อมูลประเมิน</button></div><textarea data-fx="a" rows="4" placeholder="ข้อมูลสนับสนุน">${esc(s.a || '')}</textarea></div>
+      <div class="fc-c"><div class="fc-l">I · Nursing intervention <button type="button" class="mini" data-fedit="${esc(fc.k)}">แก้ไขรายการ</button></div><div data-sec="I">${list('I')}</div><textarea data-fx="ix" rows="1" placeholder="กิจกรรมอื่นๆ เฉพาะครั้งนี้">${esc(s.ix || '')}</textarea></div>
+      <div class="fc-c"><div class="fc-l">E · Evaluation</div><div data-sec="E">${list('E')}</div><textarea data-fx="ex" rows="2" placeholder="ผลการประเมินอื่นๆ">${esc(s.ex || '')}</textarea></div>
+    </div>` : ''}</div>`;
+}
+/* Focus ที่ใช้ในบันทึกนี้แต่ถูกซ่อน/ลบจากรายการแล้ว ยังแสดงอยู่ในบันทึกเดิม */
+function focusForRec(fs){
+  const L = focusOn(), all = focusAll(), has = new Set(L.map(x => x.k));
+  Object.keys(fs).forEach(k => { if (!has.has(k) && fs[k].on) L.push(all.find(x => x.k === k) || { k, t: fs[k].t || k, I: [], E: [] }); });
+  return L;
+}
+function renderFocus(only){
+  const el = $('#focusList'); if (!el || !FCFG.d) return; const AU = hdAuto(), L = focusForRec(FS);
+  if (only){ const c = $$('.fc', el).find(x => x.dataset.fk === only), fc = L.find(x => x.k === only); if (c && fc){ c.outerHTML = focusCardHTML(fc, AU); return; } }
+  el.innerHTML = L.map(fc => focusCardHTML(fc, AU)).join('');
+}
+/* ค่าในแบบบันทึกเปลี่ยน → ช่องที่ดึงอัตโนมัติเปลี่ยนตาม (ไม่ทับช่องที่พิมพ์เอง) */
+function refreshFocusAuto(){
+  const cards = $$('#focusList .fc.on'); if (!cards.length) return; const AU = hdAuto();
+  cards.forEach(c => $$('.fi', c).forEach(r => {
+    if (r.contains(document.activeElement)) return;
+    const sec = r.closest('[data-sec]').dataset.sec, sel = FS[c.dataset.fk]?.[sec]?.find(x => x.p === r.dataset.p), h = fiHTML(r.dataset.p, sel, AU);
+    if (r._h !== h){ const t = document.createElement('div'); t.innerHTML = h; r.querySelector('.fi-t').innerHTML = t.querySelector('.fi-t').innerHTML; r._h = h; }
+  }));
+}
+function fillFocusA(k, force){
+  const s = fsOf(k); if (s.a && !force) return;
+  const t = focusA(k); if (t) s.a = t; else if (force) toast('ยังไม่มีข้อมูลประเมินที่เกี่ยวข้องในแบบบันทึกนี้', 'warn');
+}
+function bindFocus(){
+  const el = $('#focusList'), kOf = e => e.closest('.fc').dataset.fk, done = () => { saveFS(); markDirty('hd'); };
+  // ทำงานก่อนตัวจับการแก้ไขของฟอร์ม เพื่อให้ค่าพร้อมบันทึก
+  el.addEventListener('input', e => {
+    const t = e.target, s = fsOf(kOf(t));
+    if (t.matches('[data-fx]')) s[t.dataset.fx] = t.value;
+    else if (t.matches('[data-ft]')) s.t = t.value;
+    else if (t.matches('input[data-fs]')){ const r = t.closest('.fi'), it = s[t.closest('[data-sec]').dataset.sec].find(x => x.p === r.dataset.p), i = $$('[data-fs]', r).indexOf(t);
+      it.v[i] = t.value === '' ? null : t.value; t.classList.remove('au'); t.style.width = 'calc(' + Math.min(26, Math.max(4, [...(t.value || t.placeholder)].length + 1)) + 'ch + 14px)'; }
+    saveFS();
+  }, true);
+  el.addEventListener('change', e => {
+    const t = e.target, k = kOf(t);
+    if (t.matches('[data-fon]')){ const s = fsOf(k), fc = focusForRec(FS).find(x => x.k === k); s.on = t.checked; if (!fc?.tx) s.t = fc?.t || s.t; if (s.on) fillFocusA(k); renderFocus(k); done(); }
+    else if (t.matches('select[data-fs]')){ const r = t.closest('.fi'), it = fsOf(k)[t.closest('[data-sec]').dataset.sec].find(x => x.p === r.dataset.p), i = $$('[data-fs]', r).indexOf(t);
+      if (t.value === '__own'){ const x = (prompt('พิมพ์ข้อความ') || '').trim(); if (x) it.v[i] = x; } else it.v[i] = t.value || null;
+      renderFocus(k); done(); }
+  });
+  el.addEventListener('click', e => {
+    const ed = e.target.closest('[data-fedit]'); if (ed) return openFedit(ed.dataset.fedit);
+    const fa = e.target.closest('[data-fa]');
+    if (fa){ const k = fa.dataset.fa; if (FS[k]?.a && !confirm('แทนที่ข้อความในช่อง A ด้วยข้อมูลจากแบบบันทึกหรือไม่?')) return; fillFocusA(k, true); renderFocus(k); return done(); }
+    const r = e.target.closest('.fi'); if (!r || e.target.closest('[data-fs]')) return;
+    const k = kOf(r), s = fsOf(k), sec = r.closest('[data-sec]').dataset.sec, i = s[sec].findIndex(x => x.p === r.dataset.p);
+    i >= 0 ? s[sec].splice(i, 1) : s[sec].push({ p: r.dataset.p, v: [] });
+    const on = i < 0, t = document.createElement('div'); t.innerHTML = fiHTML(r.dataset.p, on ? s[sec][s[sec].length - 1] : null, hdAuto());
+    const n = t.firstElementChild; r.replaceWith(n); n.querySelector('.fi-b').focus({ preventScroll: true }); done();
+  });
+}
+
+/* ---------- หน้าตั้งค่า Focus list ---------- */
+function renderFset(){
+  const L = focusAll(), c = FCFG.d;
+  $('#fsetList').innerHTML = L.map((x, i) => { const hid = c.hide.includes(x.k), own = x.k.startsWith('c_'), lib = c.add.includes(x.k), mod = !own && c.foc[x.k];
+    return `<div class="fsr${hid ? ' off' : ''}" data-k="${esc(x.k)}"><div class="fsm"><button type="button" class="mini" data-mv="-1" aria-label="เลื่อนขึ้น"${i ? '' : ' disabled'}>▲</button><button type="button" class="mini" data-mv="1" aria-label="เลื่อนลง"${i < L.length - 1 ? '' : ' disabled'}>▼</button></div>
+      <div class="fst"><b>${esc(x.t)}</b><small>I ${x.I.length} ข้อ · E ${x.E.length} ข้อ${own ? ' · เพิ่มเอง' : lib ? ' · จากคลัง Nurse note' : ''}${mod ? ' · แก้ไขแล้ว' : ''}${hid ? ' · ซ่อนอยู่' : ''}</small></div>
+      <div class="fsa"><button type="button" class="mini gold" data-ed="1">แก้ไข</button><button type="button" class="mini" data-hd="1">${hid ? 'แสดง' : 'ซ่อน'}</button>${mod ? '<button type="button" class="mini" data-rs="1">คืนค่าเดิม</button>' : ''}${own || lib ? '<button type="button" class="mini" data-rm="1">ลบ</button>' : ''}</div></div>`; }).join('');
+}
+async function fcfgSave(msg){ try { await FCFG.save(); toast(msg + (Sync.can() && !Sync.err ? '' : ' · จะส่งให้เครื่องอื่นเมื่อเชื่อมต่อได้')); return true; } catch (e) { toast(e.message, 'err'); return false; } }
+let FE = null;
+const feRow = (sec, t) => `<div class="fer"><textarea rows="2" data-er="${sec}">${esc(t)}</textarea><div class="feb"><button type="button" class="mini" data-em="-1" aria-label="เลื่อนขึ้น">▲</button><button type="button" class="mini" data-em="1" aria-label="เลื่อนลง">▼</button><button type="button" class="mini" data-ex="1" aria-label="ลบ">✕</button></div></div>`;
+function openFedit(k){
+  const x = k ? focusAll().find(f => f.k === k) : { t: '', I: [''], E: [''] }; if (!x) return toast('ไม่พบ Focus นี้ในรายการ', 'warn');
+  FE = { k: k || 'c_' + rid(), last: null };
+  $('#feTitle').textContent = k ? 'แก้ไข Focus' : 'เพิ่ม Focus / ข้อวินิจฉัย';
+  $('#feT').value = x.t; ['I', 'E'].forEach(s => $('#fe' + s).innerHTML = x[s].map(t => feRow(s, t)).join('')); $('#feIns').value = '';
+  $('#dlgFe').showModal(); $('#dlgFe .db').scrollTop = 0;
+}
+async function saveFedit(){
+  const rows = s => uniq($$(`#fe${s} textarea`).map(t => t.value.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean)), t = $('#feT').value.trim(), I = rows('I'), E = rows('E');
+  if (!t) return toast('กรุณาใส่ชื่อ Focus / ข้อวินิจฉัย', 'warn');
+  const bad = [...I, ...E].find(x => /[{}]/.test(x.replace(/\{[^{}]*\}/g, ''))); if (bad) return toast('วงเล็บ { } ไม่ครบคู่: ' + bad.slice(0, 40), 'warn');
+  const unk = [...I, ...E].flatMap(x => tplParse(x)).find(p => p.au && !FKEYS.includes(p.au)); if (unk) return toast('ไม่รู้จักชื่อค่า “' + unk.au + '” ให้เลือกจากปุ่มแทรกช่อง', 'warn');
+  const old = clone(FCFG.d); FCFG.d.foc[FE.k] = { t, I, E };
+  if (await fcfgSave('บันทึก Focus แล้ว')) $('#dlgFe').close(); else FCFG.d = old;
+}
+function openFlib(){
+  const have = FCFG.d.add;
+  $('#flList').innerHTML = FLIB.map(x => `<label class="hf-it"><input type="checkbox" value="${x.k}"${have.includes(x.k) ? ' checked disabled' : ''}><span><b>${esc(x.t)}</b><small>${esc(x.g)} · I ${x.I.length} ข้อ · E ${x.E.length} ข้อ${have.includes(x.k) ? ' · เพิ่มแล้ว' : ''}</small></span></label>`).join('');
+  $('#dlgFl').showModal();
+}
+function bindFset(){
+  $('#fsAdd').onclick = () => openFedit(); $('#fsLib').onclick = openFlib;
+  $('#fsetList').addEventListener('click', async e => {
+    const b = e.target.closest('button'), k = e.target.closest('.fsr')?.dataset.k, c = FCFG.d; if (!b || !k) return;
+    if (b.dataset.ed) return openFedit(k);
+    if (b.dataset.mv){ const o = focusAll().map(x => x.k), i = o.indexOf(k), j = i + +b.dataset.mv; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; c.order = o; return fcfgSave('จัดลำดับแล้ว'); }
+    if (b.dataset.hd){ c.hide.includes(k) ? c.hide = c.hide.filter(x => x !== k) : c.hide.push(k); return fcfgSave(c.hide.includes(k) ? 'ซ่อนแล้ว' : 'แสดงแล้ว'); }
+    if (b.dataset.rs){ if (!confirm('คืน Focus นี้เป็นรายการมาตรฐาน? รายการที่แก้ไขไว้จะหายไป')) return; delete c.foc[k]; return fcfgSave('คืนค่าเดิมแล้ว'); }
+    if (b.dataset.rm){ if (!confirm('ลบ Focus นี้ออกจากรายการ? บันทึกเดิมที่ใช้ Focus นี้ไม่เปลี่ยน')) return; delete c.foc[k]; ['add', 'hide', 'order'].forEach(x => c[x] = c[x].filter(y => y !== k)); return fcfgSave('ลบแล้ว'); }
+  });
+  $('#flCancel').onclick = () => $('#dlgFl').close();
+  $('#flOk').onclick = async () => { const ks = $$('#flList input:checked:not(:disabled)').map(i => i.value); if (ks.length){ FCFG.d.add.push(...ks); if (!await fcfgSave(`เพิ่มจากคลัง ${ks.length} รายการแล้ว`)) return; } $('#dlgFl').close(); };
+  const D = $('#dlgFe');
+  $('#feCancel').onclick = () => D.close(); $('#feOk').onclick = saveFedit;
+  $('#feIns').innerHTML = '<option value="">＋ แทรกช่อง…</option><option value="{_}">ช่องพิมพ์เอง</option><option value="{ตัวเลือก 1|ตัวเลือก 2}">ตัวเลือก</option><optgroup label="ดึงค่าจาก HD Sheet">' + FKEYS.map(k => `<option value="{_~${esc(k)}}">${esc(k)}</option>`).join('') + '</optgroup>';
+  D.addEventListener('focusin', e => { if (e.target.dataset?.er) FE.last = e.target; });
+  $('#feIns').onchange = e => { const v = e.target.value, t = FE.last; e.target.value = ''; if (!v) return; if (!t || !D.contains(t)) return toast('แตะช่อง I หรือ E ที่ต้องการแทรกก่อน', 'warn');
+    const a = t.selectionStart ?? t.value.length, b = t.selectionEnd ?? a; t.value = t.value.slice(0, a) + v + t.value.slice(b); t.focus(); t.setSelectionRange(a + v.length, a + v.length); };
+  D.addEventListener('click', e => {
+    const add = e.target.closest('[data-ea]'); if (add){ const s = add.dataset.ea; $('#fe' + s).insertAdjacentHTML('beforeend', feRow(s, '')); $('#fe' + s).lastElementChild.querySelector('textarea').focus(); return; }
+    const r = e.target.closest('.fer'); if (!r) return;
+    if (e.target.dataset.ex) r.remove();
+    if (e.target.dataset.em){ const n = e.target.dataset.em < 0 ? r.previousElementSibling : r.nextElementSibling; if (n) e.target.dataset.em < 0 ? n.before(r) : n.after(r); }
+  });
 }
 
 /* แบบฟอร์มมืออาชีพ: ป้ายชื่ออยู่หน้ากล่องข้อความ · ช่องเรียงชิดกันเป็นตาราง ปรับจำนวนคอลัมน์ตามขนาดจอ · ใบพิมพ์ยังเป็นรูปแบบเดิม */
@@ -1453,10 +1753,11 @@ function buildHD(){
   ${F.sec('บันทึกสัญญาณชีพขณะฟอกเลือด', `
     <div class="vbar"><span class="due" id="due">ยังไม่เริ่มบันทึก</span></div>
     <div class="vwrap"><table class="vt grid"><thead><tr>
-      <th style="width:108px">Time</th><th style="width:84px">BP<br>mmHg</th><th>PR<br>/min</th><th>RR<br>/min</th><th>BFR<br>ml/min</th><th>AP<br>mmHg</th><th>VP<br>mmHg</th><th>TMP<br>mmHg</th><th>UFR<br>ml/hr</th><th>Fluid removed<br>ml</th><th style="width:22%">Intradialytic note</th><th style="width:30px"></th>
+      <th style="width:108px">Time</th><th style="width:84px">BP<br>mmHg</th><th>PR<br>/min</th><th>RR<br>/min</th><th>BFR<br>ml/min</th><th>AP<br>mmHg</th><th>VP<br>mmHg</th><th>TMP<br>mmHg</th><th>Conduct<br>mS/cm</th><th>UFR<br>ml/hr</th><th>Fluid removed<br>ml</th><th style="width:20%">Intradialytic note</th><th style="width:30px"></th>
     </tr></thead><tbody id="vbody"></tbody></table></div>
     <div class="vbar"><button type="button" class="btn ghost sm" data-vrow="1"><i data-ico="plus"></i>เพิ่มแถว</button>
-    <span class="hint" style="margin:0">จิ้มช่อง BP ระบบลงเวลาปัจจุบันให้ (แก้ได้) · แถว Pre HD ใช้สัญญาณชีพจากประเมินแรกรับ · บันทึกอัตโนมัติ</span></div>`)}
+    <span class="hint" style="margin:0">จิ้มช่อง BP ระบบลงเวลาปัจจุบันให้ (แก้ได้) · แถว Pre HD ใช้สัญญาณชีพจากประเมินแรกรับ · บันทึกอัตโนมัติ</span></div>
+    <div class="chk warn" id="vWarn" hidden></div>`)}
   ${F.sec('ข้อมูลผู้ป่วย', QX(
     QF('HN', t('hn', { im: 'numeric', ph: 'พิมพ์ HN แล้วกด Enter' })),
     QF('ประเภท', sel('cat', [['aki','AKI (3500)'],['c2000','Chronic 2000'],['c4000','Chronic 4000']])),
@@ -1473,8 +1774,18 @@ function buildHD(){
   ))}
   ${F.sec('ประเมินแรกรับ (Initial assessment)', QX(
     QF('การมาถึง', RB('mobility', MOBI), 'w2'),
+    QF('Triage', sel('triage', TRIAGE)),
+    QF('Isolation precaution', ISO.map(([k, l]) => F.ck('iso_' + k, l)).join('') + '<span class="emr" id="isoPrev"></span>', 'w2'),
     QF('Fall score', n('fallScore', 'points', { c: 'fix' }) + '<button type="button" class="mini gold" data-fall="1">ประเมิน Hendrich II</button><span class="risk" id="fallRisk"></span><input type="hidden" data-f="fallHx">', 'w2'),
-    QF('Pain score', sel('painScore', range(0, 10), { ph: '–' })),
+    QF('Pain score', sel('painScore', range(0, 10), { ph: '–' }) + sel('painTool', PAIN_TOOL, { ph: 'เครื่องมือ' })),
+    QF('Pain: ตำแหน่ง', t('painLoc'), '', PAIN_ON),
+    QF('Pain: ระยะเวลา', t('painDur'), '', PAIN_ON),
+    QF('Pain: ความถี่', sel('painFreq', ['ต่อเนื่อง','เป็นระยะ','ไม่สม่ำเสมอ']), '', PAIN_ON),
+    QF('Pain: ลักษณะ', sel('painChar', ['แปล๊บ','ตื้อ','แสบ','บีบ'], { add: 'painChar' }), '', PAIN_ON),
+    QF('Pain: สิ่งกระตุ้น', sel('painAgg', ['ขยับส่วนที่ปวด','กดทับ'], { add: 'painAgg' }), '', PAIN_ON),
+    QF('Pain: ผลกระทบ', sel('painImp', ['นอนไม่หลับ','ทำงานไม่ได้'], { add: 'painImp' }), '', PAIN_ON),
+    QF('Pain: การจัดการ', sel('painMx', ['ประคบ','จัดท่า','กินยา'], { add: 'painMx' }), '', PAIN_ON),
+    QF('Pain: คะแนนซ้ำ', sel('painRe', range(0, 10), { ph: '–' }) + F.tm('painReTime', ''), '', PAIN_ON),
     QF('Conscious', t('conscious', { ph: 'เช่น Alert รู้สึกตัวดี' }), 'w2'),
     QF('GCS', PL('E', sel('gcsE', range(1, 4), { ph: '–' })) + PL('V', sel('gcsV', [...range(1, 5), 'T'], { ph: '–' })) + PL('M', sel('gcsM', range(1, 6), { ph: '–' })), 'w2'),
     QF('Oxygenation', sel('resp', [['ra','Room air'],['cannula','Cannula'],['mask','Mask with bag'],['hfnc','HFNC'],['niv','NIV'],['ett','ETT/TT'],['vent','Respirator'],['o2','on O2 อื่นๆ']])),
@@ -1501,6 +1812,8 @@ function buildHD(){
     QF('Last BW', n('lastBW', 'kg')),
     QF('Pre BW', n('preBW', 'kg')),
     QF('E. DW', n('edw', 'kg')),
+    QF('ส่วนสูง', n('height', 'cm')),
+    QF('BMI', n('bmi', 'kg/m²', { calc: 1 })),
     QF('Wt. Gain', n('wtGain', 'kg', { calc: 1 })),
     QF('Meal / Drink', n('mealDrink', 'kg')),
     QF('Fluid intake', n('fluidIntake', 'ml')),
@@ -1509,7 +1822,7 @@ function buildHD(){
     QF('Wt. Loss', n('wtLoss', 'kg', { calc: 1 })),
     QF('Urine', n('urine', 'cc/day')),
     QF('Intake', n('intake', 'cc/day'))
-  ) + '<p class="hint">Wt. Gain = Pre BW − E. DW · Wt. Loss = Pre BW − Post BW (คำนวณให้ แก้ทับได้ ไม่บังคับกรอก)</p>')}
+  ) + '<p class="hint">Wt. Gain = Pre BW − E. DW · Wt. Loss = Pre BW − Post BW · BMI ใช้ Pre BW (คำนวณให้ แก้ทับได้ ไม่บังคับกรอก)</p>')}
   ${F.sec('Vascular access', QX(
     QF('ชนิด / ข้าง', va + '<span class="hint" style="margin:0">เลือกได้หลายเส้น</span>', 'full'),
     QF('needle No.', t('needleNo'), '', 'va_avf|va_avg'),
@@ -1551,6 +1864,10 @@ function buildHD(){
     QF('No Hep NSS flush', n('nssFlush', 'ml')),
     QF('ทุก (q)', n('nssQ', 'min')),
     QF('Sign', NS('acSign'))
+  ) + '<h5 class="qh">Check by · ตรวจสอบซ้ำ 2 คน (คำสั่งฟอก ตัวกรอง Anticoagulant)</h5>' + QX(
+    QF('Check by 1', NS('chk1')),
+    QF('Check by 2', NS('chk2')),
+    QF('เวลาตรวจสอบ', F.tm('chkTime', '') + '<span class="emr alert" id="chkMsg"></span>')
   ) + '<h5 class="qh">Med</h5>' + QX(QF('ยาที่ให้', meds, 'full')))}
   ${F.sec('สรุปสารน้ำ และ Post-HD assessment', QX(
     QF('NSS', n('nss', 'ml')),
@@ -1566,8 +1883,13 @@ function buildHD(){
     QF('Post BP', F.in('postBPv', '', 'mmHg', { ph: '120/80', im: 'numeric' })),
     QF('Discharge status', sel('dcStatus', [['stable','Stable'],['unstable','Unstable']])),
     QF('Discharge type', sel('dcType', [['home','Home'],['ward','Ward'],['icu','ICU']])),
-    QF('Next follow up', F.in('nextFU', '', '', { t: 'date', calc: 1 }))
-  ) + '<p class="hint">ช่องสีครีมคำนวณให้อัตโนมัติ (แก้ไขทับได้) · Next follow up ตั้งไว้ 2 วันถัดไป แก้ได้ · ถ้าไม่กรอกสัญญาณชีพหลังฟอก ใบพิมพ์จะใช้ค่าจากแถว Post HD</p>')}
+    QF('Next follow up', F.in('nextFU', '', '', { t: 'date', calc: 1 })),
+    QF('รายงานแพทย์', YB('dcNotify')),
+    QF('แพทย์ผู้รับรายงาน', t('dcNotifyWho'), '', 'dcNotify=Y'),
+    QF('เวลารายงาน', F.tm('dcNotifyTime', ''), '', 'dcNotify=Y'),
+    QF('คำสั่ง / ผลการดูแล', t('dcNotifyOrder'), 'full', 'dcNotify=Y')
+  ) + '<div class="chk" id="dcPanel"></div><h5 class="qh">อาการหลังฟอก (เทียบกับก่อนฟอก)</h5><div class="pa">' +
+    PP_ITEMS.map(([k, l]) => `<div class="it"><span>${l}<em class="ppre" data-pp="${k}"></em></span>${YB('pp_' + k, 'Y')}</div>`).join('') + '</div><p class="hint">ช่องสีครีมคำนวณให้อัตโนมัติ (แก้ไขทับได้) · Next follow up ตั้งไว้ 2 วันถัดไป แก้ได้ · ถ้าไม่กรอกสัญญาณชีพหลังฟอก ใบพิมพ์จะใช้ค่าจากแถว Post HD</p>')}
   ${F.sec('Complication / Nursing management / Health education', QX(
     QF('Complication', MS(CX, 'cx_', 'cxOtherTx'), 'full'),
     QF('Nursing management', MS([...NM1, ...NM2.filter(([k]) => k !== 'dbfr2')], 'nm_', 'nmOtherTx'), 'full'),
@@ -1579,14 +1901,15 @@ function buildHD(){
     QF('Nurse', NS('nurse'))
   ))}
   ${F.sec("Nurse's note · Focus charting (A – I – E)", `
-    <p class="hint" style="margin:0 0 8px">เลือก Focus ที่พบ แล้วบันทึก A (ข้อมูลสนับสนุน) · I (กิจกรรมการพยาบาล) · E (ผลการประเมิน) · ปุ่ม “ดึงข้อมูลประเมิน” นำข้อมูลจากแบบบันทึกนี้และผลเลือดล่าสุดมาใส่ช่อง A</p>
-    <div class="focus-list">${FOCUS.map(focusCard).join('')}</div>`)}`;
+    <p class="hint" style="margin:0 0 8px">เลือก Focus ที่พบ แล้วแตะรายการ I และ E ที่ทำจริง · ค่าสีเขียวดึงจาก HD Sheet นี้ให้และเปลี่ยนตาม (แก้ทับได้) · เพิ่มหรือแก้รายการถาวรที่เมนู “ตั้งค่า Focus list”</p>
+    <input type="hidden" data-f="fnote"><div class="focus-list" id="focusList"></div>`)}`;
 }
 /* ข้อมูลรุ่นก่อน → รูปแบบใหม่ (Inotrope ติ๊ก → Y, VA ชนิดเดียว → ปุ่มหลายเส้น) */
 function normHD(d){
   if (!d) return d;
   if (d.inotrope === true) d.inotrope = 'Y'; else if (d.inotrope === false) d.inotrope = '';
   if (CONS_OLD[d.conscious]) d.conscious = CONS_OLD[d.conscious];
+  if (d.fnote === undefined) d.fnote = fnFromOld(d);
   const m = { AVF: 'avf', AVG: 'avg', DLC: 'dlc', PC: 'pc' }[d.vaType];
   if (m && !VA_T.some(([k]) => d['va_' + k])){ d['va_' + m] = true; if (d.vaSide) d['va_' + m + 'Side'] = d.vaSide; }
   return d;
@@ -1622,9 +1945,62 @@ function fallRisk(){
   el.className = 'risk' + (v === null ? '' : v >= 5 ? ' hi' : ' lo');
   el.textContent = v === null ? '' : v >= 5 ? 'เสี่ยงสูง' : 'เสี่ยงต่ำ';
 }
+/* ---------- ตรวจทาน: เกณฑ์จำหน่าย · ค่าระหว่างฟอก · น้ำหนัก · อาการก่อน/หลัง (เตือนเท่านั้น ไม่บล็อกการบันทึก) ---------- */
+const bpOf = s => { const m = /^(\d{2,3})\/(\d{2,3})$/.exec(String(s || '').trim()); return m ? [+m[1], +m[2]] : null; };
+const bpBad = s => { if (!String(s || '').trim()) return false; const b = bpOf(s); return !b || b[1] >= b[0]; };
+const ruleOut = (k, v) => { const R = DC_RULES.find(x => x[0] === k); return v === null || v === undefined ? '' : v < R[2] ? 'ต่ำกว่าเกณฑ์' : v > R[3] ? 'สูงกว่าเกณฑ์' : ''; };
+function dcEval(d, V){
+  const post = (V || []).find(v => v.tag === 'post') || {}, bpTx = d.postBPv || post.bp || '', bp = bpBad(bpTx) ? null : bpOf(bpTx);
+  const val = { sbp: bp ? bp[0] : null, dbp: bp ? bp[1] : null, pr: num(d.postP || post.pr), rr: num(d.postRR || post.rr), bt: num(d.postT) };
+  const items = DC_RULES.map(([k, l, a, b, u]) => ({ k, l, a, b, u, v: val[k], out: ruleOut(k, val[k]) }));
+  return { items, any: items.some(x => x.v !== null) || !!bpTx, out: items.filter(x => x.out), miss: items.filter(x => x.v === null), bpTx: bpBad(bpTx) ? bpTx : '' };
+}
+function weightWarn(d){
+  if (d.noWeigh === 'Y') return '';
+  const pre = num(d.preBW), post = num(d.postBW), uf = num(d.totalUF), tr = num(d.totalRepl) || 0; if (pre === null || post === null) return '';
+  const loss = pre - post;
+  if (uf !== null){ const exp = (uf - tr) / 1000 - (num(d.mealDrink) || 0);
+    if (Math.abs(loss - exp) > WT_DIFF + 1e-9) return `น้ำหนัก${loss < 0 ? 'เพิ่ม' : 'ลด'} ${fmtN(Math.abs(loss))} กก. ไม่สอดคล้องกับสมดุลน้ำ (ควร${exp < 0 ? 'เพิ่ม' : 'ลด'}ประมาณ ${fmtN(Math.abs(exp))} กก.) ควรชั่งซ้ำ`; }
+  else if (loss < 0 && (num(d.ufGoal) || 0) > 0) return `น้ำหนักหลังฟอกเพิ่มขึ้น ${fmtN(-loss)} กก. ทั้งที่ตั้งเป้าดึงน้ำ ควรชั่งซ้ำ`;
+  return '';
+}
+function checkHD(){
+  const f = form('hd'), V = S.cur.hd?.vitals; if (!V || !$('#dcPanel')) return;
+  const d = collect(f);
+  // ตารางระหว่างฟอก: ค่านอกช่วงเป็นสีแดง · SBP / ชีพจรนอกช่วงที่ยังไม่มีหมายเหตุ → เตือน
+  const W = [];
+  V.forEach(v => {
+    const tr = $(`#vbody tr[data-vid="${v.id}"]`); if (!tr) return;
+    const b = bpOf(v.bp), bad = bpBad(v.bp), pr = num(v.pr), rr = num(v.rr), mark = (k, on) => tr.querySelector(`[data-vf="${k}"]`)?.classList.toggle('oor', !!on);
+    const so = b && !bad ? ruleOut('sbp', b[0]) : '', po = ruleOut('pr', pr);
+    mark('bp', bad || so || (b && ruleOut('dbp', b[1]))); mark('pr', po); mark('rr', ruleOut('rr', rr));
+    const at = (v.tag ? TAGN[v.tag] + ' ' : '') + (v.time || '');
+    if (bad) W.push(`${at} · BP “${v.bp}” ไม่ครบหรือไม่ถูกต้อง`);
+    if ((so || po) && !v.tag && !String(v.note || '').trim()) W.push(`${at} · ${[so && 'SBP ' + b[0], po && 'ชีพจร ' + pr].filter(Boolean).join(', ')} นอกช่วง ยังไม่มีหมายเหตุ`);
+  });
+  const vw = $('#vWarn'); vw.hidden = !W.length; vw.innerHTML = W.length ? '<b>ควรตรวจสอบ</b><ul>' + W.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '';
+  // เกณฑ์จำหน่าย
+  const E = dcEval(d, V), ww = weightWarn(d), L = [];
+  if (E.bpTx) L.push(`BP หลังฟอก “${E.bpTx}” ไม่ครบหรือไม่ถูกต้อง`);
+  if (E.out.length && d.dcNotify !== 'Y') L.push('มีค่านอกเกณฑ์ แต่ยังไม่ได้บันทึกการรายงานแพทย์');
+  if (E.out.length && d.dcStatus === 'stable') L.push('เลือก Stable ทั้งที่มีค่านอกเกณฑ์ ควรทบทวน');
+  if (d.dcType && E.miss.length) L.push('ยังไม่มีค่า ' + E.miss.map(x => x.l).join(', '));
+  if (ww) L.push(ww);
+  const P = $('#dcPanel'); P.className = 'chk' + (E.out.length || L.length ? ' warn' : '');
+  P.innerHTML = `<b>Discharge criteria${E.any ? E.out.length ? ' · มีค่านอกเกณฑ์ ให้รายงานแพทย์' : E.miss.length ? ' · ข้อมูลยังไม่ครบ' : ' · ผ่านเกณฑ์' : ''}</b><div class="dcs">` +
+    E.items.map(x => `<span class="${x.v === null ? '' : x.out ? 'out' : 'ok'}">${x.l} ${x.v === null ? '–' : x.v}${x.out ? ' ' + x.out : ''} (${x.a}–${x.b})</span>`).join('') + '</div>' + (L.length ? '<ul>' + L.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '');
+  // อาการก่อน/หลังฟอก
+  PP_ITEMS.forEach(([k]) => { const a = d['pa_' + k], b = d['pp_' + k], e = $(`[data-pp="${k}"]`, f);
+    const st = a === 'Y' && b === 'N' ? 'ดีขึ้น' : a === 'Y' && b === 'Y' ? 'ยังมีอาการ' : a === 'N' && b === 'Y' ? 'เกิดใหม่' : '';
+    e.textContent = 'ก่อนฟอก: ' + (a || '–') + (st ? ' · ' + st : ''); e.className = 'ppre' + (st === 'ดีขึ้น' ? ' good' : st ? ' bad' : ''); });
+  $('#chkMsg').textContent = d.chk1 && d.chk1 === d.chk2 ? 'ต้องเป็นคนละคนกัน' : '';
+  refreshFocusAuto();
+  const ld = S.lastHd && S.lastHd.id !== S.cur.hd.id ? S.lastHd.data || {} : {}, pv = ISO.filter(([k]) => k !== 'no' && ld['iso_' + k]).map(([, l]) => l);
+  $('#isoPrev').textContent = pv.length ? 'ครั้งก่อน: ' + pv.join(', ') : '';
+}
 function uiSync(t){
   const el = form(t); msSync(el); rvSync(el);
-  if (t === 'hd'){ syncFocus(); renderFluidX(); fallRisk(); $('#f-hd [data-f="hn"]').setAttribute('list', 'ptList'); }
+  if (t === 'hd'){ FS = fnParse($('#f-hd [data-f="fnote"]').value); renderFocus(); renderFluidX(); fallRisk(); $('#f-hd [data-f="hn"]').setAttribute('list', 'ptList'); checkHD(); }
 }
 /* ชื่อพยาบาลค่าเริ่มต้น: จับคู่ชื่อในตั้งค่ากับรายชื่อในดรอปดาวน์ (เช่น “พว.อ้อมอารีย์ พุทธาวันดี” → อ้อมอารีย์) */
 const defNurse = () => { const n = (CFG.nurseName || '').trim(); return [...NURSES, ...savedOpts('nurse')].find(x => n.includes(x)) || n; };
@@ -1809,6 +2185,7 @@ function applyPatient(t){
     setF(el, 'age', p.age || ageFrom(p.birthdate) || L.age, true);
     setF(el, 'cat', L.cat, true); setF(el, 'right', pk(p.right, L.right), true);
     setF(el, 'an', pk(p.an, L.an), true); setF(el, 'dx', pk(p.dx, L.dx), true);
+    setF(el, 'height', L0.height, true);
     setF(el, 'ward', pk(p.ward, L.ward), true); setF(el, 'bed', p.bed, true);
     ['gcsE', 'gcsV', 'gcsM', 'conscious', 'resp', 'o2Lpm'].forEach(k => setF(el, k, L[k], true));   // GCS · Conscious · Oxygenation · O2 จากครั้งล่าสุด
     if (!VA_T.some(([k]) => $(`[data-f="va_${k}"]`, el)?.checked)) VA_T.forEach(([k]) => { if (L['va_' + k]){ setF(el, 'va_' + k, true); setF(el, 'va_' + k + 'Side', L['va_' + k + 'Side']); } });
@@ -2070,10 +2447,10 @@ function useLatestLabs(quiet){
 /* ---------- 8) HD realtime ---------- */
 const TAGN = { pre: 'Pre HD', start: 'Start HD', post: 'Post HD' };
 const TORD = { pre: 0, start: 1, '': 2, post: 3 };
-const VF = ['time','bp','pr','rr','bfr','ap','vp','tmp','ufr','total','note'];
-const VALL = ['time','bp','pr','rr','bfr','ap','vp','tmp','ufr','total','note','sign'];
+const VF = ['time','bp','pr','rr','bfr','ap','vp','tmp','cond','ufr','total','note'];
+const VALL = ['time','bp','pr','rr','bfr','ap','vp','tmp','cond','ufr','total','note','sign'];
 const VMID = 11;   // จำนวนแถวระหว่างฟอกที่เตรียมไว้ (เพิ่มแถวได้)
-const rowEmpty = v => !['bp','pr','rr','bfr','ap','vp','tmp','ufr','total','note'].some(f => String(v?.[f] ?? '').trim());
+const rowEmpty = v => !['bp','pr','rr','bfr','ap','vp','tmp','cond','ufr','total','note'].some(f => String(v?.[f] ?? '').trim());
 const hdDone = V => (V || []).some(v => v.tag === 'post' && !rowEmpty(v));
 /* ตารางเตรียมแถวไว้แบบใบกระดาษ: Pre HD · Start HD · แถวระหว่างฟอก · Post HD */
 function normVitals(V){
@@ -2100,7 +2477,7 @@ function renderVitals(){
     if (f === 'time') return `<td>${v.tag ? `<span class="tg">${TAGN[v.tag]}</span>` : ''}<input type="time" data-vf="time" value="${esc(v.time || '')}" aria-label="เวลา"></td>`;
     return `<td class="${f === 'note' ? 'note' : ''}"><input data-vf="${f}" value="${esc(v[f] || '')}" ${f === 'bp' ? 'placeholder="—/—" inputmode="numeric"' : f === 'note' ? '' : 'inputmode="decimal"'} aria-label="${f}"></td>`;
   }).join('')}<td class="x"><button type="button" class="del" title="ล้างแถว">✕</button></td></tr>`).join('');
-  updateDue();
+  updateDue(); checkHD();
 }
 function updateDue(){
   const el = $('#due'); if (!el || !S.cur.hd) return; const V = S.cur.hd.vitals;
@@ -2120,11 +2497,13 @@ function calcHD(markAuto){
   const pre = num(d.preBW), dw = num(d.edw), post = num(d.postBW), nw = d.noWeigh === 'Y';
   put('wtGain', !nw && pre !== null && dw !== null ? fmtN(pre - dw) : '');     // Wt. Gain = Pre BW − E. DW
   put('wtLoss', !nw && pre !== null && post !== null ? fmtN(pre - post) : ''); // Wt. Loss = Pre BW − Post BW
+  const ht = num(d.height); put('bmi', !nw && pre !== null && ht > 0 ? fmtN(pre / Math.pow(ht / 100, 2)) : '');   // BMI = Pre BW / ส่วนสูง(ม.)²
   const parts = [d.nss, d.glu50, d.extraFluid, ...fluidXList().map(x => x.v)].map(num).filter(x => x !== null);
   put('totalRepl', parts.length ? fmtN(parts.reduce((x, y) => x + y, 0)) : '');
   const tr = num($('[data-f="totalRepl"]', el).value), uf = num(d.totalUF);
   put('netBal', tr !== null && uf !== null ? fmtN(tr - uf) : '');
   put('nextFU', /^\d{4}-\d{2}-\d{2}$/.test(d.hdDate || '') ? addDaysISO(d.hdDate, 2) : '');   // นัดครั้งถัดไป: อีก 2 วัน (แก้ได้)
+  checkHD();
 }
 const addDaysISO = (iso, n) => { const x = new Date(iso + 'T00:00:00'); x.setDate(x.getDate() + n); return isoOf(x); };
 let autoT;
@@ -2206,7 +2585,7 @@ async function autoCycle(){
   Sync.next = Date.now() + AUTO_MS;
   clearTimeout(autoT);
   for (const t of ['hd', 'ad', 'fu']) if (S.patient && S.cur[t]?.dirty) await saveRec(t, true);
-  await Sync.flush();
+  await Sync.flush(); FCFG.pull();
 }
 const hm = ts => { const d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
 
@@ -2232,10 +2611,12 @@ function printHD(rec){
       <div>วันที่ ${ln(thDate(d.hdDate), 20)} &nbsp;HD. No ${L('hdNo', 9)} &nbsp;แผนก ${L('ward', 22)} &nbsp;เตียง ${L('bed', 8)}</div></td></tr></table>`;
   /* ประเมินแรกรับ */
   const ia = `<table class="g ia" style="margin-top:-.2mm"><colgroup><col style="width:136mm"><col></colgroup><tr>
-    <td class="wr2"><div><b>Initial assessment</b> &nbsp;${C('mobility','walk')}Walk ${C('mobility','wheel')}Wheelchair ${C('mobility','stretcher')}Stretcher ${C('mobility','ward')}HD at ward &nbsp; Fall score${L('fallScore', 6)}points &nbsp; Pain score${L('painScore', 5)}</div>
+    <td class="wr2"><div><b>Initial assessment</b> &nbsp;${C('mobility','walk')}Walk ${C('mobility','wheel')}Wheelchair ${C('mobility','stretcher')}Stretcher ${C('mobility','ward')}HD at ward &nbsp; Fall score${L('fallScore', 6)}points &nbsp; Pain score${L('painScore', 5)}${d.painTool ? ' ' + (PAIN_TOOL.find(x => x[0] === d.painTool) || [])[1] : ''}</div>
+      <div>Triage ${TRIAGE.map(([k, l]) => C('triage', k) + l).join(' ')} &nbsp; <b>Isolation</b> ${ISO.map(([k, l]) => B('iso_' + k) + l).join(' ')}</div>
+      ${num(d.painScore) > 0 ? `<div>Pain: ${[['ตำแหน่ง','painLoc'],['ระยะเวลา','painDur'],['ความถี่','painFreq'],['ลักษณะ','painChar'],['สิ่งกระตุ้น','painAgg'],['ผลกระทบ','painImp'],['การจัดการ','painMx'],['คะแนนซ้ำ','painRe'],['เวลา','painReTime']].filter(x => d[x[1]]).map(([l, k]) => l + ' ' + ln(d[k], 6)).join(' ')}</div>` : ''}
       <div>Conscious ${Object.values(CONS_OLD).map(l => `${ci(new RegExp('^' + l.slice(0, 5), 'i').test(String(d.conscious || '').trim()))}${l}`).join(' ')}${d.conscious && !Object.values(CONS_OLD).some(l => new RegExp('^' + l.slice(0, 5), 'i').test(String(d.conscious).trim())) ? ' ' + ln(d.conscious, 20) : ''} &nbsp; E${L('gcsE', 3)} V${L('gcsV', 3)} M${L('gcsM', 3)}</div>
       <div>Oxygenation O2sat${L('o2sat', 6)}% ${C('resp','ra')}Room air ${C('resp','cannula')}Cannula ${C('resp','mask')}Mask with bag ${C('resp','hfnc')}HFNC ${C('resp','niv')}NIV ${C('resp','ett')}ETT/TT ${C('resp','vent')}Respirator ${C('resp','o2')}on O2 ${L('o2Lpm', 6)}LPM</div>
-      <div>Vital signs T${L('preBT', 8)}°C &nbsp;P${L('preP', 8)}/min &nbsp;RR${L('preRR', 8)}/min &nbsp;BP${L('preBPv', 14)}mmHg &nbsp; ${ci(d.inotrope === 'Y')}Pre HD On Inotrope ${L('inotropeTx', 18)}</div></td>
+      <div>Vital signs T${L('preBT', 8)}°C &nbsp;P${L('preP', 8)}/min &nbsp;RR${L('preRR', 8)}/min &nbsp;BP${L('preBPv', 14)}mmHg &nbsp;Ht${L('height', 7)}cm BMI${L('bmi', 7)} &nbsp; ${ci(d.inotrope === 'Y')}Pre HD On Inotrope ${L('inotropeTx', 18)}</div></td>
     <td class="note"><b style="color:#000">Initial assessment:</b> ${esc(d.initAssess || '')}</td></tr></table>`;
   /* ตารางหลัก 4 กลุ่ม */
   const kv = (l, v, u = '') => `<td><div class="kv"><span>${l}</span><span class="v">${esc(v ?? '')}</span><span class="un">${u}</span></div></td>`;
@@ -2264,17 +2645,17 @@ function printHD(rec){
     d3(`<div class="kv"><span>Time</span><span class="v">${esc(d.tStart || '')}</span><span>to</span><span class="v">${esc(d.tEnd || '')}</span></div>`),
     '<th>Med</th><th>Time</th><th>Sign</th>',
     med('med_glu', ` 50% glucose ${ln(d.med_gluVol, 7)} ml IV`), med('med_alb', ` 20% Alb ${ln(d.med_albVol, 7)} ml IV`), med('med_lprc', ` LPRC ${ln(d.med_lprcU, 5)} U ${ln(d.med_lprcMl, 7)} ml`),
-    med('med_esa', ` Erythropoietin ${ln(d.med_esaTx, 20)}`), '<td></td><td></td><td></td>',
+    med('med_esa', ` Erythropoietin ${ln(d.med_esaTx, 20)}`), d3(`<div class="kv"><span>Check by</span><span class="v">${esc([d.chk1, d.chk2].filter(Boolean).join(' / '))}</span><span class="v" style="flex:.3">${esc(d.chkTime || '')}</span></div>`),
     `<th colspan="3" class="l">Lab PreHD</th>`, `<td colspan="3" rowspan="5" class="note">${esc(d.labPre || '')}</td>`, '', '', '', ''];
   const rows = A.map((a, i) => `<tr>${a}${Bc[i]}${Cc[i]}${Dc[i]}</tr>`).join('');
   const grid = `<table class="g" style="margin-top:-.2mm"><colgroup><col style="width:27mm"><col style="width:7mm"><col style="width:7mm"><col style="width:37mm"><col style="width:42mm"><col style="width:48mm"><col style="width:14mm"><col style="width:14mm"></colgroup>
     <tr><th colspan="4" class="sh">Predialysis &nbsp;Assessment</th><th colspan="4" class="sh">Hemodialysis Prescription &nbsp;&nbsp; FN # ${L('fn', 14)} &nbsp;&nbsp; <span style="font-style:normal">${ci(d.roPortable)}</span> RO Portable${d.roPortable && d.roMachine ? ' ' + ln(d.roMachine, 14) : ''}</th></tr>${rows}</table>`;
   /* สัญญาณชีพระหว่างฟอก */
-  const VC = ['time','bp','pr','rr','bfr','ap','vp','tmp','ufr','total'];
-  const vhead = `<colgroup><col style="width:12mm"><col style="width:17mm"><col style="width:11mm"><col style="width:11mm"><col style="width:13mm"><col style="width:12mm"><col style="width:12mm"><col style="width:12mm"><col style="width:13mm"><col style="width:15mm"><col></colgroup>
-    <tr><th>Time</th><th>BP<br>mmHg</th><th>PR<br>/min</th><th>RR<br>/min</th><th>BFR<br>ml/min</th><th>AP<br>mmHg</th><th>VP<br>mmHg</th><th>TMP<br>mmHg</th><th>UFR<br>ml/hr</th><th>Fluid<br>removed</th><th class="l">Intradialytic note ( ${esc(thDate(d.hdDate) || '&nbsp; / &nbsp; / &nbsp;')} )</th></tr>`;
+  const VC = ['time','bp','pr','rr','bfr','ap','vp','tmp','cond','ufr','total'];
+  const vhead = `<colgroup><col style="width:12mm"><col style="width:17mm"><col style="width:11mm"><col style="width:11mm"><col style="width:13mm"><col style="width:12mm"><col style="width:12mm"><col style="width:12mm"><col style="width:13mm"><col style="width:13mm"><col style="width:15mm"><col></colgroup>
+    <tr><th>Time</th><th>BP<br>mmHg</th><th>PR<br>/min</th><th>RR<br>/min</th><th>BFR<br>ml/min</th><th>AP<br>mmHg</th><th>VP<br>mmHg</th><th>TMP<br>mmHg</th><th>Conduct<br>mS/cm</th><th>UFR<br>ml/hr</th><th>Fluid<br>removed</th><th class="l">Intradialytic note ( ${esc(thDate(d.hdDate) || '&nbsp; / &nbsp; / &nbsp;')} )</th></tr>`;
   const vrow = (v, tag) => `<tr>${VC.map(f => `<td>${esc(v?.[f] || '')}</td>`).join('')}<td class="nt">${tag ? TAGN[tag] + ' ' : ''}<i>${esc(v?.note || '')}</i></td></tr>`;
-  const CAP1 = 10, mid1 = mid.slice(0, CAP1), mid2 = mid.slice(CAP1);
+  const CAP1 = 12, mid1 = mid.slice(0, CAP1), mid2 = mid.slice(CAP1);
   let vbody = vrow(pre, 'pre') + vrow(start, 'start') + mid1.map(v => vrow(v)).join('');
   if (!mid2.length){ for (let i = mid1.length; i < CAP1; i++) vbody += vrow(null); vbody += vrow(post, 'post'); }
   else for (let i = mid1.length; i < CAP1 + 1; i++) vbody += vrow(null);
@@ -2283,7 +2664,9 @@ function printHD(rec){
   const fl = (l, v, small) => `<td><div${small ? ' style="font-size:7.1pt"' : ''}><b>${l}</b></div>${ln(v, 18)}ml</td>`;
   const fluid = `<table class="g flu" style="margin-top:-.2mm"><tr>${fl('NSS', d.nss)}${fl('50% Glucose', d.glu50)}${fl('Extra-fluid', d.extraFluid)}${fx.length ? `<td><div><b>อื่นๆ</b></div><span style="font-size:7pt">${fx.map(x => esc(x.n || '') + ' ' + esc(x.v || '') + ' ml').join(', ')}</span></td>` : ''}${fl('Total fluid replacement (Fluid given)', d.totalRepl, 1)}${fl('Total UF', d.totalUF)}${fl('Net Fluid balance', d.netBal)}</tr></table>`;
   const posthd = `<table class="g ia" style="margin-top:-.2mm"><tr><td class="wr2"><b>Post-HD</b> Vital signs T${ln(d.postT, 8)}°C P${ln(pv('postP','pr'), 8)}/min RR${ln(pv('postRR','rr'), 8)}/min BP${ln(pv('postBPv','bp'), 14)}mmHg &nbsp;
-    <b>Discharge status</b> ${C('dcStatus','stable')}Stable ${C('dcStatus','unstable')}Unstable &nbsp; Type ${C('dcType','home')}Home ${C('dcType','ward')}Ward ${C('dcType','icu')}ICU &nbsp; Next follow up${ln(/^\d{4}-/.test(d.nextFU || '') ? thDate(d.nextFU) : d.nextFU, 30)}</td></tr></table>`;
+    <b>Discharge status</b> ${C('dcStatus','stable')}Stable ${C('dcStatus','unstable')}Unstable &nbsp; Type ${C('dcType','home')}Home ${C('dcType','ward')}Ward ${C('dcType','icu')}ICU &nbsp; Next follow up${ln(/^\d{4}-/.test(d.nextFU || '') ? thDate(d.nextFU) : d.nextFU, 30)}
+    <div><b>อาการหลังฟอก</b> ${PP_ITEMS.map(([k, l]) => `${k === 'bleed' ? 'Prolong bleeding' : l} ${ln(d['pp_' + k], 3)}`).join(' ')}</div>
+    <div><b>Discharge criteria</b> ${(E => !E.any ? DC_RULES.map(([, l, a, b, u]) => `${l} ${a}–${b} ${u}`).join(', ') : ln((E.out.length ? 'นอกเกณฑ์: ' + E.out.map(x => x.l + ' ' + x.v + ' (' + x.a + '–' + x.b + ')').join(', ') : E.miss.length ? 'ข้อมูลไม่ครบ' : 'ผ่านเกณฑ์') + (E.out.length && E.miss.length ? ' · ข้อมูลไม่ครบ' : ''), 30, 'l'))(dcEval(d, V))} &nbsp; <b>รายงานแพทย์</b> ${C('dcNotify','Y')}Y ${C('dcNotify','N')}N ${ln(d.dcNotifyWho, 22)} เวลา ${ln(d.dcNotifyTime, 10)} ${d.dcNotifyOrder ? 'คำสั่ง/ผล ' + ln(d.dcNotifyOrder, 20, 'l') : ''}</div></td></tr></table>`;
   /* ภาวะแทรกซ้อน การพยาบาล สุขศึกษา คำยินยอม */
   const oth = (k, txK, l) => `${l}${d[txK] ? ' ' + ln(d[txK], 10) : ''}`;
   const cxRow = i => { const a = CX[i], b = NM1[i], c = NM2[i];
@@ -2301,19 +2684,21 @@ function printHD(rec){
     <tr><th class="l" colspan="2" style="font-size:7.3pt">Technical complication</th><th class="l" colspan="4">Health &nbsp;Education</th>
       <td rowspan="6" class="consent"><b>คำยินยอม</b><br>ข้าพเจ้าได้รับคำอธิบายถึงขั้นตอน และความเสี่ยงในการฟอกเลือดด้วยเครื่องไตเทียมแล้ว ข้าพเจ้ายินยอมที่จะรับการรักษาโดยวิธีการฟอกเลือดด้วยเครื่องไตเทียม<br>ลงชื่อ...........................................................ผู้ป่วย/ผู้แทน<br>ลงชื่อ...........................................................พยาน<div style="text-align:left;padding-left:2mm">Nurse ${ln(d.nurse, 50)}</div></td></tr>
     ${TC.map((_, i) => `<tr>${tcRow(i)}</tr>`).join('')}</table>`;
-  let html = `<div class="pp hdp">${head(false)}${ia}${grid}${vt(vbody)}${fluid}${posthd}${cx}</div>`;
+  let html = `<div class="pp hdp">${head(false)}${ia}${grid}${vt(vbody)}${fluid}${posthd}<div style="text-align:right;margin-top:2.5mm;font-size:9pt">ลงชื่อ ${L('nurse', 50)} พยาบาลผู้บันทึก</div></div>`;
   if (mid2.length){
     let b2 = mid2.map(v => vrow(v)).join(''); for (let i = mid2.length; i < 38; i++) b2 += vrow(null); b2 += vrow(post, 'post');
     html += `<div class="pp hdp">${head(true)}${vt(b2)}</div>`;
   }
   /* ด้านหลัง: Nurse's note แบบ Focus charting */
   const nn = `<table class="g nn" style="margin-top:-.2mm"><colgroup><col style="width:36mm"><col style="width:46mm"><col style="width:72mm"><col></colgroup>
-    <tr><th>Focus</th><th>A : Assessment</th><th>I : Nursing intervention</th><th>E : Evaluation</th></tr>
-    ${FOCUS.map(fc => `<tr><td class="fcl">${B(fc.f)}${fc.t}${fc.tx ? ' ' + L(fc.tx, 16) : ''}</td><td class="tx">${esc(d['fa_' + fc.k] || '')}</td>
-      <td>${fc.I.map(([k, l, ik, u]) => `<div>${B(k)}${l}${ik ? ' ' + L(ik, 12) + (u ? ' ' + u : '') : ''}</div>`).join('')}${d['fio_' + fc.k] ? `<div class="tx">${esc(d['fio_' + fc.k])}</div>` : (fc.I.length ? '' : '<div>&nbsp;</div>')}</td>
-      <td>${fc.E.map(([k, l]) => `<div>${B(k)}${l}</div>`).join('')}<div class="tx">${esc(d['fe_' + fc.k] || '')}</div></td></tr>`).join('')}</table>
+    <thead><tr><td colspan="4" style="font-size:7.6pt">${esc([d.fname, d.lname].filter(Boolean).join(' '))} &nbsp; HN ${esc(d.hn || '')} &nbsp; วันที่ ${esc(thDate(d.hdDate))} &nbsp; HD. No ${esc(d.hdNo || '')}</td></tr><tr><th>Focus</th><th>A : Assessment</th><th>I : Nursing intervention</th><th>E : Evaluation</th></tr></thead>
+    ${(() => { const fs = fnParse(d.fnote), AU = autoVals(d, V), on = focusForRec(fs).filter(fc => fs[fc.k]?.on);
+      const li = (a, x) => (a || []).map(it => `<div class="tx">- ${esc(tplText(it.p, it.v, AU))}</div>`).join('') + (x ? `<div class="tx">${esc(x)}</div>` : '');
+      // ใบเปล่า: พิมพ์ชื่อ Focus ทั้งหมดไว้ติ๊กมือ · มีข้อมูล: พิมพ์เฉพาะ Focus ที่เลือก
+      return on.length ? on.map(fc => { const x = fs[fc.k]; return `<tr><td class="fcl">${esc(x.t || fc.t)}</td><td class="tx">${esc(x.a || '')}</td><td>${li(x.I, x.ix)}</td><td>${li(x.E, x.ex)}</td></tr>`; }).join('')
+        : focusOn().map(fc => `<tr><td class="fcl">${bx(false)}${esc(fc.t)}</td><td>&nbsp;</td><td></td><td></td></tr>`).join(''); })()}</table>
     <div style="text-align:right;margin-top:3mm;font-size:9pt">ลงชื่อ ${L('nurse', 50)} พยาบาลผู้บันทึก</div>`;
-  html += `<div class="pp hdp">${head(false, "NURSE'S NOTE &nbsp;(Focus charting : A – I – E)")}${nn}</div>`;
+  html += `<div class="pp hdp flow">${head(false, "NURSE'S NOTE &nbsp;(Focus charting : A – I – E)")}${cx}${nn}</div>`;
   return html;
 }
 
@@ -2437,13 +2822,13 @@ function printHTML(html, page, maxMm){
 }
 function doPrint(t){
   const rec = { data: collect(form(t)), vitals: t === 'hd' ? S.cur.hd.vitals : [] };
-  printHTML((t === 'ad' ? printAD : t === 'fu' ? printFU : printHD)(rec), t === 'hd' ? PAGE_HD : '@page{size:A4;margin:10mm 7mm}', t === 'hd' ? 283 : 275);
+  printHTML((t === 'ad' ? printAD : t === 'fu' ? printFU : printHD)(rec), t === 'hd' ? PAGE_HD : '@page{size:A4;margin:10mm 7mm}', t === 'hd' ? 276 : 275);
 }
 /* ถ้าเนื้อหายาวเกิน 1 หน้า A4 ให้ย่อขนาดทั้งหน้าลงเล็กน้อย (ไม่ตัดข้อความ) */
 function fitPages(maxMm){
   const pa = $('#printArea'); pa.style.cssText = 'display:block;position:absolute;left:-10000px;top:0';
   const max = maxMm * 96 / 25.4;
-  $$('.pp', pa).forEach(p => { p.style.zoom = ''; const h = p.getBoundingClientRect().height;
+  $$('.pp:not(.flow)', pa).forEach(p => { p.style.zoom = ''; const h = p.getBoundingClientRect().height;
     if (h > max) p.style.zoom = String(Math.max(0.75, Math.floor(max / h * 1000) / 1000)); });
   pa.style.cssText = '';
 }
@@ -2499,7 +2884,7 @@ async function openFromHist(id){
 }
 async function pdfFromHist(id){
   busy(true, 'กำลังเตรียม PDF…');
-  try { const r = await getRecord(id, 'hdsheet'); busy(false); printHTML(printHD(r), PAGE_HD, 283); }
+  try { const r = await getRecord(id, 'hdsheet'); busy(false); printHTML(printHD(r), PAGE_HD, 276); }
   catch (e) { busy(false); toast(e.message, 'err'); }
 }
 function unitTitle(){ const u = CFG.unitName || 'ไตเทียม'; return `${/^หน่วย/.test(u) ? u : 'หน่วย' + u} ${CFG.hospital || ''}`.trim(); }
@@ -2663,7 +3048,7 @@ function renderMode(pending = 0){
 }
 
 /* ---------- 10) init ---------- */
-const TITLES = { hd: 'HD Sheet', ad: 'บันทึกแรกรับ', fu: 'บันทึกติดตามการรักษา', hist: 'ประวัติการฟอกเลือด', admit: 'ทะเบียน Admit' };
+const TITLES = { hd: 'HD Sheet', ad: 'บันทึกแรกรับ', fu: 'บันทึกติดตามการรักษา', hist: 'ประวัติการฟอกเลือด', admit: 'ทะเบียน Admit', focus: 'ตั้งค่า Focus list' };
 function goTab(t){
   S.tab = t; document.body.dataset.tab = t;
   $$('#tabs .nav-item').forEach(x => x.classList.toggle('active', x.dataset.t === t));
@@ -2672,9 +3057,11 @@ function goTab(t){
   scrollTo({ top: 0 });
   if (t === 'hist') loadHist();
   if (t === 'admit') loadAdmit();
+  if (t === 'focus'){ renderFset(); FCFG.pull(); }
   if (t === 'hd') renderCaseTabs();
 }
 async function init(){
+  FCFG.load();
   $('#f-ad').innerHTML = buildAD(); $('#f-fu').innerHTML = buildFU(); $('#f-hd').innerHTML = buildHD();
   decorate(); loadAddOpts(); initHistFilters();
   ['ad', 'fu', 'hd'].forEach(t => { S.cur[t] = { id: null, vitals: t === 'hd' ? normVitals([]) : [], dirty: false }; fill(form(t), DEF[t]()); uiSync(t); renderHist(t); });
@@ -2688,7 +3075,7 @@ async function init(){
   document.addEventListener('keydown', e => { if (e.key === 'Escape'){ document.body.classList.remove('nav-open'); $$('.msel.open').forEach(m => m.classList.remove('open')); } });
   // toolbars
   $$('.pane').forEach(p => p.addEventListener('click', e => {
-    const t = p.id.slice(5); if (t === 'hist' || t === 'admit') return;
+    const t = p.id.slice(5); if (['hist', 'admit', 'focus'].includes(t)) return;
     const a = e.target.closest('[data-act]')?.dataset.act;
     if (a === 'new'){ if (S.cur[t].dirty && !confirm('มีข้อมูลที่ยังไม่บันทึก ต้องการเริ่มฉบับใหม่หรือไม่?')) return; newRecord(t); }
     if (a === 'save') saveRec(t);
@@ -2734,17 +3121,16 @@ async function init(){
     if (/^med_[a-z]+$/.test(k) && e.target.checked){ setF(el, k + 'Time', nowHM(), true); setF(el, k + 'Sign', nurse(), true); }
     if (k === 'ac' && e.target.value) setF(el, 'acSign', nurse(), true);
   });
-  // Nurse's note: เปิด Focus ที่เลือก และใส่ข้อมูลประเมิน (A) ให้อัตโนมัติ
+  // Isolation: เลือก No แล้วล้างข้ออื่น (และกลับกัน) · Check by / รายงานแพทย์: ลงเวลาให้ · ดรอปดาวน์: แสดงช่องที่เกี่ยวข้อง
   form('hd').addEventListener('change', e => {
-    const fc = e.target.closest('.fc'); if (!fc || !e.target.matches('.fc-h input')) return;
-    syncFocus(); if (e.target.checked) fillFocusA(fc.dataset.fk);
+    const k = e.target.dataset?.f || '', el = form('hd');
+    if (/^iso_/.test(k) && e.target.checked) ISO.forEach(([x]) => { if ('iso_' + x !== k && (k === 'iso_no' || x === 'no')) $(`[data-f="iso_${x}"]`, el).checked = false; });
+    if (k === 'chk2' && e.target.value) setF(el, 'chkTime', nowHM(), true);
+    if (k === 'dcNotify' && e.target.value === 'Y' && e.target.checked) setF(el, 'dcNotifyTime', nowHM(), true);
+    if (e.target.tagName === 'SELECT'){ rvSync(el); checkHD(); }
   });
-  form('hd').addEventListener('click', e => {
-    const b = e.target.closest('[data-fa]'); if (!b) return;
-    const ta = $(`#f-hd [data-f="fa_${b.dataset.fa}"]`);
-    if (ta.value && !confirm('แทนที่ข้อความในช่อง A ด้วยข้อมูลจากแบบบันทึกหรือไม่?')) return;
-    fillFocusA(b.dataset.fa, true); markDirty('hd');
-  });
+  // Nurse's note
+  bindFocus(); bindFset();
   // BP ประเมินแรกรับ / หลังฟอก: ใส่ / ให้
   form('hd').addEventListener('input', e => { if (['preBPv', 'postBPv'].includes(e.target.dataset?.f)) fmtBP(e.target, e); }, true);
   // Fall score: ประเมินตาม Hendrich II
@@ -2853,7 +3239,7 @@ async function init(){
   });
   $('#caseTabs').addEventListener('keydown', e => { const tb = e.target.closest('.ctab[data-hn]'); if (tb && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openCase(tb.dataset.hn); } });
   await migrateLS();
-  loadPatients(); Sync.flush();
+  loadPatients(); Sync.flush(); FCFG.pull();
   // เปิดเคสที่ลงข้อมูลค้างไว้วันนี้ แล้วไปที่ตารางสัญญาณชีพ
   const T = Today.get();
   if (T.tabs.length){ const x = T.tabs.find(t => t.hn === T.active) || T.tabs[T.tabs.length - 1]; await openCase(x.hn); }
