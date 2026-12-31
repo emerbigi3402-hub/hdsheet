@@ -562,6 +562,46 @@ body[data-tab="hd"] .pbar,body[data-tab="hist"] .pbar,body[data-tab="admit"] .pb
 #dlgFall .hf-g>b{display:block;margin:6px 0 2px;color:var(--green)}
 #dlgFall .hf-sum{display:flex;align-items:center;gap:10px;margin:12px 0 2px;font-size:15px}
 #dlgFall .hf-sum b{font-size:22px;color:var(--green)}
+/* หน้าเข้าสู่ระบบ: พื้นผิวนูน เทาอมเขียว + ส้ม */
+#dlgLogin{--b:#d5d8d2;--hi:#f1f3ee;--lo:#a9afa7;--tx:#20241f;--mu:#555c54;--ac:#e8623a;--ac2:#d64f28;--er:#a93414;
+  width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;background:var(--b);color:var(--tx);overflow:auto;box-shadow:none}
+#dlgLogin.dark{--b:#2b2f2c;--hi:#3a403b;--lo:#171a18;--tx:#eef0ea;--mu:#adb4ab;--ac:#ef6d45;--ac2:#dc5630;--er:#ff9d7c}
+#lgForm{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px 20px;box-sizing:border-box}
+.lg-card{width:100%;max-width:400px;box-sizing:border-box;padding:28px 26px 22px;border-radius:38px;background:var(--b);box-shadow:-12px -12px 26px var(--hi),14px 14px 30px var(--lo),inset 1px 1px 0 var(--hi)}
+.lg-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+#dlgLogin svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.lg-mark{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;color:var(--ac);box-shadow:-5px -5px 11px var(--hi),6px 6px 13px var(--lo)}
+#dlgLogin .lg-mark svg{width:32px;height:32px}
+.lg-mode{position:relative;display:flex;width:84px;height:42px;border-radius:99px;cursor:pointer;box-shadow:inset 4px 4px 8px var(--lo),inset -4px -4px 8px var(--hi)}
+.lg-mode input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.lg-mode span{width:34px;height:34px;margin:4px;border-radius:50%;display:grid;place-items:center;color:var(--mu);transition:.25s}
+.lg-mode input:not(:checked)~.lg-sun,.lg-mode input:checked~.lg-moon{background:linear-gradient(145deg,var(--ac),var(--ac2));color:#fff;box-shadow:2px 2px 6px var(--lo)}
+.lg-sub{margin:0;font-size:15px;color:var(--mu)}
+#dlgLogin h1{margin:2px 0 22px;font:600 32px/1.3 var(--f-head);color:var(--tx)}
+.lg-f{display:flex;align-items:center;gap:6px;height:58px;padding:6px;border-radius:99px;margin-bottom:16px;box-shadow:inset 5px 5px 10px var(--lo),inset -5px -5px 10px var(--hi)}
+.lg-f.in{padding:6px 22px}.lg-f.in:has([hidden]){display:none}
+.lg-i{flex:none;width:46px;height:46px;border:0;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--b);color:var(--ac);box-shadow:-3px -3px 7px var(--hi),4px 4px 8px var(--lo)}
+.lg-i.sm{color:var(--tx)}span.lg-i.sm{pointer-events:none;margin-left:-52px}button.lg-i{cursor:pointer}button.lg-i[aria-pressed=true]{color:var(--ac)}
+.lg-f select,.lg-f input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:var(--tx);font:500 17px var(--f-th);padding:0 8px;appearance:none;-webkit-appearance:none;border-radius:99px}
+.lg-f select{padding-right:54px;cursor:pointer}.lg-f option{background:var(--b);color:var(--tx)}
+.lg-f input::placeholder{color:var(--mu);opacity:1;font-weight:400}
+.lg-f:focus-within{outline:2px solid var(--ac);outline-offset:2px}
+.lg-err{margin:-4px 8px 4px;min-height:22px;font-size:14.5px;color:var(--er);font-weight:500}
+.lg-keep{display:flex;justify-content:space-between;align-items:center;margin:0 8px 20px;font-size:16px;cursor:pointer;position:relative}
+.lg-keep input{position:absolute;right:0;width:58px;height:32px;opacity:0;margin:0;cursor:pointer}
+.lg-keep i{width:58px;height:32px;border-radius:99px;position:relative;box-shadow:inset 3px 3px 6px var(--lo),inset -3px -3px 6px var(--hi);transition:.25s}
+.lg-keep i::after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--b);box-shadow:-1px -1px 3px var(--hi),2px 2px 5px var(--lo);transition:.25s}
+.lg-keep input:checked~i{background:linear-gradient(145deg,var(--ac),var(--ac2));box-shadow:inset 2px 2px 5px rgba(120,40,15,.45)}.lg-keep input:checked~i::after{left:30px;box-shadow:1px 2px 4px rgba(90,30,10,.5)}
+.lg-go{width:100%;height:60px;border:0;border-radius:99px;font:600 19px var(--f-head);color:#fff;cursor:pointer;background:linear-gradient(145deg,var(--ac),var(--ac2));box-shadow:-5px -5px 12px var(--hi),7px 7px 16px var(--lo),inset 1px 1px 1px rgba(255,255,255,.35);transition:transform .12s,box-shadow .12s}
+.lg-go:active{transform:scale(.985);box-shadow:inset 4px 4px 10px rgba(120,40,15,.5)}
+.lg-go.load span{display:inline-block;width:24px;height:24px;font-size:0;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:saSpin .8s linear infinite;vertical-align:middle}
+.lg-go:focus-visible,.lg-foot button:focus-visible,.lg-i:focus-visible,.lg-keep input:focus-visible~i,.lg-mode:focus-within{outline:2px solid var(--ac);outline-offset:3px}
+.lg-foot{display:flex;justify-content:space-between;align-items:center;margin:20px 8px 0;min-height:28px;font-size:14px;color:var(--mu)}
+.lg-net{display:flex;align-items:center;gap:8px}.lg-net i{width:9px;height:9px;border-radius:50%;background:var(--mu)}.lg-net.ok i{background:#3b8f62}.lg-net.bad i{background:var(--ac2)}
+.lg-foot button{border:0;background:none;color:var(--tx);font:500 14px var(--f-th);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0}
+.shake{animation:lgS .35s}@keyframes lgS{25%{transform:translateX(-7px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+@media (max-height:660px){.lg-top{margin-bottom:12px}#dlgLogin h1{margin-bottom:14px}.lg-f{margin-bottom:12px}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
 /* กล่องแจ้งผล */
 #dlgSA{width:min(400px,90vw);border-radius:22px;overflow:hidden}
 #dlgSA[open]{animation:saIn .28s cubic-bezier(.2,1.3,.5,1)}
@@ -738,6 +778,7 @@ select.fs{text-align:left}.fs::placeholder{color:#b9ad95}
     </nav>
     <div class="nav-label">ระบบ</div>
     <button class="nav-item" id="navSet"><span class="nav-ico"><i data-ico="gear"></i></span><span class="lbl"><b>ตั้งค่าการเชื่อมต่อ</b><small>SETTINGS</small></span></button>
+    <button class="nav-item" id="navOut"><span class="nav-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h10"/></svg></span><span class="lbl"><b>ออกจากระบบ</b><small>SIGN OUT</small></span></button>
   </div>
   <div class="side-foot">
     <div class="user-card"><div class="avatar" id="avatar">HD</div><div style="min-width:0"><div class="u-name" id="uName">ยังไม่ได้ตั้งชื่อผู้บันทึก</div><div class="u-role">ผู้บันทึกบนเครื่องนี้</div></div></div>
@@ -860,6 +901,23 @@ select.fs{text-align:left}.fs::placeholder{color:#b9ad95}
     </section>
   </section>
 </main>
+<dialog id="dlgLogin" aria-labelledby="lgTitle">
+  <form id="lgForm" novalidate><div class="lg-card" id="lgCard">
+    <div class="lg-top">
+      <span class="lg-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2s6.2 6.7 6.2 11.1a6.2 6.2 0 0 1-12.4 0C5.800 9.900 12 3.200 12 3.200z"/><path d="M8.300 14.600h2l1.300-2.700 1.700 4.300 1.100-1.600h1.300"/></svg></span>
+      <label class="lg-mode"><input type="checkbox" id="lgDark" aria-label="โหมดมืด"><span class="lg-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.600"/><path d="M12 4.500v1.500M12 18v1.500M4.500 12H6M18 12h1.500M6.700 6.700l1 1M16.300 16.300l1 1M6.700 17.300l1-1M16.300 7.700l1-1"/></svg></span><span class="lg-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.500 14.200A7 7 0 0 1 9.800 5.500a7 7 0 1 0 8.700 8.700z"/></svg></span></label>
+    </div>
+    <p class="lg-sub">Smart HD · หน่วยไตเทียม</p>
+    <h1 id="lgTitle">เข้าสู่ระบบ</h1>
+    <div class="lg-f"><span class="lg-i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="3.500"/><path d="M5.500 19c.800-3.200 3.300-5 6.500-5s5.700 1.800 6.500 5"/></svg></span><select id="lgName" aria-label="ผู้บันทึก"></select><span class="lg-i sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></span></div>
+    <div class="lg-f in" id="lgNewBox"><input id="lgNew" placeholder="ชื่อผู้บันทึก" aria-label="ชื่อผู้บันทึกใหม่" hidden></div>
+    <div class="lg-f"><span class="lg-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="10.500" width="13" height="9" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></svg></span><input id="lgKey" type="password" placeholder="รหัสหน่วย" aria-label="รหัสหน่วย" autocomplete="current-password" autocapitalize="off" spellcheck="false"><button type="button" class="lg-i sm" id="lgEye" aria-label="แสดงรหัส" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12S6.500 6.500 12 6.500 20.500 12 20.500 12 17.500 17.500 12 17.500 3.500 12 3.500 12z"/><circle cx="12" cy="12" r="2.500"/></svg></button></div>
+    <p class="lg-err" id="lgErr" role="alert"></p>
+    <label class="lg-keep"><span>จำเครื่องนี้</span><input type="checkbox" id="lgKeep"><i></i></label>
+    <button type="submit" class="lg-go" id="lgGo"><span>เข้าสู่ระบบ</span></button>
+    <div class="lg-foot"><span class="lg-net" id="lgNet"><i></i><span>กำลังเชื่อมต่อ</span></span><button type="button" id="lgSkip" hidden>บันทึกในเครื่องก่อน</button></div>
+  </div></form>
+</dialog>
 <dialog id="dlgSA" aria-live="polite"><div id="saBox"></div></dialog>
 <dialog id="dlgFe">
   <div class="dh"><i data-ico="gear"></i><span id="feTitle">แก้ไข Focus</span></div>
@@ -1007,7 +1065,7 @@ const LS = (() => { const mem = {}; let ok = false;
   return { get: k => { try { return ok ? localStorage.getItem(k) : (mem[k] ?? null); } catch (e) { return mem[k] ?? null; } },
            set: (k, v) => { try { ok ? localStorage.setItem(k, v) : (mem[k] = v); } catch (e) { mem[k] = v; } } };
 })();
-function loadCfg(){ let c; try { c = { ...DEFAULTS, ...JSON.parse(LS.get('smarthd.cfg') || '{}') }; } catch (e) { c = { ...DEFAULTS }; } if (!['none','browser','server'].includes(c.emrMode)) c.emrMode = 'none'; if (!c.apiUrl) c.apiUrl = DEFAULTS.apiUrl; return c; }
+function loadCfg(){ let c; try { c = { ...DEFAULTS, ...JSON.parse(LS.get('smarthd.cfg') || '{}') }; } catch (e) { c = { ...DEFAULTS }; } if (!['none','browser','server'].includes(c.emrMode)) c.emrMode = 'none'; if (!c.apiUrl) c.apiUrl = DEFAULTS.apiUrl; if (!c.appKey) try { c.appKey = sessionStorage.getItem('smarthd.key') || ''; } catch (e) {} return c; }
 let CFG = loadCfg();
 
 let toastT;
@@ -1032,18 +1090,97 @@ const SA = {
     D.addEventListener('cancel', e => { e.preventDefault(); if (!D.dataset.lock) this.close(''); });
   }
 };
-/* เครื่องนี้ยังไม่มีรหัส APP_KEY (หรือรหัสผิด): ถามครั้งเดียว ตรวจกับ Apps Script แล้วจำไว้ในเครื่อง */
-async function askKey(){
-  const n = await Sync.pending();
-  const v = await SA.show({ icon: 'warn', title: 'ใส่รหัสเชื่อม Google Sheet', ok: 'ยืนยันและส่งข้อมูล', alt: 'ไว้ภายหลัง',
-    html: `<p>Apps Script ไม่รับข้อมูล เพราะเครื่องนี้ยังไม่มีรหัส APP_KEY หรือรหัสไม่ตรง${n ? ` ข้อมูล ${n} รายการยังอยู่ในเครื่องนี้ครบ` : ''}</p><label class="sa-in"><span>รหัส APP_KEY</span><input id="saKey" type="password" autocomplete="off" placeholder="วางหรือพิมพ์รหัส"></label><p class="sa-e" id="saErr"></p><small>ดูรหัสได้ที่ Apps Script › ⚙ Project Settings › Script Properties</small>`,
-    pre: async () => {
-      const k = $('#saKey').value.trim(), old = CFG.appKey, er = $('#saErr'); if (!k){ er.textContent = 'กรุณาใส่รหัส'; return false; }
-      er.className = 'sa-e wait'; er.textContent = 'กำลังตรวจรหัส…'; CFG.appKey = k;
-      try { await Remote.call('ping'); LS.set('smarthd.cfg', JSON.stringify(CFG)); return true; }
-      catch (e) { CFG.appKey = old; er.className = 'sa-e'; er.textContent = isKeyErr(e.message) ? 'รหัสไม่ถูกต้อง กรุณาตรวจตัวพิมพ์เล็ก-ใหญ่และช่องว่าง' : e.message; return false; }
-    } });
-  return v === 'ok';
+/* ---------- เข้าสู่ระบบ: ชื่อผู้บันทึก + รหัสหน่วย (ตรวจกับ Apps Script ทุกครั้งที่ล็อกอิน) ---------- */
+function saveCfg(){   // ไม่จำเครื่อง: รหัสอยู่แค่จนปิดหน้านี้ ไม่เขียนลงเครื่อง
+  const keep = CFG.remember !== false; LS.set('smarthd.cfg', JSON.stringify(keep ? CFG : { ...CFG, appKey: '' }));
+  try { keep ? sessionStorage.removeItem('smarthd.key') : sessionStorage.setItem('smarthd.key', CFG.appKey || ''); } catch (e) {}
+}
+const Login = {
+  done: null,
+  names: () => uniq([...NURSES, ...savedOpts('nurse')]),
+  open({ first = false, msg = '' } = {}){
+    SA.close(); const D = $('#dlgLogin'), sel = $('#lgName'), me = defNurse(), L = this.names();
+    if (me && !L.includes(me)) L.push(me);
+    sel.innerHTML = '<option value="">เลือกชื่อ</option>' + L.map(n => `<option value="${esc(n)}"${n === me ? ' selected' : ''}>${esc(n)}</option>`).join('') + '<option value="__new">เพิ่มชื่อใหม่…</option>';
+    $('#lgNew').hidden = true; $('#lgNew').value = ''; sel.hidden = false; $('#lgKey').value = ''; $('#lgKeep').checked = CFG.remember !== false;
+    this.err(msg); this.first = first; $('#lgSkip').hidden = first; D.classList.toggle('dark', LS.get('smarthd.lgDark') === '1'); $('#lgDark').checked = LS.get('smarthd.lgDark') === '1';
+    if (!D.open) D.showModal(); this.net(); (me ? $('#lgKey') : sel).focus({ preventScroll: true });
+    return new Promise(res => { this.done = res; });
+  },
+  close(v){ $('#dlgLogin').close(); $('#lgKey').value = ''; const f = this.done; this.done = null; f?.(v); },
+  err(t){ $('#lgErr').textContent = t || ''; },
+  async net(){
+    const e = $('#lgNet'), set = (c, t) => { e.className = 'lg-net ' + c; e.lastElementChild.textContent = t; }; set('', 'กำลังเชื่อมต่อ');
+    try { await Remote.call('ping'); set('ok', 'พร้อมใช้งาน'); }
+    catch (x) { if (isKeyErr(x.message)) set('ok', 'พร้อมใช้งาน'); else { set('bad', 'เชื่อมต่อไม่ได้'); $('#lgSkip').hidden = false; } }
+  },
+  async submit(){
+    if (this.on) return; const b = $('#lgGo'), sel = $('#lgName'), nw = sel.value === '__new', name = (nw ? $('#lgNew').value : sel.value).trim(), key = $('#lgKey').value.trim();
+    if (!name){ this.err('เลือกชื่อผู้บันทึก'); (nw ? $('#lgNew') : sel).focus(); return; }
+    if (!key){ this.err('ใส่รหัสหน่วย'); $('#lgKey').focus(); return; }
+    this.on = true; this.err(''); b.disabled = true; b.classList.add('load'); const old = CFG.appKey; CFG.appKey = key;
+    try {
+      await Remote.call('ping');
+      CFG.remember = $('#lgKeep').checked; if (!(CFG.nurseName || '').includes(name)) CFG.nurseName = name; saveCfg();
+      if (nw && !this.names().includes(name)){ LS.set(optKey('nurse'), JSON.stringify([...savedOpts('nurse'), name])); loadAddOpts(); }
+      if (!S.patient) setF(form('hd'), 'nurse', defNurse());
+      Sync.err = ''; Sync.render(); this.close(true);
+    } catch (e) {
+      CFG.appKey = old; if (isKeyErr(e.message)){ this.err('รหัสไม่ถูกต้อง'); $('#lgCard').classList.remove('shake'); void $('#lgCard').offsetWidth; $('#lgCard').classList.add('shake'); $('#lgKey').select(); }
+      else { this.err('เชื่อมต่อไม่ได้ ลองอีกครั้ง'); $('#lgSkip').hidden = false; }
+    } finally { this.on = false; b.disabled = false; b.classList.remove('load'); }
+  },
+  async out(){
+    document.body.classList.remove('nav-open'); await flushHD(); if (Sync.can()) await Sync.flush();
+    const n = await Sync.pending();
+    if (await SA.show({ icon: 'warn', title: 'ออกจากระบบ', html: n ? `<p>มี ${n} รายการยังไม่ขึ้น Google Sheet ข้อมูลจะยังอยู่ในเครื่องนี้</p>` : '<p>ข้อมูลขึ้น Google Sheet ครบแล้ว</p>', ok: 'ออกจากระบบ', alt: 'ยกเลิก' }) !== 'ok') return;
+    CFG.appKey = ''; saveCfg(); try { sessionStorage.removeItem('smarthd.key'); } catch (e) {}
+    ['hd', 'ad', 'fu'].forEach(t => { if (S.cur[t]) S.cur[t].dirty = false; }); location.reload();
+  },
+  bind(){
+    $('#lgForm').addEventListener('submit', e => { e.preventDefault(); this.submit(); });
+    $('#dlgLogin').addEventListener('cancel', e => e.preventDefault());
+    $('#lgName').onchange = e => { const n = e.target.value === '__new'; $('#lgNew').hidden = !n; if (n) $('#lgNew').focus(); this.err(''); };
+    $('#lgEye').onclick = () => { const i = $('#lgKey'), s = i.type === 'password'; i.type = s ? 'text' : 'password'; $('#lgEye').setAttribute('aria-pressed', s); i.focus(); };
+    $('#lgDark').onchange = e => { LS.set('smarthd.lgDark', e.target.checked ? '1' : ''); $('#dlgLogin').classList.toggle('dark', e.target.checked); };
+    $('#lgSkip').onclick = () => this.close(false); $('#navOut').onclick = () => this.out();
+  }
+};
+const askKey = () => Login.open({ msg: CFG.appKey ? 'รหัสไม่ถูกต้องหรือถูกเปลี่ยนแล้ว' : '' });
+
+/* ---------- PDF ในแอปแชต: เบราว์เซอร์ในไลน์สั่งพิมพ์ไม่ได้ → ส่งต่อไปเปิดใน Chrome / Safari ----------
+   ลิงก์มีแค่รหัสบันทึกแบบสุ่ม ไม่มีชื่อหรือ HN · ปลายทางต้องล็อกอินก่อนจึงเห็นข้อมูล */
+const inApp = () => { const u = navigator.userAgent; return /\bLine\//i.test(u) ? 'line' : /; wv\)|FBAN|FBAV|Instagram|KAKAOTALK/i.test(u) ? 'wv' : ''; };
+function extURL(ref){ return location.origin + location.pathname + '?openExternalBrowser=1' + (ref ? '&print=' + encodeURIComponent(ref) : ''); }
+async function extPrint(ref){
+  const u = extURL(ref), v = await SA.show({ icon: 'ok', title: 'เปิดในเบราว์เซอร์เพื่อทำ PDF', html: '<p>หน้าเว็บในแอปแชตสร้าง PDF ไม่ได้<br>กดเปิด แล้วเลือก “บันทึกเป็น PDF”</p>', ok: 'เปิดเบราว์เซอร์', alt: 'คัดลอกลิงก์' });
+  if (v === 'ok') location.href = inApp() === 'wv' && /Android/i.test(navigator.userAgent) ? 'intent://' + u.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=' + encodeURIComponent(u) + ';end' : u;
+  else if (v === 'alt'){ try { await navigator.clipboard.writeText(u); toast('คัดลอกลิงก์แล้ว นำไปเปิดใน Chrome'); } catch (e) { prompt('คัดลอกลิงก์นี้ไปเปิดใน Chrome', u); } }
+}
+/* บันทึกและส่งขึ้นชีตให้เสร็จก่อน เพราะเบราว์เซอร์ปลายทางดึงข้อมูลจากชีต */
+async function extPrintForm(t){
+  if (!S.patient) return extPrint('');
+  SA.show({ icon: 'load', title: 'กำลังเตรียมข้อมูล' }); clearTimeout(autoT);
+  if (S.cur[t].dirty || !S.cur[t].id) await saveRec(t);
+  return extPrintID(t, S.cur[t].id);
+}
+async function extPrintID(t, id){
+  if (!id) return SA.close();
+  SA.show({ icon: 'load', title: 'กำลังเตรียมข้อมูล' }); let why = await Sync.settle('rec:' + id);
+  if (isKeyErr(why) && await askKey()){ Sync.err = ''; why = await Sync.settle('rec:' + id); }
+  if (why) return SA.show({ icon: 'warn', title: 'ยังทำ PDF ไม่ได้', html: `<p>ข้อมูลต้องขึ้น Google Sheet ก่อน</p><p class="sa-n">${esc(why)}</p>`, ok: 'ตกลง' });
+  return extPrint(t + ':' + id);
+}
+async function runPrintRef(ref){
+  const i = ref.indexOf(':'), t = ref.slice(0, i), id = ref.slice(i + 1);
+  SA.show({ icon: 'load', title: 'กำลังเตรียม PDF' });
+  try {
+    let go;
+    if (t === 'rep' && /^\d{4}-\d{2}$/.test(id)){ goTab('hist'); const [y, m] = id.split('-'); ensureOpt($('#hYear'), y); $('#hYear').value = y; $('#hMonth').value = m; await pullList('listMonth', { type: 'hdsheet', ym: id }); await loadHist(false); go = printMonthReport; }
+    else if (TYPES[t]){ const r = await getRecord(id, TYPES[t].name); go = () => printHTML((t === 'ad' ? printAD : t === 'fu' ? printFU : printHD)(r), t === 'hd' ? PAGE_HD : '@page{size:A4;margin:10mm 7mm}', t === 'hd' ? 276 : 275); }
+    if (!go) return SA.close();
+    if (await SA.show({ icon: 'ok', title: 'พร้อมทำ PDF', html: '<p>เลือกปลายทาง “บันทึกเป็น PDF”</p>', ok: 'สร้าง PDF', alt: 'ปิด' }) === 'ok') go();
+  } catch (e) { SA.show({ icon: 'err', title: 'เปิดบันทึกไม่ได้', html: `<p>${esc(e.message)}</p>`, ok: 'ตกลง' }); }
 }
 /* ส่งรายการค้างทั้งหมด พร้อมแจ้งผล (กดที่ป้ายสถานะ) */
 async function syncNow(){
@@ -2937,6 +3074,7 @@ function printHTML(html, page, maxMm){
   document.fonts && document.fonts.ready ? document.fonts.ready.then(go) : go();
 }
 function doPrint(t){
+  if (inApp()) return extPrintForm(t);
   const rec = { data: collect(form(t)), vitals: t === 'hd' ? S.cur.hd.vitals : [] };
   printHTML((t === 'ad' ? printAD : t === 'fu' ? printFU : printHD)(rec), t === 'hd' ? PAGE_HD : '@page{size:A4;margin:10mm 7mm}', t === 'hd' ? 276 : 275);
 }
@@ -2999,6 +3137,7 @@ async function openFromHist(id){
   else await openPatient(s.hn, { open: { t: 'hd', id }, force: true });
 }
 async function pdfFromHist(id){
+  if (inApp()) return extPrintID('hd', id);
   busy(true, 'กำลังเตรียม PDF…');
   try { const r = await getRecord(id, 'hdsheet'); busy(false); printHTML(printHD(r), PAGE_HD, 276); }
   catch (e) { busy(false); toast(e.message, 'err'); }
@@ -3022,6 +3161,7 @@ function printMonth(L, ym){
 }
 function printMonthReport(){
   if (!(S.histRows || []).length) return toast('ยังไม่มีข้อมูลในเดือนที่เลือก', 'warn');
+  if (inApp()) return extPrint('rep:' + histYM());
   printHTML(printMonth(S.histRows, histYM()), '@page{size:A4 landscape;margin:8mm 8mm}', 0);
 }
 
@@ -3249,7 +3389,7 @@ async function init(){
     if (e.target.tagName === 'SELECT'){ rvSync(el); checkHD(); }
   });
   // Nurse's note
-  bindFocus(); bindFset(); SA.bind(); $('#modeChip').onclick = syncNow;
+  bindFocus(); bindFset(); SA.bind(); $('#modeChip').onclick = syncNow; Login.bind();
   // BP ประเมินแรกรับ / หลังฟอก: ใส่ / ให้
   form('hd').addEventListener('input', e => { if (['preBPv', 'postBPv'].includes(e.target.dataset?.f)) fmtBP(e.target, e); }, true);
   // Fall score: ประเมินตาม Hendrich II
@@ -3329,7 +3469,7 @@ async function init(){
   // settings
   $('#btnSet').onclick = openSet;
   $('#btnSetClose').onclick = () => $('#dlgSet').close();
-  $('#btnSetSave').onclick = () => { CFG = readSet(); LS.set('smarthd.cfg', JSON.stringify(CFG)); $('#dlgSet').close(); Sync.render(); Sync.flush(); loadPatients(); toast('บันทึกการตั้งค่าแล้ว'); };
+  $('#btnSetSave').onclick = () => { CFG = readSet(); saveCfg(); $('#dlgSet').close(); Sync.render(); Sync.flush(); loadPatients(); toast('บันทึกการตั้งค่าแล้ว'); };
   $('#btnResend').onclick = async () => {
     if (!CFG.apiUrl) return toast('ยังไม่ได้ใส่ URL ของ Apps Script', 'warn');
     if (!confirm('ส่งข้อมูลผู้ป่วยและบันทึกทั้งหมดในเครื่องนี้ขึ้น Google Sheet อีกครั้ง?')) return;
@@ -3358,13 +3498,17 @@ async function init(){
   });
   $('#caseTabs').addEventListener('keydown', e => { const tb = e.target.closest('.ctab[data-hn]'); if (tb && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openCase(tb.dataset.hn); } });
   await migrateLS();
+  // ลิงก์ทำ PDF จากไลน์: จำไว้แล้วล้างออกจากแถบที่อยู่
+  const pref = new URLSearchParams(location.search).get('print'); if (pref && !inApp()) history.replaceState(null, '', location.pathname);
+  if (CFG.apiUrl && !CFG.appKey) await Login.open({ first: true });
   loadPatients(); Sync.flush(); FCFG.pull();
   // เปิดเคสที่ลงข้อมูลค้างไว้วันนี้ แล้วไปที่ตารางสัญญาณชีพ
   const T = Today.get();
-  if (T.tabs.length){ const x = T.tabs.find(t => t.hn === T.active) || T.tabs[T.tabs.length - 1]; await openCase(x.hn); }
+  if (T.tabs.length && !(pref && !inApp())){ const x = T.tabs.find(t => t.hn === T.active) || T.tabs[T.tabs.length - 1]; await openCase(x.hn); }
   renderCaseTabs();
   // เครื่องใหม่ที่ยังไม่มีรหัส: ถามตั้งแต่เปิดหน้า ไม่ปล่อยให้ข้อมูลค้างโดยไม่รู้ตัว
   if (Sync.can()) try { await Remote.call('ping'); } catch (e) { if (isKeyErr(e.message) && !$('#dlgSA').open ){ Sync.render(); if (await askKey()) syncNow(); } }
+  if (pref) inApp() ? extPrint(pref) : runPrintRef(pref);
 }
 init();
 </script>
